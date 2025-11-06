@@ -5,24 +5,23 @@ Welcome to the PyTradingView documentation! This wiki contains comprehensive gui
 ## 📚 Documentation Structure
 
 ### Getting Started
-- [Introduction and Overview](Introduction and Overview.md)
-- [Installation and Setup](Installation and Setup.md)
-- [Quick Start Guide](Examples and Use Cases/Quick Start Guide.md)
+- [Introduction and Overview](Introduction-and-Overview)
+- [Installation and Setup](Installation-and-Setup)
+- [Examples and Use Cases](Examples-and-Use-Cases)
 
 ### Core Concepts
-- [Core Components](Core Concepts/Core Components.md)
-- [Indicator System](Core Concepts/Indicator System.md)
-- [Drawing Tools](Drawing Tools.md)
-- [Data Integration](Data Integration/Data Integration Overview.md)
+- [Core Concepts](Core-Concepts)
+- [Drawing Tools](Drawing-Tools)
+- [Data Integration](Data-Integration)
 
 ### Advanced Topics
-- [Creating Custom Indicators](Creating Custom Indicators/Creating Custom Indicators.md)
-- [Advanced Features](Advanced Features/Advanced Features.md)
-- [API Reference](API Reference/API Reference.md)
+- [Creating Custom Indicators](Creating-Custom-Indicators)
+- [Advanced Features](Advanced-Features)
+- [API Reference](API-Reference)
 
 ### Development
-- [Development and Testing](Development and Testing.md)
-- [Troubleshooting and Best Practices](Troubleshooting and Best Practices.md)
+- [Development and Testing](Development-and-Testing)
+- [Troubleshooting and Best Practices](Troubleshooting-and-Best-Practices)
 
 ## 🎯 Key Features
 
@@ -42,7 +41,7 @@ Welcome to the PyTradingView documentation! This wiki contains comprehensive gui
 ## 🤝 Support
 
 If you need help or have questions:
-- Check the [Troubleshooting and Best Practices](Troubleshooting and Best Practices.md) guide
+- Check the [Troubleshooting and Best Practices](Troubleshooting-and-Best-Practices) guide
 - Open an [issue on GitHub](https://github.com/great-bounty/PyTradingView/issues)
 - Join our [discussions](https://github.com/great-bounty/PyTradingView/discussions)
 
