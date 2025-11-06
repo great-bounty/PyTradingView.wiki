@@ -1,12 +1,5 @@
 # Multi-Chart Support
 
-<cite>
-**Referenced Files in This Document**   
-- [TVWidget.py](file://pytradingview/core/TVWidget.py)
-- [TVChart.py](file://pytradingview/core/TVChart.py)
-- [chart_context.py](file://pytradingview/indicators/engine/chart_context.py)
-- [runtime_mixin.py](file://pytradingview/indicators/engine/runtime_mixin.py)
-</cite>
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -43,13 +36,6 @@ class TVChart {
 TVWidget --> TVChart : "contains"
 ```
 
-**Diagram sources**
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L39-L162)
-- [TVChart.py](file://pytradingview/core/TVChart.py#L47-L1175)
-
-**Section sources**
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L39-L162)
-
 ## Event-Driven Layout Change Handling
 The multi-chart system in PyTradingView employs an event-driven approach to handle layout changes. The core mechanism is the 'layout_changed' subscription, which developers can subscribe to using the `subscribe()` method on the TVWidget instance. When a user switches between different chart layouts (e.g., from a single chart to a two-chart layout), this event is triggered, allowing the application to respond appropriately.
 
@@ -78,13 +64,6 @@ Engine->>Engine : _setup_chart_data_listener()
 end
 Engine-->>User : Layout reinitialization complete
 ```
-
-**Diagram sources**
-- [runtime_mixin.py](file://pytradingview/indicators/engine/runtime_mixin.py#L194-L225)
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L989-L1005)
-
-**Section sources**
-- [runtime_mixin.py](file://pytradingview/indicators/engine/runtime_mixin.py#L194-L225)
 
 ## Chart Context Management
 The ChartContextManager plays a crucial role in maintaining isolated indicator states across multiple charts. This component ensures that each chart maintains its own independent collection of indicator instances, drawing object references, and chart state cache. This isolation prevents unintended interactions between indicators on different charts while allowing for targeted operations on specific charts.
@@ -121,13 +100,6 @@ class ChartContext {
 ChartContextManager --> ChartContext : "manages"
 ```
 
-**Diagram sources**
-- [chart_context.py](file://pytradingview/indicators/engine/chart_context.py#L118-L221)
-- [chart_context.py](file://pytradingview/indicators/engine/chart_context.py#L20-L115)
-
-**Section sources**
-- [chart_context.py](file://pytradingview/indicators/engine/chart_context.py#L20-L221)
-
 ## Indicator Synchronization and Data Isolation
 PyTradingView provides mechanisms for both synchronizing indicators across multiple charts and maintaining data isolation between panes. The system automatically reinitializes all charts during layout switches, ensuring that indicators are properly configured for the new layout. When a layout change occurs, the engine cleans up old chart contexts and creates new ones for each chart in the updated layout.
 
@@ -154,13 +126,6 @@ style A fill:#f9f,stroke:#333
 style L fill:#bbf,stroke:#333
 ```
 
-**Diagram sources**
-- [runtime_mixin.py](file://pytradingview/indicators/engine/runtime_mixin.py#L226-L348)
-- [chart_context.py](file://pytradingview/indicators/engine/chart_context.py#L20-L221)
-
-**Section sources**
-- [runtime_mixin.py](file://pytradingview/indicators/engine/runtime_mixin.py#L226-L348)
-
 ## Resource Management and Performance
 Managing multiple active charts simultaneously requires careful resource management to maintain performance. The system automatically handles much of this through the `_cleanup_all_charts()` method, which is called before reinitializing charts during layout changes. This method iterates through all chart contexts, deactivates indicators, clears drawings, and calls destroy callbacks to ensure proper cleanup of resources.
 
@@ -169,10 +134,6 @@ For performance optimization, developers should consider using the `unloadUnused
 Subscription management is critical for preventing memory leaks. The system automatically handles subscriptions through the TVSubscription class, which tracks subscription state and provides methods for cleanup. Developers should ensure that any custom event listeners are properly unsubscribed when no longer needed, particularly during layout changes. The `unsubscribe()` method on TVWidget should be used to remove event listeners that are no longer required.
 
 Performance considerations include the computational cost of running multiple indicators simultaneously across several charts. To mitigate this, the system processes indicators sequentially per chart rather than attempting parallel execution, which helps prevent overwhelming the system. Developers can further optimize performance by selectively activating indicators only on charts where they are needed, rather than activating them on all charts by default.
-
-**Section sources**
-- [runtime_mixin.py](file://pytradingview/indicators/engine/runtime_mixin.py#L272-L301)
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L1103-L1112)
 
 ## Conclusion
 PyTradingView's multi-chart support provides a robust framework for managing multiple chart instances within a single widget layout. The system combines the TVWidget and TVChart APIs with the ChartContextManager to enable flexible chart management, isolated indicator states, and responsive layout changes. By leveraging the `chartsCount()`, `chart(index)`, and `activeChart()` methods, developers can effectively navigate and manipulate multiple charts.

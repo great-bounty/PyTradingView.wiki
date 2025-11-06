@@ -1,15 +1,5 @@
 # Historical Data Retrieval
 
-<cite>
-**Referenced Files in This Document**   
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py)
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py)
-- [TVSymbolInfo.py](file://pytradingview/datafeed/TVSymbolInfo.py)
-- [TVInterfaces.py](file://pytradingview/datafeed/TVInterfaces.py)
-- [TVCallbacks.py](file://pytradingview/datafeed/TVCallbacks.py)
-- [TVTypes.py](file://pytradingview/datafeed/TVTypes.py)
-</cite>
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -25,10 +15,6 @@
 
 ## Introduction
 This document provides a comprehensive guide to implementing historical data retrieval using the `getBars` method in the TVDatafeed system. It covers the required parameters, proper construction of data objects, time alignment rules, metadata signaling, and best practices for integration with various data sources. The implementation is based on the TradingView datafeed API specification and demonstrates how to properly serve OHLCV (Open, High, Low, Close, Volume) bar data to charting clients.
-
-**Section sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L95-L106)
-- [TVInterfaces.py](file://pytradingview/datafeed/TVInterfaces.py#L36-L38)
 
 ## Core Parameters of getBars Method
 The `getBars` method is the primary interface for retrieving historical market data. It accepts five key parameters that define the data request:
@@ -68,15 +54,6 @@ TVDatafeed --> TVPeriodParams : "uses"
 TVDatafeed --> TVLibrarySymbolInfo : "uses"
 ```
 
-**Diagram sources**
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py#L164-L184)
-- [TVSymbolInfo.py](file://pytradingview/datafeed/TVSymbolInfo.py#L58-L167)
-
-**Section sources**
-- [TVInterfaces.py](file://pytradingview/datafeed/TVInterfaces.py#L36-L38)
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py#L164-L184)
-- [TVSymbolInfo.py](file://pytradingview/datafeed/TVSymbolInfo.py#L58-L167)
-
 ## TVBar Object Construction
 The `TVBar` class represents a single OHLCV data point with properly formatted timestamps. Each bar must be constructed with the following attributes:
 
@@ -103,12 +80,6 @@ class TVBar {
 TVBar : "time in UTC milliseconds"
 TVBar : "daily/weekly/monthly at 00 : 00 UTC"
 ```
-
-**Diagram sources**
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py#L9-L48)
-
-**Section sources**
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py#L9-L48)
 
 ## Time Alignment by Resolution
 Proper time alignment is critical for correct chart display. The alignment rules vary by resolution:
@@ -138,9 +109,6 @@ AlignMonthly --> End
 Invalid --> End
 ```
 
-**Section sources**
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py#L15-L17)
-
 ## TVHistoryMetadata and Data Completeness
 The `TVHistoryMetadata` class provides additional information about the data series to the charting library. It has two optional attributes:
 
@@ -158,12 +126,6 @@ class TVHistoryMetadata {
 TVHistoryMetadata : "Signals data completeness"
 TVHistoryMetadata : "Enables efficient pagination"
 ```
-
-**Diagram sources**
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py#L51-L65)
-
-**Section sources**
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py#L51-L65)
 
 ## Implementation Examples for Data Sources
 The `BADatafeed` class provides a concrete implementation example that can be adapted for various data sources:
@@ -196,14 +158,6 @@ TVDatafeed->>Client : onError(message)
 end
 ```
 
-**Diagram sources**
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L110-L140)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L95-L106)
-
-**Section sources**
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L110-L140)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L95-L106)
-
 ## Pagination, Rate Limiting, and Caching
 Effective data retrieval requires careful consideration of pagination, rate limiting, and caching strategies:
 
@@ -212,9 +166,6 @@ Effective data retrieval requires careful consideration of pagination, rate limi
 - **Caching**: Implement multi-level caching with in-memory caches for frequently accessed data and persistent caches for historical data. Use appropriate cache invalidation strategies based on data freshness requirements.
 
 The datafeed should track request patterns and optimize accordingly, potentially pre-fetching data that is likely to be requested next based on user navigation patterns.
-
-**Section sources**
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L110-L140)
 
 ## Best Practices for Timezone and Session Handling
 Proper timezone and trading session handling is essential for accurate data representation:
@@ -226,10 +177,6 @@ Proper timezone and trading session handling is essential for accurate data repr
 - Consider corporate actions and their impact on historical data alignment
 
 The `subsessions` field in `TVLibrarySymbolInfo` can be used to define extended trading periods, allowing the charting library to properly display session breaks and after-hours trading.
-
-**Section sources**
-- [TVSymbolInfo.py](file://pytradingview/datafeed/TVSymbolInfo.py#L58-L167)
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py#L9-L17)
 
 ## Common Issues and Error Handling
 Several common issues can occur during historical data retrieval:
@@ -256,14 +203,6 @@ NoNoData --> Return
 ErrorPath --> Return
 Return --> Client[Client Receives Data or Error]
 ```
-
-**Diagram sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L95-L106)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L110-L140)
-
-**Section sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L95-L106)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L110-L140)
 
 ## Conclusion
 Implementing historical data retrieval through the `getBars` method requires careful attention to parameter handling, time alignment, data formatting, and error management. By following the patterns demonstrated in the `TVDatafeed` and `BADatafeed` classes, developers can create robust datafeed implementations that integrate seamlessly with TradingView's charting library. Key considerations include proper UTC timestamp formatting, resolution-specific time alignment, effective use of `TVHistoryMetadata` for data completeness signaling, and appropriate error handling through the callback system. These practices ensure reliable and efficient historical data delivery for financial charting applications.

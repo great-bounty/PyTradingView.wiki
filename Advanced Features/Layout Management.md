@@ -1,13 +1,5 @@
 # Layout Management
 
-<cite>
-**Referenced Files in This Document**   
-- [TVWidget.py](file://pytradingview/core/TVWidget.py)
-- [runtime_mixin.py](file://pytradingview/indicators/engine/runtime_mixin.py)
-- [TVStudy.py](file://pytradingview/models/TVStudy.py)
-- [TVDropdownApi.py](file://pytradingview/ui/TVDropdownApi.py)
-- [TVHMElement.py](file://pytradingview/ui/TVHMElement.py)
-</cite>
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -30,15 +22,6 @@ The layout management system in PyTradingView centers around the `TVWidget` clas
 To programmatically change the layout, the `setLayout()` method accepts a layout string parameter that defines the desired arrangement. For fine-grained control over multi-chart layouts, `setLayoutSizes()` allows precise configuration of individual chart dimensions, while `resetLayoutSizes()` restores default sizing. The `chartsCount()` method returns the number of charts in the current layout, and `chart(index)` retrieves a specific chart instance by index.
 
 The system automatically handles layout change events through the indicator engine's runtime mixin, which subscribes to the `layout_changed` event and reinitializes chart contexts when layouts are switched, ensuring proper state management across layout transitions.
-
-**Section sources**
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L550-L558)
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L560-L569)
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L896-L905)
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L907-L918)
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L800-L810)
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L139-L151)
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L153-L162)
 
 ## Chart Layout Persistence
 
@@ -63,18 +46,6 @@ D --> K[Configure New Layout]
 K --> L[Save Chart to Server]
 L --> J
 ```
-
-**Diagram sources**
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L432-L441)
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L584-L593)
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L826-L835)
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L572-L582)
-
-**Section sources**
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L432-L441)
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L584-L593)
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L826-L835)
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L572-L582)
 
 ## Custom UI Controls for Layout Management
 
@@ -119,16 +90,6 @@ class TVDropdownApi{
 }
 ```
 
-**Diagram sources**
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L182-L217)
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L219-L279)
-- [TVHMElement.py](file://pytradingview/ui/TVHMElement.py)
-- [TVDropdownApi.py](file://pytradingview/ui/TVDropdownApi.py)
-
-**Section sources**
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L182-L217)
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L219-L279)
-
 ## Multi-Chart Synchronization
 
 PyTradingView offers three synchronization features for coordinated behavior across multiple charts: crosshair synchronization, date range synchronization, and interval synchronization. Each feature is controlled through dedicated methods that return `TVWatchedValue` objects, enabling both retrieval of current state and subscription to state changes.
@@ -156,16 +117,6 @@ Q[Chart 4] < --> N
 N --> R[Timeframe Synchronization]
 ```
 
-**Diagram sources**
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L298-L310)
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L360-L372)
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L536-L547)
-
-**Section sources**
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L298-L310)
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L360-L372)
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L536-L547)
-
 ## Responsive Dashboard Configuration
 
 The layout management system supports responsive dashboard configurations through programmatic layout switching and template management. Developers can create custom layout templates and implement logic to automatically select appropriate layouts based on screen size, device type, or user preferences.
@@ -173,9 +124,6 @@ The layout management system supports responsive dashboard configurations throug
 The `applyToEntireLayout()` method on `TVStudy` objects enables copying indicators across all charts in a multi-chart layout, facilitating consistent analytical setups. By combining layout persistence with custom UI controls, applications can provide users with predefined dashboard templates optimized for different analytical tasks, such as trend analysis, momentum trading, or risk management.
 
 Responsive configurations can be implemented by detecting screen dimensions and automatically applying the most suitable layout, ensuring optimal usability across desktop, tablet, and mobile devices.
-
-**Section sources**
-- [TVStudy.py](file://pytradingview/models/TVStudy.py#L182-L189)
 
 ## State Management During Layout Changes
 
@@ -209,18 +157,6 @@ end
 Engine->>User : Layout reinitialized
 ```
 
-**Diagram sources**
-- [runtime_mixin.py](file://pytradingview/indicators/engine/runtime_mixin.py#L193-L207)
-- [runtime_mixin.py](file://pytradingview/indicators/engine/runtime_mixin.py#L209-L223)
-- [runtime_mixin.py](file://pytradingview/indicators/engine/runtime_mixin.py#L226-L250)
-- [runtime_mixin.py](file://pytradingview/indicators/engine/runtime_mixin.py#L272-L300)
-
-**Section sources**
-- [runtime_mixin.py](file://pytradingview/indicators/engine/runtime_mixin.py#L193-L207)
-- [runtime_mixin.py](file://pytradingview/indicators/engine/runtime_mixin.py#L209-L223)
-- [runtime_mixin.py](file://pytradingview/indicators/engine/runtime_mixin.py#L226-L250)
-- [runtime_mixin.py](file://pytradingview/indicators/engine/runtime_mixin.py#L272-L300)
-
 ## Performance Optimization
 
 For complex layouts with multiple charts and indicators, performance optimization is critical. The system provides several mechanisms to optimize performance, including the ability to disable undo functionality during bulk layout operations using the `disable_undo` parameter in `setLayoutSizes()` and `resetLayoutSizes()`.
@@ -228,10 +164,6 @@ For complex layouts with multiple charts and indicators, performance optimizatio
 When implementing custom layout management interfaces, it's recommended to batch layout changes and minimize the frequency of `saveChartToServer()` calls to reduce server load. For applications with many saved chart templates, implementing lazy loading of templates can improve initial load times.
 
 The event-driven architecture minimizes polling and ensures that layout changes are processed efficiently, with the indicator engine's reinitialization process designed to handle resource cleanup and setup with minimal performance impact.
-
-**Section sources**
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L907-L918)
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L800-L810)
 
 ## Best Practices
 

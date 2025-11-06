@@ -1,13 +1,5 @@
 # Singleton Pattern Implementation
 
-<cite>
-**Referenced Files in This Document**   
-- [singleton_mixin.py](file://pytradingview/indicators/engine/singleton_mixin.py)
-- [TVEventBus.py](file://pytradingview/core/TVEventBus.py)
-- [TVBridge.py](file://pytradingview/core/TVBridge.py)
-- [indicator_registry.py](file://pytradingview/indicators/indicator_registry.py)
-- [TVObjectPool.py](file://pytradingview/core/TVObjectPool.py)
-</cite>
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -38,12 +30,6 @@ class TVEngineSingleton {
 }
 ```
 
-**Diagram sources**
-- [singleton_mixin.py](file://pytradingview/indicators/engine/singleton_mixin.py#L15-L85)
-
-**Section sources**
-- [singleton_mixin.py](file://pytradingview/indicators/engine/singleton_mixin.py#L15-L85)
-
 ## Thread-Safe Initialization
 The `TVEngineSingleton` class implements thread-safe singleton creation through the use of `threading.Lock`. The `__new__` method contains the core initialization guard mechanism that prevents multiple instance creation in concurrent environments.
 
@@ -54,9 +40,6 @@ The implementation follows a double-checked locking pattern:
 4. The same instance is returned for all subsequent requests
 
 This approach ensures that even under high concurrency, only one instance of the singleton will be created, maintaining global consistency across threads.
-
-**Section sources**
-- [singleton_mixin.py](file://pytradingview/indicators/engine/singleton_mixin.py#L29-L43)
 
 ## Instance Access via get_instance()
 The `get_instance()` class method serves as the standard way to access singleton instances throughout the application. This method provides a clean, consistent interface for obtaining the singleton instance without requiring direct calls to `__new__`.
@@ -85,12 +68,6 @@ TVEngineSingleton-->>Client : Return existing instance
 end
 ```
 
-**Diagram sources**
-- [singleton_mixin.py](file://pytradingview/indicators/engine/singleton_mixin.py#L45-L57)
-
-**Section sources**
-- [singleton_mixin.py](file://pytradingview/indicators/engine/singleton_mixin.py#L45-L57)
-
 ## Singleton Reset for Testing
 The `reset()` class method provides a mechanism to reset the singleton instance, primarily intended for testing purposes. This method allows test suites to start with a clean state by destroying the existing singleton instance.
 
@@ -101,9 +78,6 @@ When `reset()` is called:
 - It logs a warning message about the reset operation
 
 The method includes a clear warning that it should not be used in production environments, as resetting a singleton during normal application operation could lead to unpredictable behavior and state inconsistencies.
-
-**Section sources**
-- [singleton_mixin.py](file://pytradingview/indicators/engine/singleton_mixin.py#L60-L72)
 
 ## Application to Core Components
 The singleton pattern is applied to several core components beyond the indicator engine, ensuring global consistency across the application architecture.
@@ -125,9 +99,6 @@ class EventBus {
 +publish_sync(event_type : EventType, data : Optional[Dict], source : Optional[str]) None
 }
 ```
-
-**Diagram sources**
-- [TVEventBus.py](file://pytradingview/core/TVEventBus.py#L54-L215)
 
 ### TVBridge Implementation
 The `TVBridge` class uses the singleton pattern to manage the connection between Python and Node.js components. It ensures that only one bridge instance handles communication, preventing port conflicts and connection race conditions.
@@ -153,9 +124,6 @@ class TVBridge {
 }
 ```
 
-**Diagram sources**
-- [TVBridge.py](file://pytradingview/core/TVBridge.py#L26-L323)
-
 ### Other Singleton Components
 Additional components that implement the singleton pattern include:
 - `IndicatorRegistry`: Manages registration and discovery of trading indicators
@@ -163,12 +131,6 @@ Additional components that implement the singleton pattern include:
 - `TVSubscribeManager`: Manages subscription state across the application
 
 These implementations follow similar patterns to `TVEngineSingleton`, using class-level instance tracking and `get_instance()` methods for access.
-
-**Section sources**
-- [TVEventBus.py](file://pytradingview/core/TVEventBus.py#L54-L215)
-- [TVBridge.py](file://pytradingview/core/TVBridge.py#L26-L323)
-- [indicator_registry.py](file://pytradingview/indicators/indicator_registry.py#L13-L266)
-- [TVObjectPool.py](file://pytradingview/core/TVObjectPool.py#L14-L145)
 
 ## Usage Examples
 Proper singleton usage follows a consistent pattern across the application:
@@ -203,11 +165,6 @@ async def handle_chart_ready(event):
 event_bus.subscribe(EventType.CHART_READY, handle_chart_ready)
 ```
 
-**Section sources**
-- [singleton_mixin.py](file://pytradingview/indicators/engine/singleton_mixin.py)
-- [TVEventBus.py](file://pytradingview/core/TVEventBus.py)
-- [TVBridge.py](file://pytradingview/core/TVBridge.py)
-
 ## Common Pitfalls
 Several common pitfalls should be avoided when working with singletons in this application:
 
@@ -233,7 +190,3 @@ While the core singleton implementation is thread-safe, subclasses must ensure t
 - Avoiding race conditions in setup methods
 - Ensuring atomic operations on shared state
 
-**Section sources**
-- [singleton_mixin.py](file://pytradingview/indicators/engine/singleton_mixin.py)
-- [TVEventBus.py](file://pytradingview/core/TVEventBus.py)
-- [TVBridge.py](file://pytradingview/core/TVBridge.py)

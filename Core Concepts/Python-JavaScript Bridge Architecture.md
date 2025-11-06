@@ -1,14 +1,5 @@
 # Python-JavaScript Bridge Architecture
 
-<cite>
-**Referenced Files in This Document**   
-- [TVBridge.py](file://pytradingview/core/TVBridge.py)
-- [TVBridgeObject.py](file://pytradingview/core/TVBridgeObject.py)
-- [TVWidget.py](file://pytradingview/core/TVWidget.py)
-- [TVObjectPool.py](file://pytradingview/core/TVObjectPool.py)
-- [TVWidgetConfig.py](file://pytradingview/core/TVWidgetConfig.py)
-- [app.py](file://pytradingview/server/app.py)
-</cite>
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -47,14 +38,6 @@ TVBridge --> TVObjectPool
 TVWidgetPy < --> TVObjectPool
 ```
 
-**Diagram sources**
-- [TVBridge.py](file://pytradingview/core/TVBridge.py#L26-L323)
-- [app.py](file://pytradingview/server/app.py#L17-L55)
-
-**Section sources**
-- [TVBridge.py](file://pytradingview/core/TVBridge.py#L26-L323)
-- [app.py](file://pytradingview/server/app.py#L2-L55)
-
 ## Bidirectional Communication Mechanism
 The bridge establishes two communication channels: one for web-to-Python calls and another for Python-to-web calls. This bidirectional architecture allows both environments to initiate method invocations on objects in the other environment.
 
@@ -76,15 +59,6 @@ Web->>Node : Return result
 Node->>Python : Return response
 ```
 
-**Diagram sources**
-- [TVBridge.py](file://pytradingview/core/TVBridge.py#L83-L94)
-- [TVBridge.py](file://pytradingview/core/TVBridge.py#L285-L298)
-- [app.py](file://pytradingview/server/app.py#L27-L35)
-
-**Section sources**
-- [TVBridge.py](file://pytradingview/core/TVBridge.py#L82-L323)
-- [app.py](file://pytradingview/server/app.py#L27-L55)
-
 ## HTTP-based RPC System
 The RPC system is built on FastAPI and uvicorn, providing a high-performance HTTP server for handling incoming method calls from the web environment. The system uses standardized data structures for method calls and responses, enabling consistent communication across the bridge.
 
@@ -105,13 +79,6 @@ I --> K
 J --> K
 K --> L[Send HTTP Response]
 ```
-
-**Diagram sources**
-- [TVBridge.py](file://pytradingview/core/TVBridge.py#L78-L109)
-- [TVBridge.py](file://pytradingview/core/TVBridge.py#L112-L138)
-
-**Section sources**
-- [TVBridge.py](file://pytradingview/core/TVBridge.py#L78-L170)
 
 ## Request/Response Flow
 The request/response flow is centered around two key data structures: TVMethodCall and TVMethodResponse. These classes define the contract for communication between the Python and JavaScript environments.
@@ -139,13 +106,6 @@ TVBridge --> TVMethodResponse : "returns"
 TVObject --> TVMethodCall : "handles"
 TVObject --> TVMethodResponse : "returns"
 ```
-
-**Diagram sources**
-- [TVBridgeObject.py](file://pytradingview/core/TVBridgeObject.py#L3-L42)
-- [TVBridgeObject.py](file://pytradingview/core/TVBridgeObject.py#L45-L81)
-
-**Section sources**
-- [TVBridgeObject.py](file://pytradingview/core/TVBridgeObject.py#L3-L81)
 
 ## Connection Lifecycle Management
 The bridge implements a robust connection lifecycle management system with port discovery and retry mechanisms. The system automatically detects available ports and establishes connections with exponential backoff on failure.
@@ -178,13 +138,6 @@ Bridge->>Bridge : Log connection failure
 end
 ```
 
-**Diagram sources**
-- [TVBridge.py](file://pytradingview/core/TVBridge.py#L217-L242)
-- [TVBridge.py](file://pytradingview/core/TVBridge.py#L250-L283)
-
-**Section sources**
-- [TVBridge.py](file://pytradingview/core/TVBridge.py#L217-L283)
-
 ## Widget Initialization and Configuration
 The bridge facilitates widget initialization by providing configuration data and handling chart readiness events. It uses a callback registration system to notify Python code when key widget events occur.
 
@@ -199,15 +152,6 @@ Widget->>Bridge : chartDataReady event
 Bridge->>Engine : Invoke chart_ready_callback
 Bridge->>Widget : Provide config on widgetInitConfig call
 ```
-
-**Diagram sources**
-- [TVBridge.py](file://pytradingview/core/TVBridge.py#L58-L76)
-- [TVBridge.py](file://pytradingview/core/TVBridge.py#L112-L133)
-- [TVBridge.py](file://pytradingview/core/TVBridge.py#L172-L193)
-
-**Section sources**
-- [TVBridge.py](file://pytradingview/core/TVBridge.py#L58-L193)
-- [TVWidgetConfig.py](file://pytradingview/core/TVWidgetConfig.py#L16-L114)
 
 ## Class Type Handling and Request Routing
 The bridge routes incoming requests based on class type, directing them to specialized handlers for different object types. This routing system enables appropriate processing of method calls for various components.
@@ -229,15 +173,6 @@ F --> M[Get TVObject instance]
 M --> N[Call handle_remote_call]
 ```
 
-**Diagram sources**
-- [TVBridge.py](file://pytradingview/core/TVBridge.py#L101-L108)
-- [TVBridge.py](file://pytradingview/core/TVBridge.py#L140-L143)
-- [TVObjectPool.py](file://pytradingview/core/TVObjectPool.py#L134-L143)
-
-**Section sources**
-- [TVBridge.py](file://pytradingview/core/TVBridge.py#L101-L143)
-- [TVObjectPool.py](file://pytradingview/core/TVObjectPool.py#L134-L143)
-
 ## Security Considerations
 The bridge implements security measures through CORS configuration, allowing broad origin access while maintaining control over credentials and headers. The system is designed for local execution, reducing exposure to external threats.
 
@@ -255,14 +190,6 @@ C --> J{Headers}
 J --> |All headers| K[Allow]
 J --> |Specific headers| L[Check against allowed]
 ```
-
-**Diagram sources**
-- [TVBridge.py](file://pytradingview/core/TVBridge.py#L48-L54)
-- [app.py](file://pytradingview/server/app.py#L19-L25)
-
-**Section sources**
-- [TVBridge.py](file://pytradingview/core/TVBridge.py#L48-L54)
-- [app.py](file://pytradingview/server/app.py#L19-L25)
 
 ## Error Handling Strategies
 The bridge implements comprehensive error handling for network failures and method invocation errors. It uses try-catch blocks around HTTP requests and validates method calls before processing.
@@ -286,12 +213,3 @@ O --> P[Return None]
 N --> |No| Q[Return response]
 ```
 
-**Diagram sources**
-- [TVBridge.py](file://pytradingview/core/TVBridge.py#L165-L170)
-- [TVBridge.py](file://pytradingview/core/TVBridge.py#L295-L298)
-- [TVBridge.py](file://pytradingview/core/TVBridge.py#L314-L319)
-
-**Section sources**
-- [TVBridge.py](file://pytradingview/core/TVBridge.py#L165-L170)
-- [TVBridge.py](file://pytradingview/core/TVBridge.py#L295-L298)
-- [TVBridge.py](file://pytradingview/core/TVBridge.py#L314-L319)

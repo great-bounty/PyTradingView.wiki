@@ -1,19 +1,5 @@
 # Drawing Elements and Visualization
 
-<cite>
-**Referenced Files in This Document**   
-- [TVDrawable](file://pytradingview/indicators/indicator_base.py#L49-L96)
-- [TVSingleShape](file://pytradingview/shapes/TVSingleShape.py#L1-L13)
-- [TVMultipleShape](file://pytradingview/shapes/TVMultipleShape.py#L1-L11)
-- [TVBaseShape](file://pytradingview/shapes/TVBaseShape.py#L132-L187)
-- [TVTrendLine](file://pytradingview/shapes/TVTrendLine.py)
-- [TVArrowUp](file://pytradingview/shapes/TVArrowUp.py)
-- [TVArrowDown](file://pytradingview/shapes/TVArrowDown.py)
-- [TVHorizontalLine](file://pytradingview/shapes/TVHorizontalLine.py)
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py)
-- [drawing_mixin.py](file://pytradingview/indicators/engine/drawing_mixin.py#L19-L294)
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L114-L132)
-</cite>
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -30,10 +16,6 @@
 
 ## Introduction
 This document provides a comprehensive guide to drawing elements and visualization in the PyTradingView framework. It covers the core data structures, drawing systems, shape libraries, and best practices for creating effective trading indicators. The focus is on the `TVDrawable` structure, shape objects, default and custom drawing mechanisms, and practical implementation examples using the false breakout indicator.
-
-**Section sources**
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L49-L96)
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py)
 
 ## TVDrawable Data Structure
 The `TVDrawable` class is the fundamental data structure for representing drawable elements in the PyTradingView framework. It encapsulates both positional data and visual styling information in a single object.
@@ -61,12 +43,6 @@ class TVDrawable {
 TVDrawable --> TVSingleShape : "contains"
 TVDrawable --> TVMultipleShape : "contains"
 ```
-
-**Diagram sources**
-- [TVDrawable](file://pytradingview/indicators/indicator_base.py#L49-L96)
-
-**Section sources**
-- [TVDrawable](file://pytradingview/indicators/indicator_base.py#L49-L96)
 
 ## Shape Objects: TVSingleShape and TVMultipleShape
 Shape objects in PyTradingView are divided into two main categories: `TVSingleShape` for single-point elements and `TVMultipleShape` for multi-point elements. Both inherit from the base `TVBaseShape` class, which provides common properties and methods.
@@ -112,16 +88,6 @@ TVMultipleShape <|-- TVTrendLine
 TVMultipleShape <|-- TVParallelChannel
 ```
 
-**Diagram sources**
-- [TVSingleShape](file://pytradingview/shapes/TVSingleShape.py#L1-L13)
-- [TVMultipleShape](file://pytradingview/shapes/TVMultipleShape.py#L1-L11)
-- [TVBaseShape](file://pytradingview/shapes/TVBaseShape.py#L132-L187)
-
-**Section sources**
-- [TVSingleShape](file://pytradingview/shapes/TVSingleShape.py#L1-L13)
-- [TVMultipleShape](file://pytradingview/shapes/TVMultipleShape.py#L1-L11)
-- [TVBaseShape](file://pytradingview/shapes/TVBaseShape.py#L132-L187)
-
 ## Default Drawing System
 The PyTradingView framework provides an automatic default drawing system that renders signals and drawables based on configuration without requiring custom implementation. This system is activated when an indicator does not override the `draw()` method.
 
@@ -165,12 +131,6 @@ end
 Engine->>Indicator : on_draw_end()
 ```
 
-**Diagram sources**
-- [drawing_mixin.py](file://pytradingview/indicators/engine/drawing_mixin.py#L19-L294)
-
-**Section sources**
-- [drawing_mixin.py](file://pytradingview/indicators/engine/drawing_mixin.py#L19-L294)
-
 ## Custom draw() Method Override
 While the default drawing system handles most use cases, indicators can override the `draw()` method for custom visualization logic. This approach provides complete control over the rendering process but requires more implementation effort.
 
@@ -207,10 +167,6 @@ DrawElements --> TrackEntities["add_drawn_entity() for each element"]
 TrackEntities --> Complete["Drawing completed"]
 HandleErrors --> Complete
 ```
-
-**Section sources**
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L161-L185)
-- [drawing_mixin.py](file://pytradingview/indicators/engine/drawing_mixin.py#L103-L143)
 
 ## Shapes Library Overview
 The PyTradingView framework provides an extensive library of shapes through the `shapes` module, offering a wide range of annotation and analysis tools for trading indicators.
@@ -280,12 +236,6 @@ Annotation --> TVCallout
 Annotation --> TVSticker
 ```
 
-**Section sources**
-- [shapes/](file://pytradingview/shapes/)
-- [TVTrendLine](file://pytradingview/shapes/TVTrendLine.py)
-- [TVArrowUp](file://pytradingview/shapes/TVArrowUp.py)
-- [TVArrowDown](file://pytradingview/shapes/TVArrowDown.py)
-
 ## Example: False Breakout Indicator
 The false breakout indicator demonstrates practical implementation of drawing elements and visualization techniques. This indicator detects false breakouts by identifying when price creates a new high/low and then reverses direction.
 
@@ -333,12 +283,6 @@ Engine->>Chart : Render horizontal trend line
 Engine->>Chart : Render styled arrows
 Chart-->>User : Visual false breakout signals
 ```
-
-**Diagram sources**
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py)
-
-**Section sources**
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py)
 
 ## Entity Management and Drawing Persistence
 Proper entity management is crucial for maintaining drawing persistence and preventing memory leaks. The framework provides several mechanisms for tracking and managing drawn elements.
@@ -393,10 +337,6 @@ DrawElements --> MarkDone["mark_recalculate_done()"]
 MarkDone --> End([Update Complete])
 ```
 
-**Section sources**
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L114-L132)
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L277-L289)
-
 ## Performance Optimization
 Effective performance optimization is essential when rendering multiple drawing elements, especially in real-time trading applications.
 
@@ -448,10 +388,6 @@ Strategies --> SimpleShapes
 Strategies --> Throttling
 Strategies --> CanvasRendering
 ```
-
-**Section sources**
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L277-L289)
-- [drawing_mixin.py](file://pytradingview/indicators/engine/drawing_mixin.py#L145-L187)
 
 ## Best Practices for Visual Clarity
 Creating effective visualizations requires attention to both technical implementation and design principles.
@@ -511,11 +447,6 @@ UX --> ConfigurationOptions
 UX --> ToggleElements
 UX --> SmoothTransitions
 ```
-
-**Section sources**
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py)
-- [TVTrendLine](file://pytradingview/shapes/TVTrendLine.py)
-- [TVArrowUp](file://pytradingview/shapes/TVArrowUp.py)
 
 ## Conclusion
 The PyTradingView framework provides a comprehensive system for creating sophisticated trading visualizations through its `TVDrawable` data structure, extensive shapes library, and flexible drawing mechanisms. By understanding the core components—particularly the points array for positioning and shape objects for styling—developers can create effective indicators that enhance trading analysis.

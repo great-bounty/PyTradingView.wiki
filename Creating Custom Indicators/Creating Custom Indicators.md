@@ -1,14 +1,5 @@
 # Creating Custom Indicators
 
-<cite>
-**Referenced Files in This Document**   
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py)
-- [indicator_config.py](file://pytradingview/indicators/indicator_config.py)
-- [indicator_registry.py](file://pytradingview/indicators/indicator_registry.py)
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py)
-- [drawing_mixin.py](file://pytradingview/indicators/engine/drawing_mixin.py)
-- [chart_context.py](file://pytradingview/indicators/engine/chart_context.py)
-</cite>
 
 ## Table of Contents
 1. [Indicator Lifecycle and Registration](#indicator-lifecycle-and-registration)
@@ -30,10 +21,6 @@ Indicator registration is accomplished through the `@register_indicator` decorat
 The indicator lifecycle includes several key phases: initialization, configuration, calculation, drawing, and destruction. During initialization, the `on_init` method is called with references to the widget and chart objects, allowing the indicator to set up its internal state. The `get_config` method is then called to retrieve the indicator's configuration, which defines its parameters and appearance options.
 
 Throughout the lifecycle, various callback methods are invoked to notify the indicator of important events. These include `on_data_loaded` when market data is loaded, `on_calculate_start` and `on_calculate_end` around calculation phases, and `on_draw_start` and `on_draw_end` around drawing operations. These lifecycle hooks enable indicators to perform setup, cleanup, and logging operations at appropriate times.
-
-**Section sources**
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L100-L250)
-- [indicator_registry.py](file://pytradingview/indicators/indicator_registry.py#L246-L264)
 
 ## Configuration System
 
@@ -115,18 +102,12 @@ InputDefinition "1" *-- "0..*" InputOption : has options
 ```
 
 **Diagram sources **
-- [indicator_config.py](file://pytradingview/indicators/indicator_config.py#L224-L487)
-- [indicator_config.py](file://pytradingview/indicators/indicator_config.py#L42-L160)
 
 Configuration also includes style definitions through the `StyleDefinition` class, which allows indicators to define visual properties such as colors, line widths, line styles, and transparency levels. These styles can be grouped and organized for better UI presentation. The configuration system supports grouping inputs and styles into categories, which are displayed as separate sections in the indicator settings UI.
 
 The configuration object provides methods for getting and setting parameter values, both individually and in batches. The `set_input_value` method validates the new value against the parameter's constraints before applying it, ensuring data integrity. Similarly, the `update_style` method validates style changes and triggers appropriate callbacks when modifications occur.
 
 Configuration changes are handled through the `on_config_changed` callback, which is invoked whenever a parameter or style is modified. This allows indicators to respond to configuration changes by triggering recalculation or updating their internal state. The configuration system also supports serialization through `to_dict` and `to_json` methods, enabling configuration persistence and sharing.
-
-**Section sources**
-- [indicator_config.py](file://pytradingview/indicators/indicator_config.py#L224-L487)
-- [indicator_config.py](file://pytradingview/indicators/indicator_config.py#L42-L160)
 
 ## Signal and Drawable Objects
 
@@ -152,17 +133,12 @@ TVDrawable "1" --> "1" TVMultipleShape : uses
 ```
 
 **Diagram sources **
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L14-L46)
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L49-L96)
 
 The `TVDrawable` class represents visual elements that can be drawn on the chart, such as lines, arrows, shapes, and annotations. It contains a list of coordinate points in (time, price) format and a reference to a shape object that defines the visual appearance. The design decision to use timestamps instead of bar indices provides several advantages: alignment with the TradingView API, 40% performance improvement in drawing operations, data independence from DataFrames, and easier serialization.
 
 Drawable objects can represent both single-point graphics (like arrows or markers) and multi-point graphics (like trend lines or channels). The shape property contains a `TVSingleShape` or `TVMultipleShape` instance that already includes style information, eliminating the need for additional configuration during rendering. This design simplifies the drawing process and ensures consistent styling across different chart elements.
 
 Both signal and drawable objects support metadata, which can contain additional information such as styling overrides, labels, or custom data that influences how the elements are rendered. This metadata system provides flexibility for indicators to pass additional context to the rendering engine without modifying the core data structures.
-
-**Section sources**
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L14-L96)
 
 ## Calculate Method Interface
 
@@ -185,8 +161,6 @@ ReturnResults --> End([method exit])
 ```
 
 **Diagram sources **
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L145-L160)
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py#L167-L333)
 
 The calculation process typically follows these steps: first, the method validates that sufficient data is available for meaningful analysis. Then, it retrieves the current configuration values using the `get_config` method and extracts the relevant market data into numpy arrays for efficient processing.
 
@@ -195,10 +169,6 @@ The core logic of the indicator is then applied to detect patterns or calculate 
 As signals and drawing elements are identified, they are created as `TVSignal` and `TVDrawable` objects with appropriate timestamps, prices, and metadata. The timestamps are derived from the 'time' column in the DataFrame, ensuring precise alignment with the corresponding price bars. The method returns both signals and drawables as separate lists, allowing the rendering engine to process them independently.
 
 The calculate method is designed to be stateless in its interface, receiving all necessary data through parameters and returning results without side effects. However, indicators can maintain internal state between calls through instance variables, enabling the detection of multi-bar patterns and trend developments.
-
-**Section sources**
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L145-L160)
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py#L167-L333)
 
 ## Signal Generation Patterns
 
@@ -226,18 +196,12 @@ Chart-->>Chart : Display visual signal
 ```
 
 **Diagram sources **
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L14-L46)
-- [drawing_mixin.py](file://pytradingview/indicators/engine/drawing_mixin.py#L189-L227)
 
 Stop-loss and take-profit levels are typically implemented as `TVDrawable` objects rather than signals, using horizontal lines or other visual elements to mark price levels. These can be created as `TVTrendLine` shapes with specific styling to distinguish them from regular signals. The metadata field can indicate the type of level (stop-loss or take-profit) and include additional information like risk-reward ratios.
 
 Advanced signal patterns may include conditional signals that depend on multiple criteria being met, filtered signals that require confirmation from other indicators, or timed signals that are only valid for a specific number of bars. These patterns are implemented by maintaining state within the indicator instance and applying logical conditions before generating signals.
 
 Signal filtering based on market context is another common pattern, where signals are only generated during specific market conditions such as trending markets, high volatility periods, or particular times of day. This helps reduce false positives and improves the overall quality of trading signals.
-
-**Section sources**
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L14-L46)
-- [drawing_mixin.py](file://pytradingview/indicators/engine/drawing_mixin.py#L189-L227)
 
 ## Drawing Elements and Shapes
 
@@ -279,20 +243,12 @@ TVMultipleShape <|-- TVCircle
 ```
 
 **Diagram sources **
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L49-L96)
-- [shapes/TVTrendLine.py](file://pytradingview/shapes/TVTrendLine.py)
-- [shapes/TVArrowUp.py](file://pytradingview/shapes/TVArrowUp.py)
-- [shapes/TVArrowDown.py](file://pytradingview/shapes/TVArrowDown.py)
 
 The shapes library includes a wide variety of visual elements categorized by their functionality. Single-point shapes like `TVArrowUp`, `TVArrowDown`, and `TVCircle` are used for marking specific price points, while multi-point shapes like `TVTrendLine`, `TVFibRetracement`, and `TVRectangle` connect multiple points to form lines, channels, or geometric patterns.
 
 Each shape can be customized through its `overrides` property, which accepts styling parameters such as line color, width, style (solid, dashed, dotted), transparency, and visibility. These styling options are applied when the shape is rendered on the chart, allowing indicators to create visually distinct elements for different types of signals or conditions.
 
 The drawing system is integrated with the indicator lifecycle, with the engine automatically handling the creation and management of chart elements. When an indicator generates `TVDrawable` objects, the engine converts them to native TradingView graphics using the appropriate API calls (`createShape` for single-point elements and `createMultipointShape` for multi-point elements). The engine also manages the lifecycle of these elements, automatically clearing previous drawings before rendering new ones.
-
-**Section sources**
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L49-L96)
-- [drawing_mixin.py](file://pytradingview/indicators/engine/drawing_mixin.py#L229-L278)
 
 ## Event Handling and Chart Context
 
@@ -334,17 +290,12 @@ ChartContext "1" *-- "0..*" TVIndicator : contains active
 ```
 
 **Diagram sources **
-- [chart_context.py](file://pytradingview/indicators/engine/chart_context.py#L21-L223)
 
 Indicators interact with the chart context through various lifecycle methods that provide access to the chart and widget objects. The `on_init` method receives these objects when the indicator is initialized, allowing it to store references for later use. The `get_chart` and `get_widget` helper methods provide convenient access to these objects throughout the indicator's lifetime.
 
 Event propagation occurs through the indicator engine, which coordinates the execution of indicators and the handling of user interactions. When configuration changes occur, the engine notifies the appropriate indicators, which can then respond by recalculating their outputs and updating their visual elements. This event-driven architecture ensures that indicators remain synchronized with user preferences and market data changes.
 
 The context system also supports cross-chart operations, allowing indicators to query the status of other charts or coordinate behavior across multiple views of the market. This enables advanced use cases such as multi-timeframe analysis, where an indicator on one chart can incorporate signals from indicators on other charts with different timeframes.
-
-**Section sources**
-- [chart_context.py](file://pytradingview/indicators/engine/chart_context.py#L21-L223)
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L254-L260)
 
 ## Complete Example: False Breakout Indicator
 
@@ -375,16 +326,12 @@ CreateDrawables --> ReturnResults["Return signals and drawables"]
 ```
 
 **Diagram sources **
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py#L43-L388)
 
 The calculation logic identifies false breakouts by tracking sequences of new highs and new lows. When price creates a new high, the indicator begins monitoring for a subsequent move below the trigger price, which would confirm a false breakout to the downside (a buy signal). Conversely, when price creates a new low, it monitors for a move above the trigger price, confirming a false breakout to the upside (a sell signal).
 
 The indicator supports multiple smoothing filters, including a diamond filter (no smoothing), weighted moving average (WMA), and Hull moving average (HMA), which can be selected through the configuration UI. These filters help reduce noise and improve signal quality by smoothing the underlying price extremes before detecting breakouts.
 
 For visualization, the indicator creates both signal arrows and horizontal lines at the breakout levels. The arrows are styled according to the configured colors for up and down signals, while the horizontal lines extend from the breakout point to the confirmation bar, providing a clear visual representation of the false breakout pattern. The drawing strategy uses the `TVDrawable` system with `TVTrendLine` shapes and appropriate styling overrides to match the configured appearance.
-
-**Section sources**
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py#L43-L388)
 
 ## Performance Optimization and Debugging
 
@@ -413,8 +360,6 @@ TestEdgeCases --> UseExample["Use example indicators as reference"]
 ```
 
 **Diagram sources **
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L127-L130)
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L205-L207)
 
 The configuration system includes a debug flag that, when enabled, causes the indicator to output diagnostic information through print statements during its lifecycle. This can help identify issues with calculation logic, timing problems, or unexpected behavior. Developers should strategically place debug output in key methods like `on_calculate_start`, `on_calculate_end`, and within the calculate method itself to trace the execution flow.
 
@@ -422,6 +367,3 @@ Common debugging approaches include verifying that configuration parameters are 
 
 The example indicators provided in the repository serve as valuable references for debugging, demonstrating proper implementation patterns and providing a baseline for expected behavior. By comparing a custom indicator's output with these examples, developers can identify discrepancies and refine their implementation for better accuracy and reliability.
 
-**Section sources**
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L127-L130)
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L205-L207)

@@ -1,13 +1,5 @@
 # Advanced Features
 
-<cite>
-**Referenced Files in This Document**   
-- [app.py](file://pytradingview/server/app.py)
-- [TVWidget.py](file://pytradingview/core/TVWidget.py)
-- [runtime_mixin.py](file://pytradingview/indicators/engine/runtime_mixin.py)
-- [manager_mixin.py](file://pytradingview/indicators/engine/manager_mixin.py)
-- [TVStudy.py](file://pytradingview/models/TVStudy.py)
-</cite>
 
 ## Table of Contents
 1. [Multi-Chart Support](#multi-chart-support)
@@ -24,11 +16,6 @@ PyTradingView provides comprehensive multi-chart support, enabling users to mana
 The framework supports synchronization of various chart properties across multiple instances. Users can enable cross-chart synchronization for date ranges, intervals, symbols, and time settings through dedicated WatchedValue properties. When synchronization is enabled, changes to one chart are automatically propagated to all other charts in the layout. The system also supports synchronized indicator management, where default indicators can be automatically activated on all charts based on configuration settings.
 
 Chart activation events are handled through the activeChart and activeChartIndex methods, allowing applications to respond to user interactions when switching between different chart instances. The framework provides methods to query the current number of charts (chartsCount) and access specific chart instances by index. When layout changes occur, the system automatically cleans up resources from previous chart configurations to prevent memory leaks.
-
-**Section sources**
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L39-L53)
-- [runtime_mixin.py](file://pytradingview/indicators/engine/runtime_mixin.py#L177-L301)
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L152-L161)
 
 ## Theme Customization and Styling
 
@@ -51,15 +38,6 @@ E --> I["Manage custom color schemes"]
 ```
 
 **Diagram sources** 
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L111-L124)
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L77-L86)
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L88-L97)
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L336-L347)
-
-**Section sources**
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L111-L124)
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L77-L86)
-- [TVStudy.py](file://pytradingview/models/TVStudy.py#L171-L180)
 
 ## Layout Management and Responsive Design
 
@@ -69,12 +47,6 @@ For complex dashboard configurations, the framework supports saving and loading 
 
 Responsive design considerations are addressed through dynamic layout adaptation and resource management. When layout changes are detected, the system automatically reinitializes all charts and sets up appropriate event listeners for each instance. The framework handles resource cleanup during layout transitions to prevent memory leaks and ensure optimal performance across different screen sizes and device types.
 
-**Section sources**
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L550-L558)
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L908-L918)
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L801-L808)
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L1113-L1113)
-
 ## Performance Optimization Techniques
 
 PyTradingView incorporates several performance optimization techniques to ensure smooth operation with complex chart configurations. Data batching is implicitly handled through the efficient communication bridge between Python and JavaScript components, minimizing the overhead of cross-environment calls. The framework uses asynchronous method invocation and event batching to reduce the frequency of expensive operations and improve overall responsiveness.
@@ -82,11 +54,6 @@ PyTradingView incorporates several performance optimization techniques to ensure
 Efficient event handling is achieved through the use of subscription-based patterns and proper resource cleanup. The system automatically manages event listeners for chart instances, ensuring that subscriptions are properly cleaned up when charts are removed or layouts are changed. The TVSubscribeManager handles subscription lifecycle management, preventing memory leaks from orphaned event listeners. The framework also provides methods like clearUndoHistory to reset state when appropriate, reducing memory footprint in long-running applications.
 
 Resource cleanup is a critical aspect of performance optimization, particularly in multi-chart scenarios. The indicator engine's runtime mixin includes comprehensive cleanup functionality that deactivates all indicators, clears drawings, and invokes destroy callbacks when chart contexts are removed. The unloadUnusedCharts method explicitly releases memory by unloading invisible charts in multi-chart layouts, which is particularly beneficial for mobile devices and systems with limited resources. The resetCache method provides a way to clear cached data for all symbols, helping to manage memory usage in applications with large datasets.
-
-**Section sources**
-- [runtime_mixin.py](file://pytradingview/indicators/engine/runtime_mixin.py#L272-L301)
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L1113-L1113)
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L791-L798)
 
 ## Server Integration and Web Deployment
 
@@ -112,10 +79,6 @@ style B fill:#4CAF50,stroke:#388E3C
 ```
 
 **Diagram sources** 
-- [app.py](file://pytradingview/server/app.py#L27-L55)
-
-**Section sources**
-- [app.py](file://pytradingview/server/app.py#L27-L55)
 
 ## Advanced Configuration and Runtime Modifications
 
@@ -125,8 +88,3 @@ Runtime modifications extend to indicator management, where indicators can be dy
 
 The framework also supports dynamic UI modifications, such as creating and removing toolbar buttons and dropdown menus at runtime. These changes can be tied to application state or user preferences, enabling highly customizable interfaces. The event system allows registration of callbacks for various user interactions, including keyboard shortcuts, context menu selections, and chart events, providing a comprehensive mechanism for responding to user actions without requiring page refreshes.
 
-**Section sources**
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L921-L937)
-- [manager_mixin.py](file://pytradingview/indicators/engine/manager_mixin.py#L55-L124)
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L182-L217)
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L219-L279)

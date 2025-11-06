@@ -1,14 +1,5 @@
 # TVDatafeed API
 
-<cite>
-**Referenced Files in This Document**   
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py)
-- [TVInterfaces.py](file://pytradingview/datafeed/TVInterfaces.py)
-- [TVCallbacks.py](file://pytradingview/datafeed/TVCallbacks.py)
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py)
-- [TVSymbolInfo.py](file://pytradingview/datafeed/TVSymbolInfo.py)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py)
-</cite>
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -27,17 +18,10 @@ The TVDatafeed API provides a comprehensive framework for integrating custom mar
 
 The API follows the charting_library datafeed-api.d.ts specification and is designed to be extended by subclasses that provide actual data retrieval logic from various sources. The framework supports both polling and WebSocket-based data delivery mechanisms, making it suitable for a wide range of market data providers and use cases.
 
-**Section sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L1-L44)
-
 ## Core Components
 The TVDatafeed API consists of several core components that work together to provide a complete data integration solution. The primary component is the TVDatafeed class, which implements the TVIExternalDatafeed, TVIDatafeedChartApi, and TVIDatafeedQuotesApi interfaces. This class serves as the foundation for custom datafeed implementations and provides the necessary infrastructure for handling data requests and maintaining subscriber state.
 
 The API also includes supporting components such as data structures for bars, symbols, and configuration, as well as callback definitions for asynchronous operations. These components are organized in a modular fashion, allowing developers to focus on implementing the specific methods required for their data source while leveraging the provided infrastructure for common functionality.
-
-**Section sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L45-L162)
-- [TVInterfaces.py](file://pytradingview/datafeed/TVInterfaces.py#L13-L91)
 
 ## Interface Contracts
 The TVDatafeed API defines its functionality through a set of interface contracts that specify the required methods for data integration. These interfaces establish the contract between the TradingView charting system and the custom datafeed implementation.
@@ -64,10 +48,6 @@ TVDatafeed --|> TVIDatafeedChartApi
 TVDatafeed --|> TVIDatafeedQuotesApi
 ```
 
-**Diagram sources**
-- [TVInterfaces.py](file://pytradingview/datafeed/TVInterfaces.py#L13-L91)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L45-L162)
-
 ## Implementation Methods
 The TVDatafeed API requires the implementation of several key methods to support custom market data integration. These methods form the core functionality of the datafeed and are called by the TradingView charting system to retrieve data and manage subscriptions.
 
@@ -90,10 +70,6 @@ Datafeed->>TradingView : Return error
 end
 ```
 
-**Diagram sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L84-L93)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L78-L108)
-
 ### getBars()
 The getBars method retrieves historical bar data for a specified symbol and time period. This method should be implemented to fetch OHLCV (Open, High, Low, Close, Volume) data from the data source and return it to the TradingView charting system.
 
@@ -112,10 +88,6 @@ Implementation->>Datafeed : onError(errorMessage)
 Datafeed->>TradingView : Return error
 end
 ```
-
-**Diagram sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L95-L105)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L110-L140)
 
 ### subscribeBars()
 The subscribeBars method establishes a real-time subscription for bar updates. This method should be implemented to initiate a connection to a real-time data source (such as a WebSocket) and push new bar data to the TradingView charting system as it becomes available.
@@ -136,10 +108,6 @@ Datafeed->>TradingView : Update chart with new bar
 end
 ```
 
-**Diagram sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L107-L122)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L142-L172)
-
 ## Data Structures
 The TVDatafeed API includes several key data structures that define the format of data exchanged between the datafeed and the TradingView charting system.
 
@@ -158,9 +126,6 @@ class TVBar {
 +to_dict() dict
 }
 ```
-
-**Diagram sources**
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py#L9-L48)
 
 ### TVLibrarySymbolInfo
 The TVLibrarySymbolInfo class contains comprehensive metadata about a trading symbol, including its name, description, type, exchange, timezone, and various configuration options.
@@ -187,9 +152,6 @@ class TVLibrarySymbolInfo {
 }
 ```
 
-**Diagram sources**
-- [TVSymbolInfo.py](file://pytradingview/datafeed/TVSymbolInfo.py#L58-L167)
-
 ### TVDatafeedConfiguration
 The TVDatafeedConfiguration class defines the capabilities and options supported by the datafeed implementation, including supported exchanges, resolutions, and feature flags.
 
@@ -208,9 +170,6 @@ class TVDatafeedConfiguration {
 }
 ```
 
-**Diagram sources**
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py#L134-L161)
-
 ## Callback System
 The TVDatafeed API uses a callback-based system to handle asynchronous operations and communicate results back to the TradingView charting system. The TVCallbacks module defines type aliases for all callback functions used in the API.
 
@@ -227,9 +186,6 @@ class TVCallbacks {
 +TVQuotesErrorCallback : Callable[[str], None]
 }
 ```
-
-**Diagram sources**
-- [TVCallbacks.py](file://pytradingview/datafeed/TVCallbacks.py#L25-L67)
 
 ## Example Implementation
 The BADatafeed class provides an example implementation of the TVDatafeed API, demonstrating how to inherit from the base class and implement the required methods for a custom data source.
@@ -259,10 +215,6 @@ class BADatafeed {
 BADatafeed --|> TVDatafeed
 ```
 
-**Diagram sources**
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L25-L172)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L45-L162)
-
 ## Integration with TradingView
 The TVDatafeed API integrates with the TradingView charting system through a well-defined interface that supports both polling and WebSocket-based data delivery. The integration points include symbol discovery, historical data retrieval, and real-time streaming.
 
@@ -270,20 +222,12 @@ For polling-based datafeeds, the getBars method is called periodically by the Tr
 
 The API also supports integration with TradingView's quote system through the getQuotes and subscribeQuotes methods, allowing for real-time price updates and market depth information.
 
-**Section sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L45-L162)
-- [TVInterfaces.py](file://pytradingview/datafeed/TVInterfaces.py#L13-L91)
-
 ## Error Handling and Performance
 The TVDatafeed API includes comprehensive error handling mechanisms to ensure robust operation in various scenarios. Each method that retrieves data includes an onError callback parameter that should be called when an error occurs during data retrieval.
 
 For performance optimization, the API provides mechanisms for efficient data delivery, including the use of metadata to indicate when no more data is available and the ability to reset the cache when necessary. The onResetCacheNeededCallback parameter in the subscribeBars method allows the datafeed to notify the charting system when cached data should be invalidated.
 
 Rate limiting considerations are important for high-frequency data delivery, and implementations should include appropriate throttling mechanisms to prevent overwhelming the data source or the client. The API's design supports both push and pull models, allowing developers to choose the most appropriate approach for their specific use case.
-
-**Section sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L84-L162)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L78-L172)
 
 ## Best Practices
 When implementing a custom datafeed using the TVDatafeed API, several best practices should be followed to ensure optimal performance and reliability:
@@ -298,6 +242,3 @@ When implementing a custom datafeed using the TVDatafeed API, several best pract
 
 Following these best practices will help ensure a robust and reliable integration with the TradingView charting system.
 
-**Section sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L45-L162)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L25-L172)

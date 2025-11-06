@@ -1,19 +1,5 @@
 # API Reference
 
-<cite>
-**Referenced Files in This Document**   
-- [TVEngine.py](file://pytradingview/indicators/indicator_engine.py)
-- [TVWidget.py](file://pytradingview/core/TVWidget.py)
-- [TVChart.py](file://pytradingview/core/TVChart.py)
-- [TVIndicator.py](file://pytradingview/indicators/indicator_base.py)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py)
-- [indicator_config.py](file://pytradingview/indicators/indicator_config.py)
-- [indicator_registry.py](file://pytradingview/indicators/indicator_registry.py)
-- [TVInterfaces.py](file://pytradingview/datafeed/TVInterfaces.py)
-- [TVCallbacks.py](file://pytradingview/datafeed/TVCallbacks.py)
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py)
-- [TVSymbolInfo.py](file://pytradingview/datafeed/TVSymbolInfo.py)
-</cite>
 
 ## Table of Contents
 1. [TVEngine Class](#tvengine-class)
@@ -68,16 +54,6 @@ TVEngine --> TVEngineConfig : "inherits"
 TVEngineRuntime --> TVEngineDrawing : "inherits"
 TVEngineConfig --> TVEngineManager : "inherits"
 ```
-
-**Diagram sources**
-- [indicator_engine.py](file://pytradingview/indicators/indicator_engine.py#L28-L72)
-- [runtime_mixin.py](file://pytradingview/indicators/engine/runtime_mixin.py#L19-L347)
-- [config_mixin.py](file://pytradingview/indicators/engine/config_mixin.py#L13-L271)
-
-**Section sources**
-- [indicator_engine.py](file://pytradingview/indicators/indicator_engine.py#L28-L72)
-- [runtime_mixin.py](file://pytradingview/indicators/engine/runtime_mixin.py#L19-L347)
-- [config_mixin.py](file://pytradingview/indicators/engine/config_mixin.py#L13-L271)
 
 ## TVWidget and TVChart Classes
 
@@ -206,14 +182,6 @@ TVChart --> TVTimezone : "returns"
 TVChart --> TVPane : "returns"
 ```
 
-**Diagram sources**
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L24-L1211)
-- [TVChart.py](file://pytradingview/core/TVChart.py#L46-L1175)
-
-**Section sources**
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L24-L1211)
-- [TVChart.py](file://pytradingview/core/TVChart.py#L46-L1175)
-
 ## TVIndicator Base Class
 
 The `TVIndicator` base class defines a standardized interface for custom indicators in PyTradingView. All custom indicators must inherit from this class and implement the required methods. The class provides a comprehensive lifecycle management system with initialization, data loading, calculation, drawing, and destruction callbacks.
@@ -319,14 +287,6 @@ IndicatorConfig --> InputDefinition : "contains"
 IndicatorConfig --> StyleDefinition : "contains"
 ```
 
-**Diagram sources**
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L99-L404)
-- [indicator_config.py](file://pytradingview/indicators/indicator_config.py#L225-L489)
-
-**Section sources**
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L99-L404)
-- [indicator_config.py](file://pytradingview/indicators/indicator_config.py#L225-L489)
-
 ## TVDatafeed Base Class
 
 The `TVDatafeed` base class provides a complete implementation of the TradingView datafeed API, combining external datafeed, chart API, and quotes API interfaces. It serves as the foundation for implementing custom data sources that can provide historical and real-time market data to TradingView charts.
@@ -396,10 +356,3 @@ TVIDatafeedChartApi --> TVBar : "returns"
 TVIDatafeedChartApi --> TVLibrarySymbolInfo : "uses"
 ```
 
-**Diagram sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L46-L162)
-- [TVInterfaces.py](file://pytradingview/datafeed/TVInterfaces.py#L13-L91)
-
-**Section sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L46-L162)
-- [TVInterfaces.py](file://pytradingview/datafeed/TVInterfaces.py#L13-L91)

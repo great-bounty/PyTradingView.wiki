@@ -1,13 +1,5 @@
 # Indicator Lifecycle Management
 
-<cite>
-**Referenced Files in This Document**   
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py)
-- [indicator_registry.py](file://pytradingview/indicators/indicator_registry.py)
-- [indicator_engine.py](file://pytradingview/indicators/indicator_engine.py)
-- [chart_context.py](file://pytradingview/indicators/engine/chart_context.py)
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py)
-</cite>
 
 ## Table of Contents
 1. [Indicator Lifecycle Overview](#indicator-lifecycle-overview)
@@ -41,14 +33,6 @@ L --> M[Deactivate on_destroy]
 M --> N[Destroy Instance]
 ```
 
-**Diagram sources**
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L114-L404)
-- [indicator_registry.py](file://pytradingview/indicators/indicator_registry.py#L42-L75)
-
-**Section sources**
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L99-L404)
-- [indicator_registry.py](file://pytradingview/indicators/indicator_registry.py#L12-L242)
-
 ## Registration Process
 
 Indicator registration is accomplished through the `@register_indicator` decorator, which automatically registers indicator classes with the `IndicatorRegistry` singleton. The decorator accepts optional parameters for specifying the indicator name and enabling status. When a class is decorated, it is validated to ensure it inherits from `TVIndicator` and then stored in the registry with its configuration metadata.
@@ -75,14 +59,6 @@ class TVIndicator {
 IndicatorRegistry --> TVIndicator : manages
 register_indicator <-- TVIndicator : decorates
 ```
-
-**Diagram sources**
-- [indicator_registry.py](file://pytradingview/indicators/indicator_registry.py#L12-L242)
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L99-L404)
-
-**Section sources**
-- [indicator_registry.py](file://pytradingview/indicators/indicator_registry.py#L246-L264)
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L135-L142)
 
 ## Lifecycle Callback Methods
 
@@ -126,13 +102,6 @@ Engine->>Indicator : deactivate_indicator(name, chart_id)
 Indicator->>Indicator : on_destroy()
 ```
 
-**Diagram sources**
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L189-L249)
-- [indicator_engine.py](file://pytradingview/indicators/indicator_engine.py#L29-L78)
-
-**Section sources**
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L189-L249)
-
 ## Activation and Chart Context Management
 
 The `TVEngine` manages indicator activation through the `activate_indicator` method, which establishes the chart context for indicator instances. When an indicator is activated, the engine creates or retrieves a `ChartContext` that maintains isolated state for that specific chart. This context contains references to the chart object, active indicators, and chart-specific metadata such as symbol and interval information.
@@ -171,14 +140,6 @@ TVEngine --> ChartContextManager : uses
 ChartContext --> TVIndicator : contains
 ```
 
-**Diagram sources**
-- [chart_context.py](file://pytradingview/indicators/engine/chart_context.py#L118-L221)
-- [manager_mixin.py](file://pytradingview/indicators/engine/manager_mixin.py#L40-L56)
-
-**Section sources**
-- [chart_context.py](file://pytradingview/indicators/engine/chart_context.py#L118-L221)
-- [manager_mixin.py](file://pytradingview/indicators/engine/manager_mixin.py#L40-L83)
-
 ## False Breakout Indicator Example
 
 The `FalseBreakoutIndicator` provides a concrete implementation of the indicator lifecycle, demonstrating proper handling of configuration, calculation, and drawing operations. Registered with the `@register_indicator` decorator, this indicator detects false breakout patterns in price action by identifying instances where price creates a new high or low and then reverses direction.
@@ -214,13 +175,6 @@ S --> W[on_draw_start/end: Drawing Management]
 S --> X[on_destroy: Cleanup]
 ```
 
-**Diagram sources**
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py#L43-L389)
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L145-L159)
-
-**Section sources**
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py#L43-L389)
-
 ## State Management and Common Issues
 
 Effective state management is critical for maintaining indicator integrity across the lifecycle. The `TVIndicator` base class provides several state properties, including `_cached_df` for storing historical data, `_last_signals` and `_last_drawables` for caching calculation results, and `_drawn_entities` for tracking created visual elements. These properties enable efficient recalculation and prevent redundant operations when configuration changes occur.
@@ -249,14 +203,6 @@ J --> N[Use async/await for operations]
 J --> O[Validate chart/widget references]
 J --> P[Implement recalculate_and_redraw]
 ```
-
-**Diagram sources**
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L127-L132)
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L365-L404)
-
-**Section sources**
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L127-L132)
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L277-L289)
 
 ## Performance Considerations
 
@@ -288,9 +234,3 @@ K --> M[Clean up on deactivation]
 K --> N[Release large data structures]
 ```
 
-**Diagram sources**
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L365-L404)
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L127-L129)
-
-**Section sources**
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L365-L404)

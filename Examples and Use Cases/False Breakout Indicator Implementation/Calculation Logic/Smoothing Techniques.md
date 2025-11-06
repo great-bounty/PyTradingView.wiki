@@ -1,9 +1,5 @@
 # Smoothing Techniques
 
-<cite>
-**Referenced Files in This Document**   
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py)
-</cite>
 
 ## Table of Contents
 1. [Smoothing Methods Overview](#smoothing-methods-overview)
@@ -19,15 +15,9 @@
 
 The FalseBreakoutIndicator implements three distinct smoothing techniques to filter price signals: Diamond (no smoothing), Weighted Moving Average (WMA), and Hull Moving Average (HMA). These methods are configurable through the `ma_type` parameter and applied to rolling high and low calculations to reduce noise and false signals. The smoothing length is controlled by the `ma_length` parameter, which determines the number of periods used in the calculation. Each method offers different trade-offs between responsiveness and lag, allowing users to optimize the indicator for various market conditions.
 
-**Section sources**
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py#L102-L127)
-
 ## Diamond Smoothing (No Smoothing)
 
 The Diamond smoothing method, represented by the "💎" symbol, applies no smoothing to the price data. This technique preserves the original rolling maximum and minimum values without any filtering, providing the most responsive signal detection. When selected, the indicator passes the raw high and low values directly to the signal generation logic, making it highly sensitive to price movements. This approach is optimal for detecting immediate breakouts but may produce more false signals in volatile markets. The Diamond method has O(1) computational complexity since it requires no additional calculations beyond the initial rolling window operations.
-
-**Section sources**
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py#L350-L354)
 
 ## Weighted Moving Average (WMA)
 
@@ -57,9 +47,6 @@ Given a sample data array [100, 102, 101, 105, 107] with length=5:
 ### Impact on Recent Price Emphasis
 
 The linearly increasing weights create a progressive emphasis on recent prices, with the most recent data point having the highest influence (5× weight in the example). This design reduces lag compared to simple moving averages while maintaining smoothness. The weighting scheme makes the WMA more responsive to recent price changes, which is particularly valuable for breakout detection where timely signal generation is critical.
-
-**Section sources**
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py#L360-L372)
 
 ## Hull Moving Average (HMA)
 
@@ -93,9 +80,6 @@ Using the same sample data [100, 102, 101, 105, 107] with length=5:
 
 The final smoothing step uses a WMA with period \( \sqrt{n} \), which provides optimal smoothing with minimal lag. This square root relationship ensures that the smoothing window grows at a decreasing rate relative to the main period, preserving responsiveness while eliminating noise. The choice of \( \sqrt{n} \) balances the need for smoothness with the requirement for timely signal generation, making HMA particularly effective for trend-following strategies.
 
-**Section sources**
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py#L374-L387)
-
 ## Smoothing Application Logic
 
 The `_apply_smoothing` method serves as the routing mechanism that directs data processing based on the `ma_type` configuration. This method evaluates the smoothing type parameter and delegates the calculation to the appropriate algorithm:
@@ -105,9 +89,6 @@ The `_apply_smoothing` method serves as the routing mechanism that directs data 
 - When `ma_type` is "HMA": Calls the `_hma` method with specified length
 
 The routing logic ensures that only the selected smoothing algorithm is executed, optimizing computational efficiency. The method acts as a factory pattern implementation, abstracting the complexity of algorithm selection from the main calculation flow. This design allows for easy extension with additional smoothing methods by simply adding new conditional branches.
-
-**Section sources**
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py#L350-L358)
 
 ## Performance Analysis
 
@@ -124,9 +105,6 @@ The Diamond method has constant time complexity since it performs no calculation
 ### Processing Efficiency
 
 In practice, the performance differences are most noticeable on large datasets or high-frequency data. The HMA's additional calculations introduce measurable latency, while the Diamond method provides immediate results. WMA offers a balanced compromise, with acceptable performance for most trading applications. The actual execution time depends on implementation efficiency, with vectorized operations in NumPy providing significant speed advantages over iterative approaches.
-
-**Section sources**
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py#L360-L387)
 
 ## Selection Guidelines
 
@@ -155,9 +133,6 @@ Shorter lengths increase sensitivity but also false signals, while longer length
 
 The Diamond method is recommended for confirmation with other indicators, while WMA and HMA can be used as primary smoothing methods depending on the desired trade-off between responsiveness and noise reduction.
 
-**Section sources**
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py#L102-L127)
-
 ## Debugging and Visualization
 
 ### Debugging Unexpected Behavior
@@ -180,5 +155,3 @@ Effective validation methods include:
 
 Use multiple timeframes to validate consistency across different market conditions. Compare results with known benchmarks or alternative implementations to ensure correctness.
 
-**Section sources**
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py#L350-L387)

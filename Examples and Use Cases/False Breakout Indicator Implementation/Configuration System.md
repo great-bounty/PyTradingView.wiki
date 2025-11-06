@@ -1,11 +1,5 @@
 # Configuration System
 
-<cite>
-**Referenced Files in This Document**   
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py)
-- [indicator_config.py](file://pytradingview/indicators/indicator_config.py)
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py)
-</cite>
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -22,9 +16,6 @@
 ## Introduction
 
 The FalseBreakoutIndicator's configuration system provides a comprehensive framework for defining user-configurable inputs and visual styles. This system enables users to customize indicator behavior and appearance through a structured configuration interface. The core of this system is the `get_config` method, which returns an `IndicatorConfig` object containing input definitions and style definitions. This document thoroughly explains the implementation of this configuration system, focusing on how it defines and structures user-configurable parameters and visual elements.
-
-**Section sources**
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py#L42-L387)
 
 ## Configuration System Architecture
 
@@ -91,14 +82,6 @@ InputDefinition --> InputType : "uses"
 InputDefinition --> InputOption : "contains"
 ```
 
-**Diagram sources**
-- [indicator_config.py](file://pytradingview/indicators/indicator_config.py#L224-L487)
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py#L42-L387)
-
-**Section sources**
-- [indicator_config.py](file://pytradingview/indicators/indicator_config.py#L1-L488)
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py#L42-L387)
-
 ## Input Configuration
 
 ### InputDefinition Structure
@@ -132,9 +115,6 @@ class InputType {
 InputDefinition --> InputType : "uses"
 ```
 
-**Diagram sources**
-- [indicator_config.py](file://pytradingview/indicators/indicator_config.py#L42-L160)
-
 ### Core Input Parameters
 
 #### Period Configuration
@@ -154,9 +134,6 @@ The `ma_length` parameter, with ID "ma_length", sets the period for the selected
 
 #### Aggressive Mode Configuration
 The `aggressive` parameter, identified by the ID "aggressive", is a boolean input that enables a more sensitive detection mode. With a default value of False, this parameter is displayed as "Aggressive" in the user interface. When enabled, the indicator uses an alternative detection logic that may generate more signals by considering different price relationships in the calculation of highest and lowest values.
-
-**Section sources**
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py#L67-L137)
 
 ## Style Configuration
 
@@ -179,9 +156,6 @@ class StyleDefinition {
 }
 ```
 
-**Diagram sources**
-- [indicator_config.py](file://pytradingview/indicators/indicator_config.py#L163-L221)
-
 ### Signal Style Definitions
 
 #### False Breakout Up Style
@@ -189,9 +163,6 @@ The `false_breakout_up` style definition controls the appearance of upward false
 
 #### False Breakout Down Style
 The `false_breakout_down` style definition controls the appearance of downward false breakout signals. With an ID of "false_breakout_down", this style is displayed as "False Breakout Down" in the user interface. It uses a green color (#6ce5a0), a line width of 2, a solid line style (0), and has 0% transparency. The style is visible by default and is categorized under the "Signals" group. This style is applied to buy signals, which are generated when a price breaks above a previous high and then reverses downward.
-
-**Section sources**
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py#L142-L163)
 
 ## Configuration Validation and Management
 
@@ -225,17 +196,11 @@ OptionsValidation --> End
 SourceValidation --> End
 ```
 
-**Diagram sources**
-- [indicator_config.py](file://pytradingview/indicators/indicator_config.py#L91-L144)
-
 ### Configuration Management Methods
 
 The `IndicatorConfig` class provides several methods for managing and modifying configuration values at runtime. The `get_input_value` method retrieves the current value of a specified input parameter by its ID. The `set_input_value` method updates a parameter's value, performing validation before applying the change and restoring the previous value if validation fails. The `set_input_values` method allows batch updates of multiple input parameters, returning a list of any errors encountered.
 
 For style management, the `get_style` method retrieves a style definition by its ID, while the `update_style` method modifies one or more properties of a style. Both methods include validation to ensure that updated values are valid and trigger callbacks when changes are successfully applied. The `validate_all` method checks all input parameters and styles for validity, returning a comprehensive list of any errors.
-
-**Section sources**
-- [indicator_config.py](file://pytradingview/indicators/indicator_config.py#L258-L368)
 
 ## Practical Configuration Examples
 
@@ -248,9 +213,6 @@ An aggressive configuration profile would use a shorter period (10), lower minim
 ### Trend-Following Configuration Profile
 A trend-following configuration profile would use moderate values (period: 25, min_period: 6, max_period: 6) with WMA smoothing of length 12. This profile balances sensitivity with filtering, aiming to capture significant breakouts while avoiding excessive noise. The aggressive mode would typically be disabled to maintain a more conservative approach.
 
-**Section sources**
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py#L55-L165)
-
 ## Common Configuration Pitfalls
 
 ### Invalid Parameter Combinations
@@ -261,10 +223,6 @@ Using excessive smoothing (long MA length with HMA or WMA) can introduce signifi
 
 ### Visibility Conflicts
 Disabling the visibility of both signal styles while keeping the indicator enabled can result in a situation where signals are generated but not displayed, leading to confusion about the indicator's operation. Similarly, setting transparency to 100% effectively hides the visual elements while still consuming processing resources.
-
-**Section sources**
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py#L247-L250)
-- [indicator_config.py](file://pytradingview/indicators/indicator_config.py#L196-L208)
 
 ## Configuration Tuning Recommendations
 
@@ -277,9 +235,6 @@ Cryptocurrencies and other highly volatile assets typically require more conserv
 ### Timeframe Scaling
 Configuration parameters should be scaled according to the chart timeframe. On shorter timeframes (1-15 minutes), shorter periods (10-20) are appropriate, while longer timeframes (daily-weekly) require longer periods (30-50) to capture meaningful breakouts. The smoothing length should be proportionally adjusted to maintain consistent filtering characteristics across timeframes.
 
-**Section sources**
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py#L200-L205)
-
 ## Extending the Configuration System
 
 ### Adding New Input Parameters
@@ -290,10 +245,6 @@ New visual elements can be supported by adding `StyleDefinition` instances to th
 
 ### Custom Validation Logic
 While the base system provides standard validation, developers can implement custom validation logic by overriding the `validate` method of `InputDefinition` or by adding validation checks in the `calculate` method before performing computations. This allows for complex validation rules that consider relationships between multiple parameters.
-
-**Section sources**
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py#L55-L165)
-- [indicator_config.py](file://pytradingview/indicators/indicator_config.py#L91-L144)
 
 ## Conclusion
 

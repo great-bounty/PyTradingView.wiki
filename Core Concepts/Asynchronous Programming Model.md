@@ -1,13 +1,5 @@
 # Asynchronous Programming Model
 
-<cite>
-**Referenced Files in This Document**   
-- [TVEngineRuntime.py](file://pytradingview/indicators/engine/runtime_mixin.py)
-- [TVBridge.py](file://pytradingview/core/TVBridge.py)
-- [TVEventBus.py](file://pytradingview/core/TVEventBus.py)
-- [TVSubscribeManager.py](file://pytradingview/core/TVSubscribeManager.py)
-- [TVWidget.py](file://pytradingview/core/TVWidget.py)
-</cite>
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -69,14 +61,6 @@ class TVBridge {
 TVEngineRuntime --> TVBridge : "uses"
 ```
 
-**Diagram sources**
-- [TVEngineRuntime.py](file://pytradingview/indicators/engine/runtime_mixin.py#L19-L347)
-- [TVBridge.py](file://pytradingview/core/TVBridge.py#L25-L321)
-
-**Section sources**
-- [TVEngineRuntime.py](file://pytradingview/indicators/engine/runtime_mixin.py#L19-L347)
-- [TVBridge.py](file://pytradingview/core/TVBridge.py#L25-L321)
-
 ## Event Bus and Event Handling
 
 The TVEventBus class implements a publish-subscribe pattern for event handling, allowing components to communicate without direct dependencies. Events are published asynchronously using the `publish` method, which creates tasks for all subscribed callbacks. For synchronous contexts, the `publish_sync` method is provided, which either creates a task if the event loop is running or runs the coroutine directly otherwise. This ensures that events can be published from both async and sync contexts seamlessly.
@@ -116,16 +100,6 @@ EventBus --> Event : "publishes"
 EventBus --> EventType : "uses"
 ```
 
-**Diagram sources**
-- [TVEventBus.py](file://pytradingview/core/TVEventBus.py#L18-L39)
-- [TVEventBus.py](file://pytradingview/core/TVEventBus.py#L42-L50)
-- [TVEventBus.py](file://pytradingview/core/TVEventBus.py#L53-L213)
-
-**Section sources**
-- [TVEventBus.py](file://pytradingview/core/TVEventBus.py#L18-L39)
-- [TVEventBus.py](file://pytradingview/core/TVEventBus.py#L42-L50)
-- [TVEventBus.py](file://pytradingview/core/TVEventBus.py#L53-L213)
-
 ## TVBridge and WebSocket Communication
 
 The TVBridge class manages communication between the Python backend and the frontend JavaScript components via WebSocket and HTTP requests. It uses FastAPI to create an HTTP server that handles RPC calls from the frontend. The `_handle_web_to_python_call` method processes incoming requests, dispatching them to appropriate handlers based on the class name and method name. For WebSocket communication, the bridge establishes a connection to the Node server, handling retries and port conflicts automatically.
@@ -153,12 +127,6 @@ end
 end
 ```
 
-**Diagram sources**
-- [TVBridge.py](file://pytradingview/core/TVBridge.py#L25-L321)
-
-**Section sources**
-- [TVBridge.py](file://pytradingview/core/TVBridge.py#L25-L321)
-
 ## Async Method Chains and Data Flow
 
 The system's async method chains begin with chart initialization and proceed through data export callbacks. When a chart is ready, the `_on_chart_data_ready` method is called, which subscribes to layout change events and initializes all charts in the current layout. Each chart's data loading is handled by the `_setup_chart_data_listener` method, which sets up a callback for when data is loaded. This callback exports the data and runs indicators on the chart, producing signals and drawables.
@@ -174,12 +142,6 @@ F --> G[Export Data]
 G --> H[Run Indicators]
 H --> I[Produce Signals and Drawables]
 ```
-
-**Diagram sources**
-- [TVEngineRuntime.py](file://pytradingview/indicators/engine/runtime_mixin.py#L19-L347)
-
-**Section sources**
-- [TVEngineRuntime.py](file://pytradingview/indicators/engine/runtime_mixin.py#L19-L347)
 
 ## Performance Considerations
 

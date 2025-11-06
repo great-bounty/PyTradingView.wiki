@@ -1,14 +1,5 @@
 # Real-time Data Streaming
 
-<cite>
-**Referenced Files in This Document**   
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py)
-- [TVInterfaces.py](file://pytradingview/datafeed/TVInterfaces.py)
-- [TVCallbacks.py](file://pytradingview/datafeed/TVCallbacks.py)
-- [TVSymbolInfo.py](file://pytradingview/datafeed/TVSymbolInfo.py)
-- [TVTypes.py](file://pytradingview/datafeed/TVTypes.py)
-</cite>
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -43,14 +34,6 @@ TVDatafeed --> TVLibrarySymbolInfo : references
 Subscriber --> TVSubscribeBarsCallback : invokes
 ```
 
-**Diagram sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L45-L163)
-- [TVCallbacks.py](file://pytradingview/datafeed/TVCallbacks.py#L38-L38)
-
-**Section sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L107-L128)
-- [TVInterfaces.py](file://pytradingview/datafeed/TVInterfaces.py#L40-L48)
-
 ## Subscription Lifecycle Management
 The subscription lifecycle is managed through the `subscribeBars` and `unsubscribeBars` methods, which handle registration, real-time data delivery, and cleanup operations. When a client subscribes to real-time bars, the system registers the subscription with all necessary context including symbol information, resolution, callback functions, and the unique listener GUID.
 
@@ -70,14 +53,6 @@ BADatafeed->>Client : onTick(new_bar)
 Client->>BADatafeed : unsubscribeBars()
 BADatafeed->>TVDatafeed : Remove from _subscribers
 ```
-
-**Diagram sources**
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L142-L172)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L107-L128)
-
-**Section sources**
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L142-L172)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L107-L128)
 
 ## BADatafeed Integration with Real-time Sources
 The BADatafeed implementation demonstrates how to integrate with real-time data sources such as WebSocket connections. The `subscribeBars` method in BADatafeed extends the base TVDatafeed implementation by adding logic to establish connections to external data providers and process incoming real-time data streams.
@@ -102,13 +77,6 @@ HandleConnectionError --> End
 ContinueListening --> ListenForData
 ```
 
-**Diagram sources**
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L25-L172)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L45-L163)
-
-**Section sources**
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L25-L172)
-
 ## Common Issues and Error Handling
 Several common issues can arise in real-time data streaming implementations, including memory leaks from uncleaned subscribers, missed updates due to callback errors, and improper handling of resolution changes. The framework provides mechanisms to address these issues through proper lifecycle management and error handling patterns.
 
@@ -131,14 +99,6 @@ N --> O["Refresh chart data after resolution change"]
 O --> P["Update subscriber configuration"]
 ```
 
-**Diagram sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L107-L128)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L142-L172)
-
-**Section sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L107-L128)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L142-L172)
-
 ## Best Practices for High-Frequency Scenarios
 For high-frequency trading scenarios, several best practices should be followed to ensure thread safety, handle backpressure, and maintain connection reliability. These practices are critical for maintaining system stability and data integrity when processing high volumes of real-time market data.
 
@@ -159,14 +119,6 @@ D --> D2["Maintain connection state"]
 D --> D3["Automatically re-subscribe after reconnect"]
 D --> D4["Validate data continuity after recovery"]
 ```
-
-**Diagram sources**
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L142-L172)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L107-L128)
-
-**Section sources**
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L142-L172)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L107-L128)
 
 ## Conclusion
 The real-time data streaming implementation in PyTradingView provides a robust foundation for delivering market data updates to financial charts. By leveraging the `subscribeBars` and `unsubscribeBars` methods with the `listenerGuid` tracking system and `onTick` callback mechanism, developers can create responsive trading applications that handle real-time data efficiently. The BADatafeed example demonstrates proper integration patterns with external data sources like WebSocket connections, while the comprehensive error handling and best practices ensure reliability even in high-frequency trading scenarios. Proper lifecycle management, thread safety, and connection recovery mechanisms are essential for maintaining data integrity and system stability in production environments.

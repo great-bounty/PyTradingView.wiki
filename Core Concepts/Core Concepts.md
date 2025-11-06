@@ -1,13 +1,5 @@
 # Core Concepts
 
-<cite>
-**Referenced Files in This Document**   
-- [TVBridge.py](file://pytradingview/core/TVBridge.py)
-- [TVEventBus.py](file://pytradingview/core/TVEventBus.py)
-- [TVSubscribeManager.py](file://pytradingview/core/TVSubscribeManager.py)
-- [singleton_mixin.py](file://pytradingview/indicators/engine/singleton_mixin.py)
-- [chart_context.py](file://pytradingview/indicators/engine/chart_context.py)
-</cite>
 
 ## Table of Contents
 1. [Bidirectional Python-JavaScript Bridge Architecture](#bidirectional-python-javascript-bridge-architecture)
@@ -44,13 +36,6 @@ Bridge->>JS : HTTP POST to Node server
 JS->>Bridge : Return result
 Bridge->>Python : Return to caller
 ```
-
-**Diagram sources**
-- [TVBridge.py](file://pytradingview/core/TVBridge.py#L91-L109)
-- [TVBridge.py](file://pytradingview/core/TVBridge.py#L284-L297)
-
-**Section sources**
-- [TVBridge.py](file://pytradingview/core/TVBridge.py#L25-L321)
 
 ## Event-Driven System with EventBus
 
@@ -90,13 +75,6 @@ EventBus --> Event : publishes
 Event --> EventType : has type
 ```
 
-**Diagram sources**
-- [TVEventBus.py](file://pytradingview/core/TVEventBus.py#L53-L213)
-- [TVEventBus.py](file://pytradingview/core/TVEventBus.py#L19-L40)
-
-**Section sources**
-- [TVEventBus.py](file://pytradingview/core/TVEventBus.py#L53-L213)
-
 ## Singleton Pattern Implementation
 
 The framework extensively uses the singleton pattern to ensure global state consistency across the application. This pattern is implemented in several core components, most notably in the `TVEngineSingleton` base class and the `EventBus` class.
@@ -123,13 +101,6 @@ TVEngineSingleton <|-- TVEngine : inherits
 TVEngineSingleton <|-- EventBus : inherits
 ```
 
-**Diagram sources**
-- [singleton_mixin.py](file://pytradingview/indicators/engine/singleton_mixin.py#L15-L85)
-- [TVEventBus.py](file://pytradingview/core/TVEventBus.py#L53-L60)
-
-**Section sources**
-- [singleton_mixin.py](file://pytradingview/indicators/engine/singleton_mixin.py#L15-L85)
-
 ## Asynchronous Programming Model
 
 PyTradingView embraces asynchronous programming throughout its architecture, leveraging Python's `async/await` syntax for non-blocking operations. This model is essential for maintaining responsiveness while handling I/O operations such as HTTP requests and event processing.
@@ -152,15 +123,6 @@ Schedule --> WaitForCompletion["Wait for all tasks to complete"]
 WaitForCompletion --> End([Event Processing Complete])
 CheckAsync --> |No| End
 ```
-
-**Diagram sources**
-- [TVBridge.py](file://pytradingview/core/TVBridge.py#L300-L318)
-- [TVEventBus.py](file://pytradingview/core/TVEventBus.py#L116-L157)
-- [TVSubscribeManager.py](file://pytradingview/core/TVSubscribeManager.py#L43-L56)
-
-**Section sources**
-- [TVBridge.py](file://pytradingview/core/TVBridge.py#L300-L318)
-- [TVEventBus.py](file://pytradingview/core/TVEventBus.py#L116-L157)
 
 ## Data Isolation in Multi-Chart Scenarios
 
@@ -197,13 +159,6 @@ _contexts Dict[str, ChartContext]
 }
 ChartContextManager --> ChartContext : manages
 ```
-
-**Diagram sources**
-- [chart_context.py](file://pytradingview/indicators/engine/chart_context.py#L21-L115)
-- [chart_context.py](file://pytradingview/indicators/engine/chart_context.py#L118-L221)
-
-**Section sources**
-- [chart_context.py](file://pytradingview/indicators/engine/chart_context.py#L21-L221)
 
 ## Practical Examples and Best Practices
 
@@ -267,7 +222,3 @@ Best practices for handling asynchronous operations:
 - **Cleanup**: When shutting down, clear event subscribers and dispose of contexts to prevent memory leaks
 - **Error handling**: Implement proper error handling around bridge communications and event processing
 
-**Section sources**
-- [TVEventBus.py](file://pytradingview/core/TVEventBus.py#L83-L97)
-- [TVBridge.py](file://pytradingview/core/TVBridge.py#L284-L297)
-- [TVSubscribeManager.py](file://pytradingview/core/TVSubscribeManager.py#L23-L28)

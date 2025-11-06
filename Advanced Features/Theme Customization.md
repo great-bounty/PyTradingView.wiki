@@ -1,11 +1,5 @@
 # Theme Customization
 
-<cite>
-**Referenced Files in This Document**   
-- [TVCustomThemes.py](file://pytradingview/core/TVCustomThemes.py)
-- [TVWidget.py](file://pytradingview/core/TVWidget.py)
-- [TVWidgetConfig.py](file://pytradingview/core/TVWidgetConfig.py)
-</cite>
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -22,10 +16,6 @@
 ## Introduction
 
 PyTradingView provides a comprehensive theme customization system that allows developers to control the visual appearance of TradingView charts through multiple approaches. The system supports switching between predefined themes, creating custom color schemes, applying fine-grained styling overrides, and integrating external CSS stylesheets. This documentation covers the complete theme customization capabilities, including the `changeTheme()` method for theme switching, the `TVCustomThemes` API for managing custom themes, the `applyOverrides()` method for targeted styling changes, and supporting methods for external CSS integration and runtime theme value retrieval.
-
-**Section sources**
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L110-L125)
-- [TVCustomThemes.py](file://pytradingview/core/TVCustomThemes.py#L14-L53)
 
 ## Theme Management API Overview
 
@@ -47,14 +37,6 @@ class TVCustomThemes {
 TVWidget --> TVCustomThemes : "provides"
 ```
 
-**Diagram sources**
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L110-L136)
-- [TVCustomThemes.py](file://pytradingview/core/TVCustomThemes.py#L14-L53)
-
-**Section sources**
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L24-L800)
-- [TVCustomThemes.py](file://pytradingview/core/TVCustomThemes.py#L14-L53)
-
 ## Switching Predefined Themes
 
 The `changeTheme()` method allows switching between predefined themes such as "Light" and "Dark". This method accepts the theme name as a required parameter, with optional configuration options and a callback function that executes after the theme change completes. The callback is useful for handling asynchronous theme changes and ensuring that subsequent operations wait for the theme transition to finish.
@@ -71,13 +53,6 @@ TVWidget->>Application : Execute callback function
 Application->>TVWidget : Continue with theme-dependent operations
 ```
 
-**Diagram sources**
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L110-L125)
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L126-L136)
-
-**Section sources**
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L110-L136)
-
 ## Creating and Managing Custom Themes
 
 The `TVCustomThemes` API provides programmatic control over custom color schemes. Developers can create custom themes by defining a dictionary of theme properties and applying them using the `applyCustomThemes()` method. Custom themes can include various visual properties such as background colors, text colors, and element-specific styling. The API also provides a `resetCustomThemes()` method to remove custom themes and revert to default styling.
@@ -92,13 +67,6 @@ CheckResult --> |No| HandleError["Handle Error"]
 HandleError --> ThemeApplied
 ThemeApplied --> End([End])
 ```
-
-**Diagram sources**
-- [TVCustomThemes.py](file://pytradingview/core/TVCustomThemes.py#L19-L27)
-- [TVCustomThemes.py](file://pytradingview/core/TVCustomThemes.py#L37-L45)
-
-**Section sources**
-- [TVCustomThemes.py](file://pytradingview/core/TVCustomThemes.py#L14-L53)
 
 ## Fine-Grained Styling with Overrides
 
@@ -116,33 +84,17 @@ class ThemeOverrideExample {
 }
 ```
 
-**Diagram sources**
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L77-L86)
-
-**Section sources**
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L77-L86)
-
 ## External CSS Integration
 
 The `addCustomCSSFile()` method enables loading external CSS stylesheets to extend or override the default styling. This feature is particularly useful for integrating with existing CSS frameworks, applying complex styling rules, or maintaining consistent branding across applications. CSS files can be loaded from absolute URLs or relative paths to the static folder, allowing for flexible deployment configurations.
-
-**Section sources**
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L66-L75)
 
 ## Runtime Theme Value Retrieval
 
 The `getCSSCustomPropertyValue()` method allows retrieval of current CSS custom property values at runtime. This capability is essential for dynamic theme synchronization, where components need to adapt their appearance based on the current theme settings. By querying specific CSS variables, applications can ensure visual consistency across different chart elements and custom components.
 
-**Section sources**
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L396-L408)
-
 ## Synchronization Across Components
 
 To maintain visual consistency when theme changes occur, applications should implement synchronization mechanisms that update all related components. This can be achieved through event listeners, callback functions, or state management patterns that propagate theme changes throughout the application. The callback parameter in theme-changing methods provides a built-in mechanism for handling asynchronous updates and ensuring that dependent components are updated after theme transitions complete.
-
-**Section sources**
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L110-L136)
-- [TVCustomThemes.py](file://pytradingview/core/TVCustomThemes.py#L19-L27)
 
 ## Performance Considerations
 
@@ -152,10 +104,6 @@ Frequent theme changes can impact application performance, particularly when inv
 - Minimize the use of external CSS files with complex selectors
 - Implement theme change debouncing for user-driven theme selection
 - Cache theme configurations to avoid redundant processing
-
-**Section sources**
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L77-L86)
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L110-L125)
 
 ## Best Practices
 
@@ -168,6 +116,3 @@ When implementing theme customization in PyTradingView applications, follow thes
 - Consider accessibility requirements when designing color schemes
 - Use semantic naming for custom themes to improve maintainability
 
-**Section sources**
-- [TVWidgetConfig.py](file://pytradingview/core/TVWidgetConfig.py#L23-L33)
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L110-L136)

@@ -1,13 +1,5 @@
 # Data Isolation and Multi-Chart Management
 
-<cite>
-**Referenced Files in This Document**   
-- [chart_context.py](file://pytradingview/indicators/engine/chart_context.py)
-- [runtime_mixin.py](file://pytradingview/indicators/engine/runtime_mixin.py)
-- [manager_mixin.py](file://pytradingview/indicators/engine/manager_mixin.py)
-- [config_mixin.py](file://pytradingview/indicators/engine/config_mixin.py)
-- [TVWidget.py](file://pytradingview/core/TVWidget.py)
-</cite>
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -56,13 +48,6 @@ class ChartContextManager {
 ChartContextManager --> ChartContext : "manages"
 ```
 
-**Diagram sources**
-- [chart_context.py](file://pytradingview/indicators/engine/chart_context.py#L20-L115)
-- [chart_context.py](file://pytradingview/indicators/engine/chart_context.py#L118-L221)
-
-**Section sources**
-- [chart_context.py](file://pytradingview/indicators/engine/chart_context.py#L1-L223)
-
 ## Data Isolation Mechanisms
 
 The ChartContext class serves as a data container for each individual chart, storing chart-specific information and maintaining complete isolation from other charts. Each ChartContext instance contains:
@@ -91,10 +76,6 @@ if context:
 
 This architecture ensures that operations on one chart do not affect the state of other charts, providing true data isolation in multi-chart layouts.
 
-**Section sources**
-- [chart_context.py](file://pytradingview/indicators/engine/chart_context.py#L20-L115)
-- [chart_context.py](file://pytradingview/indicators/engine/chart_context.py#L118-L221)
-
 ## Chart Context Lifecycle Management
 
 The lifecycle of chart contexts is tightly integrated with the application's initialization and layout management processes. The lifecycle consists of three main phases: creation, maintenance, and cleanup.
@@ -117,10 +98,6 @@ Runtime->>Runtime : _activate_default_indicators_for_chart()
 Runtime->>Runtime : _setup_chart_data_listener()
 end
 ```
-
-**Diagram sources**
-- [runtime_mixin.py](file://pytradingview/indicators/engine/runtime_mixin.py#L226-L250)
-- [chart_context.py](file://pytradingview/indicators/engine/chart_context.py#L133-L149)
 
 The context creation process involves:
 1. Getting the total number of charts in the current layout
@@ -164,19 +141,11 @@ P --> Q[Process complete]
 E --> |No| Q
 ```
 
-**Diagram sources**
-- [runtime_mixin.py](file://pytradingview/indicators/engine/runtime_mixin.py#L272-L300)
-- [chart_context.py](file://pytradingview/indicators/engine/chart_context.py#L186-L190)
-
 The cleanup process ensures that:
 1. All indicator drawings are cleared from the charts
 2. The on_destroy callback is called for each indicator (allowing for proper cleanup)
 3. All chart contexts are removed from the ChartContextManager
 4. Memory is properly released
-
-**Section sources**
-- [runtime_mixin.py](file://pytradingview/indicators/engine/runtime_mixin.py#L170-L301)
-- [chart_context.py](file://pytradingview/indicators/engine/chart_context.py#L186-L190)
 
 ## Indicator Management in Multi-Chart Scenarios
 
@@ -202,10 +171,6 @@ Manager->>TVIndicator : on_init(widget, chart, chart_id)
 Manager->>Context : add_indicator(name, indicator)
 ```
 
-**Diagram sources**
-- [manager_mixin.py](file://pytradingview/indicators/engine/manager_mixin.py#L59-L83)
-- [chart_context.py](file://pytradingview/indicators/engine/chart_context.py#L43-L52)
-
 The activation process ensures that:
 1. The chart context exists
 2. The indicator is not already active on the chart
@@ -222,10 +187,6 @@ The ChartContextManager also supports operations that span multiple charts:
 - `get_all_contexts()`: Provides access to all chart contexts for batch operations
 
 These methods enable global operations while maintaining the data isolation principles of the architecture.
-
-**Section sources**
-- [manager_mixin.py](file://pytradingview/indicators/engine/manager_mixin.py#L40-L126)
-- [chart_context.py](file://pytradingview/indicators/engine/chart_context.py#L204-L221)
 
 ## Layout Change Event Handling
 
@@ -249,10 +210,6 @@ Event->>Runtime : _handle_layout_changed()
 end
 ```
 
-**Diagram sources**
-- [runtime_mixin.py](file://pytradingview/indicators/engine/runtime_mixin.py#L194-L207)
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L549-L558)
-
 The event subscription process:
 1. Defines a synchronous wrapper function (`on_layout_changed_sync`)
 2. Subscribes this function to the 'layout_changed' event on the TVWidget
@@ -275,10 +232,6 @@ I --> J[Set up data listeners]
 J --> K[Process complete]
 ```
 
-**Diagram sources**
-- [runtime_mixin.py](file://pytradingview/indicators/engine/runtime_mixin.py#L210-L223)
-- [runtime_mixin.py](file://pytradingview/indicators/engine/runtime_mixin.py#L226-L250)
-
 The reinitialization ensures that:
 1. All old chart contexts are properly cleaned up
 2. New chart contexts are created for the new layout
@@ -286,10 +239,6 @@ The reinitialization ensures that:
 4. Data loading listeners are set up for the new charts
 
 This process maintains data integrity and prevents resource leaks when users switch between different chart layouts.
-
-**Section sources**
-- [runtime_mixin.py](file://pytradingview/indicators/engine/runtime_mixin.py#L210-L250)
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L549-L558)
 
 ## Common Issues and Best Practices
 
@@ -327,7 +276,3 @@ Robust error handling should include:
 
 By following these best practices, developers can ensure stable and efficient multi-chart applications with proper data isolation and resource management.
 
-**Section sources**
-- [runtime_mixin.py](file://pytradingview/indicators/engine/runtime_mixin.py#L272-L300)
-- [manager_mixin.py](file://pytradingview/indicators/engine/manager_mixin.py#L151-L167)
-- [chart_context.py](file://pytradingview/indicators/engine/chart_context.py#L163-L176)

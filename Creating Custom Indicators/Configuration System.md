@@ -1,11 +1,5 @@
 # Configuration System
 
-<cite>
-**Referenced Files in This Document**   
-- [indicator_config.py](file://pytradingview/indicators/indicator_config.py)
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py)
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py)
-</cite>
 
 ## Table of Contents
 1. [Indicator Configuration System Overview](#indicator-configuration-system-overview)
@@ -21,9 +15,6 @@
 ## Indicator Configuration System Overview
 
 The indicator configuration system provides a comprehensive framework for managing indicator settings, supporting complex input parameter definitions, style configurations, runtime modifications, automatic UI generation, and robust validation and serialization capabilities. The system is built around the `IndicatorConfig` class, which serves as the central configuration container for trading indicators.
-
-**Section sources**
-- [indicator_config.py](file://pytradingview/indicators/indicator_config.py#L1-L20)
 
 ## IndicatorConfig Class Implementation
 
@@ -42,9 +33,6 @@ Key attributes include:
 
 The class provides methods for retrieving and modifying configuration values, with built-in validation and error handling to ensure data integrity.
 
-**Section sources**
-- [indicator_config.py](file://pytradingview/indicators/indicator_config.py#L224-L256)
-
 ## InputDefinition Class Details
 
 The `InputDefinition` class defines the characteristics of individual input parameters for indicators. Each input parameter has a unique identifier (id), display name, type, default value, and current value. The class supports various input types through the `InputType` enumeration, including INTEGER, FLOAT, BOOLEAN, STRING, COLOR, OPTIONS, and SOURCE.
@@ -58,9 +46,6 @@ Additional properties include:
 - **group**: Categorization for organizing inputs in the UI
 
 The class includes validation logic to ensure input values meet type-specific requirements and constraints. For example, color inputs must be valid hex color strings, and option inputs must have values matching one of the defined options.
-
-**Section sources**
-- [indicator_config.py](file://pytradingview/indicators/indicator_config.py#L42-L160)
 
 ## StyleDefinition Class Details
 
@@ -90,12 +75,6 @@ class StyleDefinition {
 +to_dict() dict
 }
 ```
-
-**Diagram sources**
-- [indicator_config.py](file://pytradingview/indicators/indicator_config.py#L163-L221)
-
-**Section sources**
-- [indicator_config.py](file://pytradingview/indicators/indicator_config.py#L163-L221)
 
 ## Configuration Lifecycle Management
 
@@ -131,15 +110,6 @@ Config-->>User : Return validation error
 end
 ```
 
-**Diagram sources**
-- [indicator_config.py](file://pytradingview/indicators/indicator_config.py#L264-L296)
-- [indicator_config.py](file://pytradingview/indicators/indicator_config.py#L323-L367)
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L135-L142)
-
-**Section sources**
-- [indicator_config.py](file://pytradingview/indicators/indicator_config.py#L264-L367)
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L135-L142)
-
 ## Serialization and UI Integration
 
 The configuration system includes comprehensive serialization methods for persisting and transmitting configuration data. The `to_dict()` method converts the entire configuration to a dictionary format suitable for JSON serialization, while `to_json()` provides a direct JSON string representation with configurable indentation.
@@ -167,12 +137,6 @@ H --> I["from_dict()"]
 I --> J["Restored Configuration"]
 ```
 
-**Diagram sources**
-- [indicator_config.py](file://pytradingview/indicators/indicator_config.py#L392-L455)
-
-**Section sources**
-- [indicator_config.py](file://pytradingview/indicators/indicator_config.py#L392-L455)
-
 ## False Breakout Indicator Example
 
 The false breakout indicator demonstrates a complex configuration with multiple input groups and style definitions. This indicator detects false breakout patterns where price breaks to a new high/low and quickly reverses. The configuration includes:
@@ -185,9 +149,6 @@ The input parameters use various types, including INTEGER for numeric values, OP
 
 This example showcases the configuration system's ability to organize parameters into logical groups, support different input types, and manage complex styling requirements for sophisticated trading indicators.
 
-**Section sources**
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py#L55-L165)
-
 ## Common Issues and Solutions
 
 Several common issues can arise when working with the configuration system, along with their solutions:
@@ -199,10 +160,6 @@ Several common issues can arise when working with the configuration system, alon
 **Race Conditions in Multi-threaded Environments**: When multiple components modify configuration simultaneously, race conditions can occur. The solution is to implement proper synchronization mechanisms and ensure atomic updates to configuration properties.
 
 **Performance Issues with Frequent Updates**: Excessive configuration updates can impact performance. The recommended solution is to batch updates when possible and implement debouncing for UI-driven changes.
-
-**Section sources**
-- [indicator_config.py](file://pytradingview/indicators/indicator_config.py#L264-L296)
-- [indicator_config.py](file://pytradingview/indicators/indicator_config.py#L323-L367)
 
 ## Performance Considerations
 
@@ -218,6 +175,3 @@ When managing configuration updates in real-time scenarios, several performance 
 
 **Network Considerations**: When configuration updates are transmitted over a network, the serialized data size should be minimized. Using efficient serialization formats and compressing data when appropriate can reduce bandwidth usage and improve response times.
 
-**Section sources**
-- [indicator_config.py](file://pytradingview/indicators/indicator_config.py#L298-L314)
-- [indicator_config.py](file://pytradingview/indicators/indicator_config.py#L264-L296)

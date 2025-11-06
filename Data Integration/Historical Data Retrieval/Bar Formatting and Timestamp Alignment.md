@@ -1,11 +1,5 @@
 # Bar Formatting and Timestamp Alignment
 
-<cite>
-**Referenced Files in This Document**   
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py)
-- [TVSymbolInfo.py](file://pytradingview/datafeed/TVSymbolInfo.py)
-</cite>
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -47,12 +41,6 @@ class TVBar {
 }
 ```
 
-**Diagram sources**
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py#L9-L48)
-
-**Section sources**
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py#L9-L48)
-
 ## Timestamp Alignment by Resolution
 
 Proper timestamp alignment is critical for accurate chart rendering and technical analysis calculations. The TradingView platform requires that bar timestamps be precisely aligned to specific time boundaries based on the resolution (timeframe) of the data.
@@ -65,9 +53,6 @@ The alignment requirements are particularly important when converting from local
 
 Failure to properly align timestamps can result in gaps or overlaps in the chart display, incorrect indicator calculations, and synchronization issues between different data series. The system expects monotonic time progression with consistent intervals between bars based on the specified resolution.
 
-**Section sources**
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py#L15-L17)
-
 ## Time Zone and Exchange Session Handling
 
 Proper handling of time zones and exchange sessions is essential for accurate market data representation. The TVLibrarySymbolInfo class contains comprehensive information about each trading symbol, including its exchange timezone in OlsonDB format, trading sessions, and holiday schedules.
@@ -79,9 +64,6 @@ For exchanges that observe daylight saving time, the conversion process must dyn
 The system supports extended trading sessions through the subsessions feature, allowing for pre-market and post-market data to be properly represented. Each subsession can have its own session definition and display properties, enabling accurate representation of complex trading schedules.
 
 When processing historical data, the system must validate that bars fall within valid trading sessions for the specific symbol and date, accounting for exchange holidays and special trading days. This validation helps prevent the inclusion of erroneous data points that could distort technical analysis.
-
-**Section sources**
-- [TVSymbolInfo.py](file://pytradingview/datafeed/TVSymbolInfo.py#L58-L167)
 
 ## Best Practices for Bar Construction
 
@@ -102,10 +84,6 @@ Implement proper error handling for edge cases such as:
 - Duplicate or overlapping bars
 
 Use the TVPeriodParams class to properly handle requests for historical data, respecting the from_, to, and countBack parameters to deliver the requested data range efficiently.
-
-**Section sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L96-L107)
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py#L165-L185)
 
 ## Edge Cases and Validation
 
@@ -145,14 +123,6 @@ HandleError --> End([End])
 FinalOutput --> End
 HandleGap --> FinalOutput
 ```
-
-**Diagram sources**
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py#L9-L48)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L108-L124)
-
-**Section sources**
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py#L9-L48)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L108-L124)
 
 ## Conclusion
 Proper construction of TVBar objects with correctly aligned timestamps is essential for accurate financial charting and technical analysis. By following the guidelines outlined in this document, developers can ensure their market data is properly formatted and synchronized with the TradingView platform's expectations. Key considerations include strict adherence to UTC timestamp alignment based on resolution, proper handling of time zone conversions and daylight saving time transitions, validation of OHLCV integrity, and careful management of edge cases such as holiday sessions and data gaps. Implementing these best practices will result in reliable, accurate, and visually correct chart displays that provide meaningful insights to users.

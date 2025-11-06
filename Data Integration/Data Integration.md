@@ -1,15 +1,5 @@
 # Data Integration
 
-<cite>
-**Referenced Files in This Document**   
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py)
-- [TVInterfaces.py](file://pytradingview/datafeed/TVInterfaces.py)
-- [TVSymbolInfo.py](file://pytradingview/datafeed/TVSymbolInfo.py)
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py)
-- [TVCallbacks.py](file://pytradingview/datafeed/TVCallbacks.py)
-- [TVTypes.py](file://pytradingview/datafeed/TVTypes.py)
-</cite>
 
 ## Table of Contents
 1. [Implementation Requirements for Abstract Methods](#implementation-requirements-for-abstract-methods)
@@ -32,10 +22,6 @@ The `subscribeBars` method establishes real-time data subscriptions for continuo
 
 The `unsubscribeBars` method terminates real-time subscriptions by removing the specified listener from the subscribers dictionary, effectively stopping the flow of real-time updates for that particular subscription.
 
-**Section sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L46-L161)
-- [TVInterfaces.py](file://pytradingview/datafeed/TVInterfaces.py#L22-L72)
-
 ## TVLibrarySymbolInfo Structure for Instrument Metadata
 
 The TVLibrarySymbolInfo structure defines comprehensive metadata for trading instruments, containing both required and optional fields that describe various aspects of a symbol. The required parameters include fundamental information such as the symbol name, description, instrument type, trading session, exchange details, timezone, price format, pricescale, and minimum movement units.
@@ -46,9 +32,6 @@ The structure also defines display configuration options such as `has_empty_bars
 
 Classification metadata includes sector and industry categorization, while currency and unit conversion capabilities are supported through `currency_code`, `original_currency_code`, `unit_id`, and related conversion type fields. Extended trading sessions are handled via `subsession_id` and `subsessions` arrays, and price source information is managed through `price_source_id` and `price_sources` collections.
 
-**Section sources**
-- [TVSymbolInfo.py](file://pytradingview/datafeed/TVSymbolInfo.py#L58-L167)
-
 ## TVBar Data Model for OHLCV Candlestick Data
 
 The TVBar data model represents OHLCV (Open, High, Low, Close, Volume) candlestick data for a specific time period. The model requires a time attribute expressed in milliseconds since Unix epoch in UTC timezone. For daily, weekly, and monthly bars, the time field should represent the trading day at 00:00 UTC rather than the session start time.
@@ -56,9 +39,6 @@ The TVBar data model represents OHLCV (Open, High, Low, Close, Volume) candlesti
 The model includes five core price attributes: open, high, low, and close prices as floating-point values, along with an optional volume attribute. The volume field can be omitted when volume data is not available for the instrument. Each bar instance encapsulates the complete price action for its designated time period, providing the fundamental building block for chart visualization.
 
 The TVBar class provides a `to_dict` method that converts the bar data into a dictionary format suitable for serialization and transmission. This method ensures all attributes are properly formatted and included in the output, maintaining consistency across different data operations and integrations.
-
-**Section sources**
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py#L10-L49)
 
 ## Historical Data Retrieval and Real-Time Streaming Patterns
 
@@ -86,10 +66,6 @@ Datafeed->>Datafeed : Remove subscription from _subscribers
 Datafeed->>DataSource : Close connection if no remaining subscriptions
 ```
 
-**Diagram sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L108-L128)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L142-L172)
-
 ## Error Handling and Disconnection Recovery
 
 Error handling in the TVDatafeed system follows a consistent callback-based approach across all operations. Each method that may encounter errors accepts an onError callback parameter that should be invoked with descriptive error messages when exceptional conditions occur. The TVDatafeedErrorCallback is defined as a callable that accepts a string parameter containing the error description.
@@ -99,11 +75,6 @@ For symbol resolution failures, the `resolveSymbol` method should catch exceptio
 Disconnection recovery mechanisms should be implemented at the data source integration level. When real-time connections are lost, the implementation should attempt automatic reconnection with exponential backoff strategies. Upon successful reconnection, the system should resynchronize data and notify subscribers of any gaps through the onResetCacheNeededCallback.
 
 The framework provides built-in logging through the standard Python logging module, with log messages at INFO level for subscription events and WARNING level for unimplemented methods. Custom implementations should maintain consistent logging practices to facilitate debugging and monitoring.
-
-**Section sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L92-L94)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L87-L108)
-- [TVCallbacks.py](file://pytradingview/datafeed/TVCallbacks.py#L32-L32)
 
 ## Integration Examples with Common Data Sources
 
@@ -128,10 +99,6 @@ H --> I
 I --> J[Return via Callback]
 ```
 
-**Diagram sources**
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L110-L140)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L96-L105)
-
 ## Performance Considerations
 
 Performance optimization for high-frequency data delivery requires careful consideration of several factors. Memory management of historical data caches should implement efficient data structures such as circular buffers or time-based eviction policies to prevent unbounded memory growth. For frequently accessed instruments, pre-fetching and caching of recent bars can reduce latency for client requests.
@@ -142,6 +109,3 @@ For high-frequency data delivery, batch processing of bar updates can improve ef
 
 Network efficiency can be improved through compression of data payloads and efficient serialization formats when communicating with external data sources. Connection pooling and keep-alive strategies should be employed to minimize connection establishment overhead for REST APIs.
 
-**Section sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L57-L58)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L32-L44)

@@ -1,15 +1,5 @@
 # Real-time Update Patterns
 
-<cite>
-**Referenced Files in This Document**   
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py)
-- [TVQuotes.py](file://pytradingview/datafeed/TVQuotes.py)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py)
-- [TVInterfaces.py](file://pytradingview/datafeed/TVInterfaces.py)
-- [TVCallbacks.py](file://pytradingview/datafeed/TVCallbacks.py)
-- [TVSymbolInfo.py](file://pytradingview/datafeed/TVSymbolInfo.py)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py)
-</cite>
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -28,12 +18,6 @@ This document details the real-time update patterns in PyTradingView, focusing o
 PyTradingView distinguishes between two primary types of real-time updates: bar updates and quote updates. Bar updates represent candlestick data (OHLCV) at specific time intervals, while quote updates provide tick-level market data including bid, ask, last price, and other real-time metrics.
 
 Bar updates are delivered through the `subscribeBars` method and processed by the `onTick` callback, which receives `TVBar` objects. These updates are typically used for charting candlestick patterns and technical analysis. Quote updates are delivered through the `subscribeQuotes` method and processed by the `onRealtimeCallback`, which receives `TVQuoteData` objects. These updates are essential for trading functionality, order execution, and market depth analysis.
-
-**Section sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L108-L124)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L143-L157)
-- [TVInterfaces.py](file://pytradingview/datafeed/TVInterfaces.py#L41-L44)
-- [TVInterfaces.py](file://pytradingview/datafeed/TVInterfaces.py#L84-L86)
 
 ## TVBar Structure and Timestamp Precision
 The `TVBar` class represents a single candlestick data point with OHLCV values. It requires precise timestamp formatting in UTC milliseconds since the Unix epoch. For daily, weekly, and monthly bars, the timestamp should represent the trading day at 00:00 UTC, not the session start time.
@@ -62,11 +46,6 @@ class TVBar {
 ```
 
 **Diagram sources **
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py#L9-L48)
-
-**Section sources**
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py#L9-L48)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L108-L124)
 
 ## TVDatafeedQuoteValues Structure
 The `TVDatafeedQuoteValues` class contains the current market data for a symbol, used by various TradingView widgets including the Order Ticket, Legend, Watchlist, Details, News, and Depth of Market. All properties are optional but should be populated to support full trading functionality.
@@ -114,11 +93,6 @@ TVQuoteData --> TVDatafeedQuoteValues : "contains"
 ```
 
 **Diagram sources **
-- [TVQuotes.py](file://pytradingview/datafeed/TVQuotes.py#L10-L54)
-- [TVQuotes.py](file://pytradingview/datafeed/TVQuotes.py#L56-L76)
-
-**Section sources**
-- [TVQuotes.py](file://pytradingview/datafeed/TVQuotes.py#L10-L82)
 
 ## Real-time Update Handlers
 Real-time updates are processed through callback handlers that are registered when subscribing to data streams. The `onTick` callback handles bar updates, receiving complete `TVBar` objects whenever a new bar is available or an existing bar is updated. The `onRealtimeCallback` handles quote updates, receiving arrays of `TVQuoteData` objects containing the latest market data.
@@ -130,12 +104,6 @@ Timing considerations include:
 - Error handling should be implemented to manage connectivity issues and data inconsistencies
 
 The callback types are defined in `TVCallbacks.py` as `TVSubscribeBarsCallback` (Callable[['TVBar'], None]) and `TVQuotesCallback` (Callable[[List['TVQuoteData']], None]), ensuring type safety in the implementation.
-
-**Section sources**
-- [TVCallbacks.py](file://pytradingview/datafeed/TVCallbacks.py#L38-L39)
-- [TVCallbacks.py](file://pytradingview/datafeed/TVCallbacks.py#L51-L52)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L111-L111)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L146-L146)
 
 ## Data Transformation Patterns
 Data from various sources must be transformed into the required TVBar and TVQuoteData formats before being pushed to the update handlers. Common source formats include WebSocket streams, database change data capture (CDC), and message queues.
@@ -159,11 +127,6 @@ For message queues:
 - Push to appropriate callbacks based on message type
 
 The transformation process should include data validation, error handling, and logging to ensure data integrity.
-
-**Section sources**
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L143-L174)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L108-L124)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L143-L157)
 
 ## Performance Considerations
 High-frequency updates require careful performance optimization to maintain system responsiveness and prevent resource exhaustion. Key considerations include message batching, rate limiting, and memory management.
@@ -193,12 +156,6 @@ G --> H[Client Update]
 ```
 
 **Diagram sources **
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L108-L124)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L143-L157)
-
-**Section sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L108-L162)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L143-L174)
 
 ## Out-of-Order Message Handling
 Maintaining data consistency in the presence of out-of-order messages is critical for accurate charting and trading decisions. Network latency and distributed system architecture can result in messages arriving out of chronological order.
@@ -218,7 +175,3 @@ When an out-of-order bar update is received, the system should:
 
 For quote updates, out-of-order messages should be processed based on their timestamps, ensuring that the most recent data is always displayed, regardless of arrival order.
 
-**Section sources**
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py#L9-L48)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L108-L124)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L143-L157)

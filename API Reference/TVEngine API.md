@@ -1,16 +1,5 @@
 # TVEngine API
 
-<cite>
-**Referenced Files in This Document**   
-- [indicator_engine.py](file://pytradingview/indicators/indicator_engine.py)
-- [singleton_mixin.py](file://pytradingview/indicators/engine/singleton_mixin.py)
-- [config_mixin.py](file://pytradingview/indicators/engine/config_mixin.py)
-- [loader_mixin.py](file://pytradingview/indicators/engine/loader_mixin.py)
-- [manager_mixin.py](file://pytradingview/indicators/engine/manager_mixin.py)
-- [remote_mixin.py](file://pytradingview/indicators/engine/remote_mixin.py)
-- [drawing_mixin.py](file://pytradingview/indicators/engine/drawing_mixin.py)
-- [runtime_mixin.py](file://pytradingview/indicators/engine/runtime_mixin.py)
-</cite>
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -27,9 +16,6 @@
 ## Introduction
 
 The TVEngine class serves as the core singleton engine of PyTradingView, orchestrating indicator management, configuration, and execution within the TradingView widget environment. Built with a modular inheritance architecture, TVEngine integrates multiple functional mixins to provide comprehensive capabilities for indicator loading, activation, configuration updates, and remote control via Electron IPC. The engine follows a strict singleton pattern with thread-safe initialization, ensuring exactly one instance exists throughout the application lifecycle. It interacts with the EventBus system for event-driven communication and manages multi-chart contexts for synchronized indicator operations across different layouts.
-
-**Section sources**
-- [indicator_engine.py](file://pytradingview/indicators/indicator_engine.py#L28-L72)
 
 ## Core Architecture
 
@@ -108,16 +94,6 @@ TVEngineDrawing <|-- TVEngineRuntime
 TVEngineRuntime <|-- TVEngine
 ```
 
-**Diagram sources**
-- [indicator_engine.py](file://pytradingview/indicators/indicator_engine.py#L28-L72)
-- [singleton_mixin.py](file://pytradingview/indicators/engine/singleton_mixin.py#L15-L85)
-- [loader_mixin.py](file://pytradingview/indicators/engine/loader_mixin.py#L20-L146)
-- [manager_mixin.py](file://pytradingview/indicators/engine/manager_mixin.py#L20-L200)
-- [config_mixin.py](file://pytradingview/indicators/engine/config_mixin.py#L13-L271)
-- [remote_mixin.py](file://pytradingview/indicators/engine/remote_mixin.py#L14-L215)
-- [drawing_mixin.py](file://pytradingview/indicators/engine/drawing_mixin.py#L19-L294)
-- [runtime_mixin.py](file://pytradingview/indicators/engine/runtime_mixin.py#L19-L347)
-
 ## Singleton Initialization
 
 TVEngine implements a thread-safe singleton pattern through the TVEngineSingleton base class, ensuring exactly one instance exists across the application. The implementation uses a class-level lock to synchronize instance creation, preventing race conditions during initialization. The `get_instance()` class method serves as the primary access point, creating the instance on first call and returning the existing instance thereafter. The singleton maintains an `_initialized` flag to prevent re-initialization and supports a reset mechanism (intended for testing) that deactivates all indicators before clearing the instance reference.
@@ -139,12 +115,6 @@ else Instance exists
 TVEngine-->>Client : Return existing instance
 end
 ```
-
-**Diagram sources**
-- [singleton_mixin.py](file://pytradingview/indicators/engine/singleton_mixin.py#L15-L85)
-
-**Section sources**
-- [singleton_mixin.py](file://pytradingview/indicators/engine/singleton_mixin.py#L15-L85)
 
 ## Configuration Management
 
@@ -172,12 +142,6 @@ ReturnSelf --> End([Configuration Updated])
 HandleResult --> End
 ReturnResults --> End
 ```
-
-**Diagram sources**
-- [config_mixin.py](file://pytradingview/indicators/engine/config_mixin.py#L13-L271)
-
-**Section sources**
-- [config_mixin.py](file://pytradingview/indicators/engine/config_mixin.py#L13-L271)
 
 ## Module Loading System
 
@@ -217,12 +181,6 @@ ReturnTrue --> End
 ReturnCount --> End
 ```
 
-**Diagram sources**
-- [loader_mixin.py](file://pytradingview/indicators/engine/loader_mixin.py#L20-L146)
-
-**Section sources**
-- [loader_mixin.py](file://pytradingview/indicators/engine/loader_mixin.py#L20-L146)
-
 ## Indicator Lifecycle Control
 
 Indicator lifecycle management in TVEngine is handled by the TVEngineManager mixin, which provides methods to activate, deactivate, and query the status of indicators across one or multiple charts. Activation creates a new indicator instance from the registry, associates it with a chart context, and optionally initializes it immediately if the widget and chart are available. Deactivation triggers the indicator's destroy callback to clean up resources before removing it from the context. The system maintains indicator state through ChartContextManager, which tracks active indicators per chart and supports operations on all charts simultaneously when no specific chart ID is provided.
@@ -255,12 +213,6 @@ TVEngine->>Indicator : on_destroy()
 TVEngine->>Context : remove_indicator("FalseBreakout")
 TVEngine-->>Client : Return True
 ```
-
-**Diagram sources**
-- [manager_mixin.py](file://pytradingview/indicators/engine/manager_mixin.py#L20-L200)
-
-**Section sources**
-- [manager_mixin.py](file://pytradingview/indicators/engine/manager_mixin.py#L20-L200)
 
 ## Remote IPC Interface
 
@@ -317,12 +269,6 @@ ReturnError3 --> Bridge
 Bridge --> Client
 ```
 
-**Diagram sources**
-- [remote_mixin.py](file://pytradingview/indicators/engine/remote_mixin.py#L14-L215)
-
-**Section sources**
-- [remote_mixin.py](file://pytradingview/indicators/engine/remote_mixin.py#L14-L215)
-
 ## Runtime Execution Flow
 
 The TVEngineRuntime mixin defines the core execution flow of the engine, from initialization through setup to the main run loop. The process begins with configuration handling and indicator loading, followed by registration of widget callbacks and event listeners. The engine subscribes to the CHART_READY event to initialize charts when they become available. It also listens for layout changes, triggering a complete reinitialization of all charts when the user switches layouts. For each chart, the engine sets up a data loading listener that triggers indicator calculations and drawing when new data arrives, creating a responsive and dynamic trading environment.
@@ -370,19 +316,9 @@ CleanupCharts --> Reinitialize["_initialize_all_charts(widget)"]
 Reinitialize --> Complete["Chart reinitialization completed"]
 ```
 
-**Diagram sources**
-- [runtime_mixin.py](file://pytradingview/indicators/engine/runtime_mixin.py#L19-L347)
-
-**Section sources**
-- [runtime_mixin.py](file://pytradingview/indicators/engine/runtime_mixin.py#L19-L347)
-
 ## Thread Safety and EventBus Integration
 
 TVEngine ensures thread safety through a combination of the singleton pattern's locking mechanism and the EventBus system for synchronized event communication. The singleton's `__new__` method uses a threading.Lock to prevent race conditions during instance creation, while the EventBus provides a thread-safe publish-subscribe mechanism for inter-component communication. The engine subscribes to critical events like CHART_READY and BRIDGE_STARTED, allowing components to react to system state changes in a coordinated manner. This event-driven architecture decouples components and ensures that operations like chart initialization and layout changes are handled consistently across all parts of the system.
-
-**Section sources**
-- [singleton_mixin.py](file://pytradingview/indicators/engine/singleton_mixin.py#L15-L85)
-- [runtime_mixin.py](file://pytradingview/indicators/engine/runtime_mixin.py#L19-L347)
 
 ## Practical Usage Examples
 
@@ -412,9 +348,3 @@ success, error = engine.remote_activate_indicator('FalseBreakout')
 success, error = engine.remote_update_indicator_config('FalseBreakout', {'length': 20})
 ```
 
-**Section sources**
-- [indicator_engine.py](file://pytradingview/indicators/indicator_engine.py#L50-L60)
-- [config_mixin.py](file://pytradingview/indicators/engine/config_mixin.py#L42-L53)
-- [loader_mixin.py](file://pytradingview/indicators/engine/loader_mixin.py#L30-L146)
-- [manager_mixin.py](file://pytradingview/indicators/engine/manager_mixin.py#L40-L56)
-- [remote_mixin.py](file://pytradingview/indicators/engine/remote_mixin.py#L29-L82)

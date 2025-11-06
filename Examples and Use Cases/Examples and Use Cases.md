@@ -1,22 +1,5 @@
 # Examples and Use Cases
 
-<cite>
-**Referenced Files in This Document**   
-- [example.py](file://examples/example.py)
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py)
-- [TVChart.py](file://pytradingview/core/TVChart.py)
-- [TVWidget.py](file://pytradingview/core/TVWidget.py)
-- [indicator_engine.py](file://pytradingview/indicators/indicator_engine.py)
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py)
-- [TVTrendLine.py](file://pytradingview/shapes/TVTrendLine.py)
-- [TVArrowUp.py](file://pytradingview/shapes/TVArrowUp.py)
-- [TVArrowDown.py](file://pytradingview/shapes/TVArrowDown.py)
-- [loader_mixin.py](file://pytradingview/indicators/engine/loader_mixin.py)
-- [manager_mixin.py](file://pytradingview/indicators/engine/manager_mixin.py)
-- [config_mixin.py](file://pytradingview/indicators/engine/config_mixin.py)
-- [runtime_mixin.py](file://pytradingview/indicators/engine/runtime_mixin.py)
-</cite>
 
 ## Table of Contents
 1. [Basic Engine Setup](#basic-engine-setup)
@@ -35,11 +18,6 @@ The engine architecture employs a mixin-based inheritance hierarchy that separat
 
 The setup process automatically handles indicator discovery, registration, and activation based on configuration parameters. When calling the setup method, developers can specify the indicators directory path, enable auto-activation of enabled indicators, and provide custom configuration parameters that will be applied to the widget.
 
-**Section sources**
-- [example.py](file://examples/example.py#L2-L6)
-- [indicator_engine.py](file://pytradingview/indicators/indicator_engine.py#L28-L72)
-- [runtime_mixin.py](file://pytradingview/indicators/engine/runtime_mixin.py#L19-L347)
-
 ## Indicator Implementation Walkthrough
 
 Creating custom indicators in PyTradingView follows a standardized interface defined by the TVIndicator base class. All custom indicators must inherit from this abstract base class and implement the required methods: get_config() for configuration definition and calculate() for signal generation. The indicator lifecycle is managed by the engine, which handles initialization, data loading, calculation, and cleanup events.
@@ -47,10 +25,6 @@ Creating custom indicators in PyTradingView follows a standardized interface def
 The implementation pattern uses dataclasses to define structured data types for signals and drawable elements. TVSignal represents trading signals with properties for signal type (buy/sell), timestamp, price, and metadata. TVDrawable encapsulates visual elements with points (time, price) coordinates and shape configuration. This separation of concerns allows indicators to focus on logic while the engine handles visualization.
 
 Indicators can override optional lifecycle methods such as on_init(), on_data_loaded(), on_calculate_start(), and on_destroy() to implement custom behavior at different stages of the indicator lifecycle. The engine automatically manages chart references, widget connections, and data caching, allowing indicators to focus on their core algorithmic logic without worrying about infrastructure concerns.
-
-**Section sources**
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L5-L406)
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py#L11-L26)
 
 ## False Breakout Indicator Analysis
 
@@ -85,13 +59,6 @@ LoopEnd --> |Yes| ReturnResults["Return Signals and Drawables"]
 ```
 
 **Diagram sources **
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py#L167-L333)
-- [TVArrowUp.py](file://pytradingview/shapes/TVArrowUp.py#L16-L26)
-- [TVArrowDown.py](file://pytradingview/shapes/TVArrowDown.py#L15-L25)
-- [TVTrendLine.py](file://pytradingview/shapes/TVTrendLine.py#L34-L41)
-
-**Section sources**
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py#L43-L389)
 
 ## Custom Datafeed Implementation
 
@@ -102,9 +69,6 @@ The TVDatafeed class implements three core interfaces: IExternalDatafeed for gen
 A production-ready datafeed implementation would connect to a market data provider API, cache frequently requested data, handle authentication and rate limiting, and implement proper error handling and logging. The base implementation provides a foundation with logging and subscriber management, allowing developers to focus on the specific data source integration.
 
 When implementing real-time updates, the datafeed should push new bar data to all subscribed listeners through their onTick callbacks. For historical data, the getBars method should return candlestick data in the format expected by TradingView, along with metadata indicating whether more data is available for pagination.
-
-**Section sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L46-L163)
 
 ## Architectural Patterns
 
@@ -171,18 +135,6 @@ TVDatafeed ..> TVChart : "provides data to"
 ```
 
 **Diagram sources **
-- [indicator_engine.py](file://pytradingview/indicators/indicator_engine.py#L28-L72)
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L100-L406)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L46-L163)
-- [TVChart.py](file://pytradingview/core/TVChart.py#L47-L1175)
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L25-L1213)
-
-**Section sources**
-- [indicator_engine.py](file://pytradingview/indicators/indicator_engine.py#L28-L72)
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L100-L406)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L46-L163)
-- [TVChart.py](file://pytradingview/core/TVChart.py#L47-L1175)
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L25-L1213)
 
 ## Deployment and Productionization
 
@@ -196,10 +148,6 @@ Performance optimization patterns include caching frequently accessed data, impl
 
 Configuration management should be separated from code using environment-specific configuration files or configuration services. Implement health checks and readiness probes for container orchestration platforms like Kubernetes. Set up automated testing and continuous integration/continuous deployment (CI/CD) pipelines to ensure code quality and reliable deployments.
 
-**Section sources**
-- [indicator_engine.py](file://pytradingview/indicators/indicator_engine.py#L28-L72)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L46-L163)
-
 ## Use Case Extensions
 
 The PyTradingView framework can be extended for specific use cases across different financial markets. For cryptocurrency trading, extend the datafeed implementation to connect to popular crypto exchange APIs such as Binance, Coinbase, or Kraken. Implement specialized indicators that account for the unique characteristics of cryptocurrency markets, including high volatility, 24/7 trading, and correlation between different digital assets.
@@ -210,7 +158,3 @@ Futures markets require handling contract rollover logic, where the active contr
 
 Additional use cases include building algorithmic trading systems with risk management rules, creating portfolio monitoring dashboards with multiple correlated instruments, and developing educational tools for technical analysis pattern recognition. The modular architecture allows for combining multiple indicators and strategies, enabling sophisticated multi-timeframe and multi-asset analysis.
 
-**Section sources**
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py#L1-L389)
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L5-L406)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L46-L163)

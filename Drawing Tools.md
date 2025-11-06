@@ -1,19 +1,5 @@
 # Drawing Tools
 
-<cite>
-**Referenced Files in This Document**   
-- [TVShape.py](file://pytradingview/shapes/TVShape.py)
-- [TVShapePoint.py](file://pytradingview/shapes/TVShapePoint.py)
-- [TVBaseShape.py](file://pytradingview/shapes/TVBaseShape.py)
-- [TVChart.py](file://pytradingview/core/TVChart.py)
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py)
-- [drawing_mixin.py](file://pytradingview/indicators/engine/drawing_mixin.py)
-- [TVHeadAndShoulders.py](file://pytradingview/shapes/TVHeadAndShoulders.py)
-- [TVElliottImpulseWave.py](file://pytradingview/shapes/TVElliottImpulseWave.py)
-- [TVParallelChannel.py](file://pytradingview/shapes/TVParallelChannel.py)
-- [TVShapesGroupController.py](file://pytradingview/shapes/TVShapesGroupController.py)
-- [TVObjectPool.py](file://pytradingview/core/TVObjectPool.py)
-</cite>
 
 ## Table of Contents
 1. [Overview of Drawing Capabilities](#overview-of-drawing-capabilities)
@@ -31,10 +17,6 @@
 PyTradingView provides extensive drawing capabilities that allow users to create, modify, and manage various graphical elements on trading charts. These tools are essential for technical analysis, enabling traders to visualize patterns, trends, and key levels. The library supports over 100 shape types across multiple categories, including trendlines, geometric shapes, Fibonacci tools, Gann indicators, and annotation elements. This comprehensive set of drawing tools empowers users to perform detailed chart analysis and implement sophisticated trading strategies.
 
 The drawing system is built on a robust architecture that separates shape definitions from their visual properties, allowing for flexible customization and reuse. Each drawing element is represented as an object with specific properties and methods, making it easy to manipulate programmatically. The system also supports both single-point and multipoint shapes, accommodating a wide range of technical analysis requirements.
-
-**Section sources**
-- [TVShape.py](file://pytradingview/shapes/TVShape.py#L8-L94)
-- [TVBaseShape.py](file://pytradingview/shapes/TVBaseShape.py#L31-L98)
 
 ## Shape Categories and Types
 
@@ -78,9 +60,6 @@ G --> G2[ElliottImpulseWave]
 G --> G3[TrianglePattern]
 ```
 
-**Diagram sources**
-- [TVBaseShape.py](file://pytradingview/shapes/TVBaseShape.py#L31-L98)
-
 ## Common Interface Pattern
 
 The drawing system in PyTradingView follows a consistent interface pattern using the `TVShape` and `TVShapePoint` classes as foundational components. This pattern ensures uniformity across all shape types while providing the flexibility needed for specialized functionality. The `TVShapePoint` class represents individual points on the chart, containing both time (as a UNIX timestamp) and price information. This design allows for precise positioning of drawing elements relative to specific market data points.
@@ -88,10 +67,6 @@ The drawing system in PyTradingView follows a consistent interface pattern using
 The `TVShape` class serves as the base class for all drawing elements, providing common methods for manipulating shapes on the chart. Key methods include `bringToFront()`, `sendToBack()`, `getProperties()`, `setProperties()`, `getPoints()`, and `setPoints()`. These methods enable users to control the visual hierarchy, retrieve and modify shape properties, and manage the coordinates of multipoint shapes. The interface pattern also supports advanced features like selection control, saving options, and object tree visibility through methods such as `isSelectionEnabled()`, `setSavingEnabled()`, and `isShowInObjectsTreeEnabled()`.
 
 For multipoint drawings, the system uses a standardized approach where multiple `TVShapePoint` objects are combined to define the shape's geometry. This pattern is particularly useful for creating trend channels, Fibonacci retracements, and other multi-point technical analysis tools. The interface also supports anchored shapes that maintain their relative position as the chart's time range changes, ensuring consistent visualization across different zoom levels.
-
-**Section sources**
-- [TVShape.py](file://pytradingview/shapes/TVShape.py#L8-L94)
-- [TVShapePoint.py](file://pytradingview/shapes/TVShapePoint.py#L7-L31)
 
 ## Creating Drawings Programmatically
 
@@ -101,10 +76,6 @@ When creating drawings through indicator calculations, the process is typically 
 
 For example, to create a trend channel programmatically, you would first define two parallel trendlines using `TVTrendLine` objects, then use the `TVParallelChannel` shape type with appropriate styling overrides. The creation process automatically handles the conversion of Python objects to the format required by the underlying TradingView API, ensuring seamless integration. The system also supports batch creation of multiple drawings, which can be useful for visualizing complex patterns or multiple time frame analyses.
 
-**Section sources**
-- [TVChart.py](file://pytradingview/core/TVChart.py#L276-L243)
-- [drawing_mixin.py](file://pytradingview/indicators/engine/drawing_mixin.py#L229-L261)
-
 ## Modifying and Removing Drawings
 
 Modifying and removing drawings in PyTradingView is accomplished through a combination of shape manipulation methods and chart-level operations. Once a drawing is created, it can be modified by retrieving its properties, making changes, and applying the updated configuration. The `getProperties()` and `setProperties()` methods of the `TVShape` class allow for dynamic modification of visual attributes such as colors, line styles, and text content. For multipoint shapes, the `getPoints()` and `setPoints()` methods enable adjustment of the shape's geometry by modifying its coordinate points.
@@ -112,11 +83,6 @@ Modifying and removing drawings in PyTradingView is accomplished through a combi
 Drawings can be repositioned in the visual hierarchy using `bringToFront()` and `sendToBack()` methods, which control whether a shape appears above or below other elements on the chart. Individual drawings can be removed using the `removeEntity()` method on the chart object, which requires the entity ID of the shape to be deleted. For bulk operations, the `removeAllShapes()` method clears all drawings from the chart at once, which is useful when refreshing analysis or switching between different chart configurations.
 
 The system also supports grouped operations through the `TVShapesGroupController` class, which allows multiple shapes to be managed as a single unit. Groups can be created from selected shapes, and operations like visibility toggling, locking, and Z-order adjustments can be applied to entire groups. This feature is particularly valuable when working with complex patterns that consist of multiple interrelated elements, such as Elliott wave counts or harmonic patterns.
-
-**Section sources**
-- [TVShape.py](file://pytradingview/shapes/TVShape.py#L53-L61)
-- [TVChart.py](file://pytradingview/core/TVChart.py#L800-L829)
-- [TVShapesGroupController.py](file://pytradingview/shapes/TVShapesGroupController.py#L7-L121)
 
 ## Styling and Customization
 
@@ -174,11 +140,6 @@ TVBaseOverrides <|-- TVHeadAndShouldersOverrides
 TVBaseOverrides <|-- TVElliottImpulseWaveOverrides
 ```
 
-**Diagram sources**
-- [TVParallelChannel.py](file://pytradingview/shapes/TVParallelChannel.py#L5-L27)
-- [TVHeadAndShoulders.py](file://pytradingview/shapes/TVHeadAndShoulders.py#L5-L16)
-- [TVElliottImpulseWave.py](file://pytradingview/shapes/TVElliottImpulseWave.py#L5-L11)
-
 ## Examples of Technical Analysis Patterns
 
 PyTradingView enables the creation of common technical analysis patterns through its comprehensive drawing tools. For trend channels, the `TVParallelChannel` shape can be used to draw parallel trendlines that contain price movement, with customizable extension options and midline visibility. The channel's styling can be adjusted to highlight different market conditions, such as using semi-transparent fills during consolidation phases.
@@ -202,11 +163,6 @@ Chart-->>Indicator : Return entity ID
 Indicator->>Indicator : Store entity ID for management
 ```
 
-**Diagram sources**
-- [TVHeadAndShoulders.py](file://pytradingview/shapes/TVHeadAndShoulders.py#L18-L25)
-- [TVElliottImpulseWave.py](file://pytradingview/shapes/TVElliottImpulseWave.py#L13-L20)
-- [TVParallelChannel.py](file://pytradingview/shapes/TVParallelChannel.py#L28-L35)
-
 ## Performance Considerations
 
 Managing large numbers of drawings in PyTradingView requires careful consideration of performance implications. The system is optimized for efficient rendering, but excessive numbers of shapes can impact chart responsiveness, particularly on lower-end devices or when using complex patterns with many points. The library employs several strategies to mitigate performance issues, including batch processing of drawing operations and efficient memory management of shape objects.
@@ -214,10 +170,6 @@ Managing large numbers of drawings in PyTradingView requires careful considerati
 One key performance consideration is the use of appropriate shape types for specific analytical needs. For example, using a single `TVParallelChannel` is more efficient than creating multiple individual trendlines, as it reduces the number of separate entities that need to be managed. Similarly, grouping related shapes using the `TVShapesGroupController` can improve performance by allowing bulk operations and reducing the overhead of individual shape management.
 
 The system also supports lazy loading and on-demand rendering of drawings, where shapes are only fully instantiated when they become visible in the current chart view. This approach minimizes memory usage and processing overhead for patterns that extend beyond the currently visible time range. Additionally, the library provides methods for temporarily hiding or disabling non-essential drawings during intensive analysis periods, helping to maintain optimal chart performance.
-
-**Section sources**
-- [TVChart.py](file://pytradingview/core/TVChart.py#L800-L829)
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L278-L290)
 
 ## Memory Management and Cleanup
 
@@ -227,6 +179,3 @@ The primary method for memory cleanup is the `clear_all_drawings()` function ava
 
 For long-running applications, it's recommended to implement periodic cleanup routines that remove unused or expired drawings. The object pool provides monitoring capabilities that can be used to track memory usage and identify potential leaks. Additionally, the system automatically handles cleanup of temporary shapes created during user interactions, ensuring that the memory footprint remains stable over extended usage periods.
 
-**Section sources**
-- [TVObjectPool.py](file://pytradingview/core/TVObjectPool.py#L86-L119)
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L278-L290)

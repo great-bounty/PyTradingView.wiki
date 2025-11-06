@@ -1,20 +1,5 @@
 # Real-time Data Streaming
 
-<cite>
-**Referenced Files in This Document**   
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py)
-- [TVCallbacks.py](file://pytradingview/datafeed/TVCallbacks.py)
-- [TVInterfaces.py](file://pytradingview/datafeed/TVInterfaces.py)
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py)
-- [TVSymbolInfo.py](file://pytradingview/datafeed/TVSymbolInfo.py)
-- [TVQuotes.py](file://pytradingview/datafeed/TVQuotes.py)
-- [TVMarks.py](file://pytradingview/datafeed/TVMarks.py)
-- [TVTypes.py](file://pytradingview/datafeed/TVTypes.py)
-- [TVBridge.py](file://pytradingview/core/TVBridge.py)
-- [TVSubscribeManager.py](file://pytradingview/core/TVSubscribeManager.py)
-- [TVSubscription.py](file://pytradingview/core/TVSubscription.py)
-</cite>
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -57,21 +42,12 @@ style SM fill:#bbf,stroke:#333
 style TB fill:#f96,stroke:#333
 ```
 
-**Diagram sources**
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L25-L172)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L46-L161)
-- [TVSubscribeManager.py](file://pytradingview/core/TVSubscribeManager.py#L5-L107)
-
 ## WebSocket Connection Management
 Establishing and maintaining reliable WebSocket connections to market data providers is critical for real-time data streaming. The connection management system must handle reconnection logic, message ordering, and error recovery to ensure data integrity.
 
 The framework provides a foundation for WebSocket integration through the `BADatafeed` class, which inherits from `TVDatafeed`. When implementing real-time data feeds, the `subscribeBars` method serves as the entry point for establishing WebSocket connections. This method receives the symbol information, resolution, and callback function for delivering new bars.
 
 Connection resilience is achieved through exponential backoff retry mechanisms and message sequencing to maintain proper ordering. The system should validate incoming messages for continuity and request historical data to fill any gaps that occur during connection interruptions. Message deduplication is also essential to prevent duplicate bar updates from affecting chart accuracy.
-
-**Section sources**
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L142-L172)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L107-L122)
 
 ## Real-time Bar Updates
 Processing incoming tick data into OHLCV bars at various timeframes requires careful aggregation logic to ensure accurate representation of market activity. The bar aggregation system must handle the conversion of raw tick data into properly formatted bars that conform to the TradingView datafeed specification.
@@ -96,10 +72,6 @@ CheckComplete --> |Yes| EmitBar
 WaitForNextTick --> End([Processing Complete])
 EmitBar --> End
 ```
-
-**Diagram sources**
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py#L10-L38)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L142-L172)
 
 ## Streaming Quotes Implementation
 Real-time quote updates provide current market prices to TradingView widgets through the TVQuotes system. The implementation involves subscribing to quote data from market providers and formatting it according to the TradingView quote data structure.
@@ -144,10 +116,6 @@ class TVDatafeed {
 }
 TVDatafeed --> TVQuoteData : "emits"
 ```
-
-**Diagram sources**
-- [TVQuotes.py](file://pytradingview/datafeed/TVQuotes.py#L9-L75)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L142-L155)
 
 ## Time-based Marks Broadcasting
 Time-based marks provide visual indicators on specific bars or the timescale, enhancing chart analysis with event annotations. The system supports two types of marks: `TVMark` for bar-level annotations and `TVTimescaleMark` for timescale annotations.
@@ -196,10 +164,6 @@ TVDatafeed --> TVMark : "provides"
 TVDatafeed --> TVTimescaleMark : "provides"
 ```
 
-**Diagram sources**
-- [TVMarks.py](file://pytradingview/datafeed/TVMarks.py#L10-L95)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L51-L71)
-
 ## Subscription Lifecycle Management
 Efficient management of symbol subscriptions is crucial for performance and resource utilization in real-time data systems. The subscription management system handles the lifecycle of data subscriptions, ensuring that resources are properly allocated and released when charts subscribe to or unsubscribe from market data.
 
@@ -230,11 +194,6 @@ DF->>SM : unsubscribe('bar_update', handler)
 SM->>SM : Remove handler from _event_handlers
 ```
 
-**Diagram sources**
-- [TVSubscribeManager.py](file://pytradingview/core/TVSubscribeManager.py#L5-L107)
-- [TVSubscription.py](file://pytradingview/core/TVSubscription.py#L13-L82)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L107-L128)
-
 ## TVBridge Integration
 The TVBridge system serves as the communication layer between the Python backend and the TradingView frontend, enabling real-time data push from the server to the client. It implements an HTTP server using FastAPI that handles RPC calls and facilitates bidirectional communication.
 
@@ -261,10 +220,6 @@ FE-->>BR : Response
 end
 ```
 
-**Diagram sources**
-- [TVBridge.py](file://pytradingview/core/TVBridge.py#L25-L322)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L46-L161)
-
 ## Memory Management and Synchronization
 Effective memory management and synchronization are critical when broadcasting real-time updates to multiple charts or indicators. The system must handle concurrent access to shared data structures, prevent memory leaks, and manage backpressure to maintain performance under high load.
 
@@ -273,11 +228,6 @@ The framework addresses these concerns through several mechanisms. The `TVSubscr
 For backpressure handling, the system should implement queue-based buffering with configurable limits. When the processing rate cannot keep up with incoming data, excess messages should be either dropped (for non-critical updates) or batched together. The `publish_async` method in TVSubscribeManager creates asyncio tasks for each handler and tracks them in `_cleanup_tasks`, ensuring that completed tasks are properly cleaned up.
 
 Memory efficiency is further enhanced by using object pooling patterns and reusing data structures where possible. For example, `TVBar` objects can be reused after they are no longer needed, reducing garbage collection overhead. The system should also implement proper cleanup of abandoned subscriptions and close WebSocket connections when they are no longer required by any active charts.
-
-**Section sources**
-- [TVSubscribeManager.py](file://pytradingview/core/TVSubscribeManager.py#L5-L107)
-- [TVBridge.py](file://pytradingview/core/TVBridge.py#L25-L322)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L55-L57)
 
 ## Complete Implementation Example
 The following example demonstrates a complete implementation of a real-time datafeed that connects to a live market data source, processes tick data into bars, and broadcasts updates to TradingView charts. The implementation includes reconnection logic, proper subscription management, and error handling.
@@ -311,7 +261,3 @@ style SubReq fill:#f96,stroke:#333
 style Emit fill:#6f9,stroke:#333
 ```
 
-**Diagram sources**
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L25-L172)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L107-L128)
-- [TVBridge.py](file://pytradingview/core/TVBridge.py#L284-L297)

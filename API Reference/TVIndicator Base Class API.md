@@ -1,13 +1,5 @@
 # TVIndicator Base Class API
 
-<cite>
-**Referenced Files in This Document**   
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py)
-- [indicator_config.py](file://pytradingview/indicators/indicator_config.py)
-- [indicator_registry.py](file://pytradingview/indicators/indicator_registry.py)
-- [config_mixin.py](file://pytradingview/indicators/engine/config_mixin.py)
-- [drawing_mixin.py](file://pytradingview/indicators/engine/drawing_mixin.py)
-</cite>
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -20,9 +12,6 @@
 
 ## Introduction
 The TVIndicator base class serves as the foundation for all custom indicators in the PyTradingView framework. This abstract base class defines the interface and core functionality that all indicators must implement, providing a standardized approach to indicator development, configuration management, signal generation, and chart integration. The class implements the Abstract Base Class (ABC) pattern to enforce implementation of critical methods while providing helper methods for common operations.
-
-**Section sources**
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L99-L404)
 
 ## Indicator Lifecycle Methods
 
@@ -43,10 +32,6 @@ Indicator->>Indicator : get_config()
 Indicator->>Engine : Initialization complete
 ```
 
-**Diagram sources**
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L189-L206)
-- [indicator_registry.py](file://pytradingview/indicators/indicator_registry.py#L108-L129)
-
 ### Data Processing Lifecycle
 The indicator lifecycle includes several callback methods that are invoked during data processing:
 
@@ -58,9 +43,6 @@ The indicator lifecycle includes several callback methods that are invoked durin
 - `on_destroy()`: Called when the indicator is being destroyed, for cleanup operations
 
 These methods provide visibility into the indicator's execution flow and enable debugging through optional debug output when the configuration's debug flag is enabled.
-
-**Section sources**
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L208-L249)
 
 ## Configuration System
 
@@ -152,14 +134,6 @@ IndicatorConfig "1" -- "0..*" StyleDefinition : contains
 InputDefinition "1" -- "0..*" InputOption : has options
 ```
 
-**Diagram sources**
-- [indicator_config.py](file://pytradingview/indicators/indicator_config.py#L225-L487)
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L293-L355)
-
-**Section sources**
-- [indicator_config.py](file://pytradingview/indicators/indicator_config.py#L18-L487)
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L293-L355)
-
 ## Signal Generation and Drawing
 
 The TVIndicator class provides a standardized approach to signal generation and visual representation on charts through data structures and drawing methods.
@@ -211,13 +185,6 @@ class TVIndicator {
 TVIndicator "1" -- "0..*" TVSignal : generates
 TVIndicator "1" -- "0..*" TVDrawable : generates
 ```
-
-**Diagram sources**
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L14-L96)
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L145-L185)
-
-**Section sources**
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L14-L185)
 
 ## Registration System
 
@@ -283,13 +250,6 @@ class TVIndicator {
 IndicatorRegistry "1" -- "0..*" TVIndicator : manages
 register_indicator --> IndicatorRegistry : uses
 ```
-
-**Diagram sources**
-- [indicator_registry.py](file://pytradingview/indicators/indicator_registry.py#L12-L242)
-- [indicator_registry.py](file://pytradingview/indicators/indicator_registry.py#L246-L264)
-
-**Section sources**
-- [indicator_registry.py](file://pytradingview/indicators/indicator_registry.py#L12-L264)
 
 ## Implementation Examples
 
@@ -401,10 +361,6 @@ class CustomPatternIndicator(TVIndicator):
                 self.add_drawn_entity(entity_id.result())
 ```
 
-**Section sources**
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L135-L159)
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L161-L185)
-
 ## Integration with TVEngine
 
 The TVIndicator class integrates with the TVEngine through a modular architecture that handles indicator lifecycle management, configuration updates, and drawing operations.
@@ -448,7 +404,3 @@ N --> O[Update complete]
 
 The `update_config()`, `update_input_value()`, and `update_style()` methods automatically set the `needs_recalculate` flag, which can be checked with `needs_recalculate()` and cleared with `mark_recalculate_done()`.
 
-**Section sources**
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L357-L404)
-- [drawing_mixin.py](file://pytradingview/indicators/engine/drawing_mixin.py#L31-L102)
-- [config_mixin.py](file://pytradingview/indicators/engine/config_mixin.py#L212-L235)

@@ -1,12 +1,5 @@
 # Symbol Resolution
 
-<cite>
-**Referenced Files in This Document**   
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py)
-- [TVSymbolInfo.py](file://pytradingview/datafeed/TVSymbolInfo.py)
-- [TVInterfaces.py](file://pytradingview/datafeed/TVInterfaces.py)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py)
-</cite>
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -20,10 +13,6 @@
 ## Introduction
 
 The `resolveSymbol` method is a critical component of the TradingView datafeed integration, responsible for providing complete symbol metadata to the charting library. This document provides comprehensive guidance on implementing the `resolveSymbol` method to deliver fully populated `TVLibrarySymbolInfo` objects. The method serves as the bridge between raw market data and the visual charting interface, ensuring that all necessary symbol metadata is accurately conveyed for proper chart rendering and functionality. The implementation must handle symbol resolution requests, construct appropriate symbol information objects, and manage error conditions gracefully to ensure a robust user experience.
-
-**Section sources**
-- [TVInterfaces.py](file://pytradingview/datafeed/TVInterfaces.py#L31-L33)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L84-L93)
 
 ## Core Data Structure: TVLibrarySymbolInfo
 
@@ -49,12 +38,6 @@ class TVLibrarySymbolInfo {
 }
 ```
 
-**Diagram sources**
-- [TVSymbolInfo.py](file://pytradingview/datafeed/TVSymbolInfo.py#L58-L167)
-
-**Section sources**
-- [TVSymbolInfo.py](file://pytradingview/datafeed/TVSymbolInfo.py#L58-L167)
-
 ## Implementation of resolveSymbol Method
 
 The `resolveSymbol` method implementation in the `BADatafeed` class demonstrates the proper pattern for resolving symbol information. The method takes a symbol name and callback functions for success and error handling, constructing a `TVLibrarySymbolInfo` object with complete metadata before invoking the resolution callback. The implementation includes error handling to catch exceptions during symbol resolution and properly report them through the error callback. The example shows a simplified approach where symbol information is constructed with default values, but in production systems, this would typically involve querying a database or external API to retrieve accurate symbol metadata.
@@ -73,12 +56,6 @@ Datafeed->>Client : onResolve(symbol_info)
 Note over Datafeed,Client : Symbol successfully resolved
 ```
 
-**Diagram sources**
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L78-L108)
-
-**Section sources**
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L78-L108)
-
 ## Field-by-Field Analysis of TVLibrarySymbolInfo
 
 ### Required Fields
@@ -96,9 +73,6 @@ The `TVLibrarySymbolInfo` structure requires several essential fields that defin
 - **pricescale**: Defines the price precision as a power of 10 (e.g., 100 = 2 decimal places)
 - **minmov**: Minimum price movement units (tick size in price scale units)
 
-**Section sources**
-- [TVSymbolInfo.py](file://pytradingview/datafeed/TVSymbolInfo.py#L66-L76)
-
 ### Optional Fields
 
 In addition to required fields, the structure supports numerous optional fields that enhance functionality:
@@ -113,9 +87,6 @@ In addition to required fields, the structure supports numerous optional fields 
 - **has_daily**: Boolean indicating support for daily bars
 - **has_weekly_and_monthly**: Boolean indicating support for weekly/monthly bars
 - **visible_plots_set**: Default visible plots configuration ("ohlcv", "candles", etc.)
-
-**Section sources**
-- [TVSymbolInfo.py](file://pytradingview/datafeed/TVSymbolInfo.py#L104-L131)
 
 ## Relationship Between Symbol Metadata and Chart Functionality
 
@@ -142,13 +113,6 @@ style L fill:#f9f,stroke:#333
 style M fill:#f9f,stroke:#333
 ```
 
-**Diagram sources**
-- [TVSymbolInfo.py](file://pytradingview/datafeed/TVSymbolInfo.py#L58-L167)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L78-L108)
-
-**Section sources**
-- [TVSymbolInfo.py](file://pytradingview/datafeed/TVSymbolInfo.py#L58-L167)
-
 ## Common Issues and Troubleshooting
 
 Several common issues can arise during symbol resolution that affect chart functionality:
@@ -161,10 +125,6 @@ Several common issues can arise during symbol resolution that affect chart funct
 - **Missing error handling**: Uncaught exceptions during symbol resolution can cause the entire datafeed to fail
 
 These issues typically manifest as chart loading errors, incorrect price displays, or missing data. Proper validation and comprehensive error handling are essential to prevent these problems.
-
-**Section sources**
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L78-L108)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L84-L93)
 
 ## Best Practices for Error Handling and Validation
 
@@ -180,6 +140,3 @@ Effective implementation of the `resolveSymbol` method requires robust error han
 
 The `BADatafeed` implementation demonstrates these best practices by wrapping the symbol resolution logic in a try-except block and logging errors with descriptive messages before invoking the error callback.
 
-**Section sources**
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L78-L108)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L84-L93)

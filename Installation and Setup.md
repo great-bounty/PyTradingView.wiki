@@ -1,17 +1,5 @@
 # Installation and Setup
 
-<cite>
-**Referenced Files in This Document**   
-- [README.md](file://README.md)
-- [pyproject.toml](file://pyproject.toml)
-- [requirements.txt](file://requirements.txt)
-- [requirements-dev.txt](file://requirements-dev.txt)
-- [setup.py](file://setup.py)
-- [pytradingview/indicators/indicator_engine.py](file://pytradingview/indicators/indicator_engine.py)
-- [pytradingview/core/TVWidgetConfig.py](file://pytradingview/core/TVWidgetConfig.py)
-- [pytradingview/indicators/engine/runtime_mixin.py](file://pytradingview/indicators/engine/runtime_mixin.py)
-- [CONTRIBUTING.md](file://CONTRIBUTING.md)
-</cite>
 
 ## Table of Contents
 1. [Installation Methods](#installation-methods)
@@ -35,10 +23,6 @@ pip install pytradingviewlib
 
 This command installs the latest published version of PyTradingView from PyPI, making it immediately available for use in your Python environment. The package name `pytradingviewlib` is used on PyPI to distinguish it from potential naming conflicts.
 
-**Section sources**
-- [README.md](file://README.md#L29-L35)
-- [pyproject.toml](file://pyproject.toml#L6-L7)
-
 ### Installing from Source
 
 For users who need the latest development features or wish to contribute to the project, installing directly from the source repository is recommended. This method provides access to the most recent code changes and allows for modification of the library itself.
@@ -52,10 +36,6 @@ pip install -e .
 ```
 
 The `-e` flag creates an editable installation, meaning that changes to the source code will be immediately reflected without requiring a reinstallation. This is particularly useful for development and debugging purposes.
-
-**Section sources**
-- [README.md](file://README.md#L37-L43)
-- [setup.py](file://setup.py#L1-L12)
 
 ## Development Environment Setup
 
@@ -89,14 +69,6 @@ C --> C2[Install Development Tools]
 C1 --> D
 C2 --> D
 ```
-
-**Diagram sources**
-- [CONTRIBUTING.md](file://CONTRIBUTING.md#L34-L59)
-- [requirements-dev.txt](file://requirements-dev.txt#L1-L17)
-
-**Section sources**
-- [CONTRIBUTING.md](file://CONTRIBUTING.md#L34-L59)
-- [requirements-dev.txt](file://requirements-dev.txt#L1-L17)
 
 ## Dependency Configuration
 
@@ -148,14 +120,6 @@ class TVWidgetConfig {
 TVEngine --> TVWidgetConfig : "uses"
 ```
 
-**Diagram sources**
-- [pytradingview/core/TVWidgetConfig.py](file://pytradingview/core/TVWidgetConfig.py#L23-L33)
-- [pytradingview/indicators/indicator_engine.py](file://pytradingview/indicators/indicator_engine.py#L28-L72)
-
-**Section sources**
-- [pyproject.toml](file://pyproject.toml#L27-L34)
-- [pytradingview/core/TVWidgetConfig.py](file://pytradingview/core/TVWidgetConfig.py#L23-L33)
-
 ## Integration with TradingView Advanced Charts
 
 Integrating PyTradingView with TradingView Advanced Charts requires proper configuration of the widget and establishing a connection between the Python backend and the JavaScript frontend.
@@ -177,10 +141,6 @@ The `TVBridge` class handles the communication between Python and JavaScript, ex
 The connection is established when the `TVEngine` is initialized and the `run()` method is called. This starts the FastAPI server and uvicorn, creating an endpoint that the TradingView widget can connect to via WebSocket.
 
 The bridge service registers configuration providers and chart ready callbacks, ensuring that the widget is properly configured and that the engine responds to chart initialization events.
-
-**Section sources**
-- [pytradingview/indicators/engine/runtime_mixin.py](file://pytradingview/indicators/engine/runtime_mixin.py#L110-L159)
-- [pytradingview/core/TVBridge.py](file://pytradingview/core/TVBridge.py#L77-L79)
 
 ## TVEngine Initialization and Verification
 
@@ -258,14 +218,6 @@ Widget->>Engine : Chart ready event
 Engine->>Engine : Initialize charts and indicators
 ```
 
-**Diagram sources**
-- [pytradingview/indicators/indicator_engine.py](file://pytradingview/indicators/indicator_engine.py#L28-L72)
-- [pytradingview/indicators/engine/runtime_mixin.py](file://pytradingview/indicators/engine/runtime_mixin.py#L99-L159)
-
-**Section sources**
-- [pytradingview/indicators/indicator_engine.py](file://pytradingview/indicators/indicator_engine.py#L28-L72)
-- [pytradingview/indicators/engine/runtime_mixin.py](file://pytradingview/indicators/engine/runtime_mixin.py#L19-L347)
-
 ## Troubleshooting Common Issues
 
 ### Dependency Conflicts
@@ -302,7 +254,3 @@ If the connection between Python and the TradingView widget fails:
 - Ensure that the widget configuration matches the expected format
 - Verify that the port is not blocked by a firewall
 
-**Section sources**
-- [README.md](file://README.md#L22-L27)
-- [pyproject.toml](file://pyproject.toml#L10)
-- [CONTRIBUTING.md](file://CONTRIBUTING.md#L34-L59)

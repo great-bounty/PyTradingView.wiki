@@ -1,12 +1,5 @@
 # Signal Generation
 
-<cite>
-**Referenced Files in This Document**   
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py)
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py)
-- [indicator_config.py](file://pytradingview/indicators/indicator_config.py)
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py)
-</cite>
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -30,9 +23,6 @@ The TVSignal class contains four primary fields: signal_type, timestamp, price, 
 
 This design decision to use timestamps instead of bar indices provides several advantages: data independence from DataFrame indices, cross-chart compatibility as timestamps are universal across all charts, persistence-friendly serialization, and consistency with the TVDrawable data structure. The metadata field enables rich signal visualization by supporting styling properties like arrow colors, text labels, and other display characteristics that enhance the interpretability of generated signals.
 
-**Section sources**
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L14-L46)
-
 ## Calculate Method Interface
 
 The calculate() method serves as the core interface for signal processing in custom indicators, defining the contract between the indicator engine and individual trading strategies. This abstract method must be implemented by all custom indicators and is responsible for processing pandas DataFrames containing OHLC data to generate lists of TVSignal and TVDrawable objects. The method accepts a single parameter: a pandas DataFrame with required columns including time, open, high, low, and close, and optional columns such as volume and other custom metrics.
@@ -49,12 +39,6 @@ C --> D["Generate TVSignal Objects"]
 D --> E["Generate TVDrawable Objects"]
 E --> F["Return (signals, drawables)"]
 ```
-
-**Diagram sources**
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L144-L159)
-
-**Section sources**
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L144-L159)
 
 ## Signal Generation Patterns
 
@@ -92,12 +76,6 @@ Indicator->>Engine : Return signals, drawables
 Engine->>Chart : Draw signals and elements
 ```
 
-**Diagram sources**
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py#L166-L332)
-
-**Section sources**
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py#L166-L332)
-
 ## Best Practices
 
 Effective signal generation requires adherence to several best practices that enhance reliability, performance, and usability. Signal timing should be carefully considered to avoid premature entries or missed opportunities, often requiring confirmation from multiple indicators or timeframes. Price level selection should focus on significant technical levels with high probability of reaction, such as previous swing points, volume profiles, or institutional order zones. These levels provide better risk-reward profiles and higher confidence in signal validity.
@@ -128,14 +106,6 @@ D --> J[Input Validation]
 D --> K[Style Validation]
 D --> L[Error Reporting]
 ```
-
-**Diagram sources**
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L357-L363)
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L365-L404)
-
-**Section sources**
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L357-L363)
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L365-L404)
 
 ## Performance Considerations
 

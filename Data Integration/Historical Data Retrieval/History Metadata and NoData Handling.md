@@ -1,11 +1,5 @@
 # History Metadata and NoData Handling
 
-<cite>
-**Referenced Files in This Document**   
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py)
-</cite>
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -20,9 +14,6 @@
 
 The TVHistoryMetadata class provides a standardized mechanism for communicating data completeness and gaps to the TradingView charting library. This metadata is essential for proper chart rendering, pagination, and user experience when dealing with incomplete or intermittent market data. The system enables data providers to accurately signal when data is legitimately absent versus when technical errors occur, allowing the charting library to respond appropriately in each scenario.
 
-**Section sources**
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py#L51-L65)
-
 ## TVHistoryMetadata Structure
 
 The TVHistoryMetadata class serves as a container for metadata information passed to the onHistoryCallback during historical data retrieval operations. It provides the charting library with critical information about data availability beyond the raw bar data itself.
@@ -35,12 +26,6 @@ class TVHistoryMetadata {
 +__init__(noData : Optional[bool], nextTime : Optional[int])
 }
 ```
-
-**Diagram sources**
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py#L51-L65)
-
-**Section sources**
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py#L51-L65)
 
 ## Core Metadata Fields
 
@@ -58,14 +43,6 @@ SetNoData --> ReturnEmpty["Return Empty Bars with Metadata"]
 ReturnEmpty --> End([Response Complete])
 ```
 
-**Diagram sources**
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L136)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L106)
-
-**Section sources**
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py#L57-L58)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L136)
-
 ### nextTime Field
 
 The `nextTime` field contains a Unix timestamp (in milliseconds) indicating when the next available data point will be available. This enables efficient client-side pagination by allowing the charting library to make intelligent decisions about when to request additional data.
@@ -82,19 +59,9 @@ Chart->>Chart : Schedule Next Request at nextTime
 Chart->>Datafeed : getBars(from=1609632000000, to=1609718400000)
 ```
 
-**Diagram sources**
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py#L58)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L101-L102)
-
-**Section sources**
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py#L58)
-
 ### info Field
 
 The `info` field is not present in the current implementation of TVHistoryMetadata. The class currently only supports `noData` and `nextTime` fields for communicating data availability status.
-
-**Section sources**
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py#L51-L65)
 
 ## Implementation Scenarios
 
@@ -110,9 +77,6 @@ HasData --> |Yes| ReturnComplete["Return Bars with noData=False"]
 ReturnComplete --> CompleteEnd([Response Complete])
 ```
 
-**Section sources**
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L136)
-
 ### Partial History with Future Gaps
 
 For symbols with intermittent availability (such as those affected by holidays or trading halts), the `noData` flag should be set to `True` when no data exists for the requested period, and `nextTime` should indicate when trading resumes.
@@ -127,9 +91,6 @@ SetNoDataWithNext --> ReturnHoliday["Return Empty with Metadata"]
 ReturnHoliday --> PartialEnd([Response Complete])
 ReturnAvailable --> PartialEnd
 ```
-
-**Section sources**
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L136)
 
 ### Symbols with Intermittent Availability
 
@@ -150,9 +111,6 @@ ReturnCurrent --> IntermittentEnd
 ReturnFinal --> IntermittentEnd
 ```
 
-**Section sources**
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L136)
-
 ## Chart Behavior Impact
 
 The metadata provided through TVHistoryMetadata directly affects several aspects of chart behavior:
@@ -168,13 +126,6 @@ ZoomBehavior --> PreventInfinite["Prevent Infinite Zoom into Empty Periods"]
 LoadingIndicators --> ShowLoading["Show Loading State Until nextTime"]
 Pagination --> SmartRequests["Make Smart Pagination Requests Based on nextTime"]
 ```
-
-**Diagram sources**
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py#L51-L65)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L101-L107)
-
-**Section sources**
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py#L51-L65)
 
 ## Error vs. No-Data Distinction
 
@@ -194,14 +145,6 @@ ReturnNoData --> Complete
 HandleError --> Complete
 ```
 
-**Diagram sources**
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L139-L141)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L106)
-
-**Section sources**
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L139-L141)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L106)
-
 ## Best Practices
 
 1. **Always set noData appropriately**: Use `noData=True` for legitimate absence of market data (holidays, pre-market, delisted symbols) rather than returning empty results without metadata.
@@ -214,6 +157,3 @@ HandleError --> Complete
 
 5. **Maintain consistency**: Ensure metadata behavior is consistent across different symbol types and timeframes.
 
-**Section sources**
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L136-L141)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L106)

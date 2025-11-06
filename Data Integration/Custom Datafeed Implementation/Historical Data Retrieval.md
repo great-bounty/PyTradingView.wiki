@@ -1,14 +1,5 @@
 # Historical Data Retrieval
 
-<cite>
-**Referenced Files in This Document**   
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py)
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py)
-- [TVCallbacks.py](file://pytradingview/datafeed/TVCallbacks.py)
-- [TVSymbolInfo.py](file://pytradingview/datafeed/TVSymbolInfo.py)
-- [TVInterfaces.py](file://pytradingview/datafeed/TVInterfaces.py)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py)
-</cite>
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -22,10 +13,6 @@
 
 ## Introduction
 The historical data retrieval system in PyTradingView is designed to provide market data through the `getBars` method, which serves as the primary interface for obtaining historical market data. This document details the implementation requirements, parameter specifications, data structures, and best practices for implementing the `getBars` method to retrieve historical market data effectively. The system follows the TradingView datafeed API specification and provides a comprehensive framework for integrating with various data sources.
-
-**Section sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L95-L105)
-- [TVInterfaces.py](file://pytradingview/datafeed/TVInterfaces.py#L35-L38)
 
 ## Core Components
 
@@ -60,12 +47,6 @@ TVDatafeed --> TVLibrarySymbolInfo : "receives"
 ```
 
 **Diagram sources **
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L46-L162)
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py#L134-L161)
-
-**Section sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L46-L162)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L26-L30)
 
 ## Parameter Analysis
 
@@ -112,12 +93,6 @@ TVDatafeed --> TVLibrarySymbolInfo : "receives"
 ```
 
 **Diagram sources **
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py#L164-L184)
-- [TVSymbolInfo.py](file://pytradingview/datafeed/TVSymbolInfo.py#L58-L167)
-
-**Section sources**
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py#L164-L184)
-- [TVSymbolInfo.py](file://pytradingview/datafeed/TVSymbolInfo.py#L58-L167)
 
 ## TVBar Structure
 
@@ -151,12 +126,6 @@ TVBar --> TVHistoryMetadata : "associated with"
 ```
 
 **Diagram sources **
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py#L9-L48)
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py#L51-L65)
-
-**Section sources**
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py#L9-L48)
-- [TVSymbolInfo.py](file://pytradingview/datafeed/TVSymbolInfo.py#L134-L136)
 
 ## Callback Implementation
 
@@ -185,12 +154,6 @@ end
 ```
 
 **Diagram sources **
-- [TVCallbacks.py](file://pytradingview/datafeed/TVCallbacks.py#L35-L36)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L95-L105)
-
-**Section sources**
-- [TVCallbacks.py](file://pytradingview/datafeed/TVCallbacks.py#L35-L38)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L95-L105)
 
 ## Error Handling
 
@@ -221,12 +184,6 @@ ReturnResult --> End
 ```
 
 **Diagram sources **
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py#L51-L65)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L119-L140)
-
-**Section sources**
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py#L51-L65)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L119-L140)
 
 ## Pagination and Data Management
 
@@ -258,12 +215,6 @@ G --> H[Return data via onResult callback]
 ```
 
 **Diagram sources **
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py#L164-L184)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L95-L105)
-
-**Section sources**
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py#L164-L184)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L95-L105)
 
 ## Best Practices
 
@@ -299,6 +250,3 @@ Optimize performance by:
 ### Implementation Example
 The `BADatafeed` class provides a concrete example of implementing the `getBars` method. It demonstrates proper error handling, mock data generation, and correct callback invocation. When implementing a production datafeed, replace the mock data logic with actual data retrieval from your data source while maintaining the same interface and error handling patterns.
 
-**Section sources**
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L110-L140)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L95-L105)

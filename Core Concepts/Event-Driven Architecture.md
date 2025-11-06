@@ -1,9 +1,5 @@
 # Event-Driven Architecture
 
-<cite>
-**Referenced Files in This Document**   
-- [TVEventBus.py](file://pytradingview/core/TVEventBus.py)
-</cite>
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -65,12 +61,6 @@ EventBus --> Event : "creates"
 EventBus --> EventType : "uses"
 ```
 
-**Diagram sources**
-- [TVEventBus.py](file://pytradingview/core/TVEventBus.py#L54-L214)
-
-**Section sources**
-- [TVEventBus.py](file://pytradingview/core/TVEventBus.py#L54-L214)
-
 ## EventType Enumeration
 
 The EventType enumeration defines all available event types across the application, categorized by their functional domains. This type-safe approach ensures that events are properly named and organized, reducing errors and improving code readability. The enumeration includes events for widget lifecycle management, chart operations, indicator states, and bridge connectivity.
@@ -95,9 +85,6 @@ The EventType enumeration defines all available event types across the applicati
 - **BRIDGE_STARTED**: Triggered when the bridge connection process begins
 - **BRIDGE_CONNECTED**: Fired when a successful connection to the bridge is established
 - **BRIDGE_DISCONNECTED**: Published when the bridge connection is terminated
-
-**Section sources**
-- [TVEventBus.py](file://pytradingview/core/TVEventBus.py#L19-L40)
 
 ## Event Subscription and Publishing
 
@@ -125,14 +112,8 @@ SubscriberN-->>EventBus : Task completion
 EventBus-->>Publisher : All tasks completed
 ```
 
-**Diagram sources**
-- [TVEventBus.py](file://pytradingview/core/TVEventBus.py#L117-L157)
-
 ### Synchronous Publishing
 The `publish_sync` method provides a synchronous interface for publishing events, which is useful in non-async contexts. This method intelligently handles different event loop states: if an event loop is already running, it creates a new task; otherwise, it runs the async publish method to completion. This flexibility allows components to publish events regardless of their execution context.
-
-**Section sources**
-- [TVEventBus.py](file://pytradingview/core/TVEventBus.py#L160-L183)
 
 ## Thread-Safe Design and Concurrency
 
@@ -150,9 +131,6 @@ The EventBus includes comprehensive error handling mechanisms:
 - Individual callback execution errors are captured using return_exceptions=True in asyncio.gather()
 - Detailed error logging includes the callback name and exception information
 - The system continues processing even if individual callbacks fail
-
-**Section sources**
-- [TVEventBus.py](file://pytradingview/core/TVEventBus.py#L117-L157)
 
 ## Practical Usage Examples
 
@@ -190,11 +168,6 @@ event_bus = EventBus.get_instance()
 event_bus.publish_sync(EventType.WIDGET_READY, {'widget_id': 'chart1'}, source='widget_manager')
 ```
 
-**Section sources**
-- [TVEventBus.py](file://pytradingview/core/TVEventBus.py#L84-L97)
-- [TVEventBus.py](file://pytradingview/core/TVEventBus.py#L117-L157)
-- [TVEventBus.py](file://pytradingview/core/TVEventBus.py#L160-L183)
-
 ## Best Practices and Common Issues
 
 ### Memory Management
@@ -222,10 +195,6 @@ Implement robust error handling in event callbacks:
 - Log errors with sufficient context
 - Provide fallback behavior when possible
 - Avoid letting exceptions propagate to the EventBus
-
-**Section sources**
-- [TVEventBus.py](file://pytradingview/core/TVEventBus.py#L99-L114)
-- [TVEventBus.py](file://pytradingview/core/TVEventBus.py#L117-L157)
 
 ## Conclusion
 

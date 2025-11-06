@@ -1,15 +1,5 @@
 # Testing and Simulation
 
-<cite>
-**Referenced Files in This Document**   
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py)
-- [TVCallbacks.py](file://pytradingview/datafeed/TVCallbacks.py)
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py)
-- [TVSymbolInfo.py](file://pytradingview/datafeed/TVSymbolInfo.py)
-- [TVTypes.py](file://pytradingview/datafeed/TVTypes.py)
-- [example.py](file://examples/example.py)
-</cite>
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -56,14 +46,6 @@ class BADatafeed {
 BADatafeed --|> TVDatafeed : inherits
 ```
 
-**Diagram sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L45-L161)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L25-L172)
-
-**Section sources**
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L25-L172)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L45-L161)
-
 ## Deterministic Bar Generation
 
 The getBars method in BADatafeed demonstrates how to generate deterministic bar data for testing purposes. By using the periodParams.from_ timestamp as a seed, the same sequence of bars can be reproduced across multiple test runs, ensuring consistent test results.
@@ -84,13 +66,6 @@ CreateMetadata --> ReturnResult["Call onResult with bars and metadata"]
 ReturnError --> End([Function Exit])
 ReturnResult --> End
 ```
-
-**Diagram sources**
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L110-L140)
-
-**Section sources**
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L110-L140)
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py#L10-L49)
 
 ## Historical Market Replay
 
@@ -114,13 +89,6 @@ Storage-->>Datafeed : Return next bar
 Datafeed->>Client : onTick(new_bar)
 end
 ```
-
-**Diagram sources**
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L110-L140)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L142-L172)
-
-**Section sources**
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L110-L172)
 
 ## Unit Testing with pytest
 
@@ -150,15 +118,6 @@ TestBADatafeed --> MockCallback : uses
 TestBADatafeed --> AsyncMock : uses
 ```
 
-**Diagram sources**
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L45-L48)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L50-L76)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L78-L108)
-
-**Section sources**
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L45-L108)
-- [TVCallbacks.py](file://pytradingview/datafeed/TVCallbacks.py#L25-L52)
-
 ## Edge Case Simulation
 
 The testing framework should simulate various edge cases to ensure robustness, including delayed messages, duplicate bars, and sudden disconnections. These scenarios can be implemented by modifying the behavior of the subscribeBars method in the mock datafeed.
@@ -181,13 +140,6 @@ SendNextBar --> WaitInterval["Wait for next interval"]
 WaitInterval --> StartSimulation
 Cleanup --> End([Function Exit])
 ```
-
-**Diagram sources**
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L142-L172)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L108-L123)
-
-**Section sources**
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L142-L172)
 
 ## Integration with TradingView Widget
 
@@ -213,14 +165,6 @@ Widget->>Datafeed : subscribeBars(symbolInfo, "1", onTick, listenerGuid, onReset
 Datafeed->>Widget : onTick(new_bar) periodically
 ```
 
-**Diagram sources**
-- [example.py](file://examples/example.py#L1-L7)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L25-L172)
-
-**Section sources**
-- [example.py](file://examples/example.py#L1-L7)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L25-L172)
-
 ## Performance Benchmarking
 
 Performance benchmarking should focus on memory usage and response times for key operations such as symbol resolution, bar retrieval, and real-time updates. The mock implementation allows for controlled testing of performance characteristics under various load conditions.
@@ -241,14 +185,6 @@ CompareResults --> Optimize["Identify optimization opportunities"]
 Optimize --> Report["Generate performance report"]
 Report --> End([Test Complete])
 ```
-
-**Diagram sources**
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L78-L108)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L110-L140)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L142-L172)
-
-**Section sources**
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L78-L172)
 
 ## Conclusion
 The BADatafeed implementation provides a comprehensive framework for testing and simulating custom datafeeds during development. By leveraging mock implementations, deterministic bar generation, and comprehensive unit testing, developers can ensure their datafeed logic is robust and reliable before deploying to production. The integration with the TradingView widget enables visual verification of behavior, while performance benchmarking ensures production readiness. This testing approach significantly reduces development time and increases confidence in the reliability of trading strategies.

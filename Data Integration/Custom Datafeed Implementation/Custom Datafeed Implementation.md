@@ -1,14 +1,5 @@
 # Custom Datafeed Implementation
 
-<cite>
-**Referenced Files in This Document**   
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py)
-- [TVInterfaces.py](file://pytradingview/datafeed/TVInterfaces.py)
-- [TVSymbolInfo.py](file://pytradingview/datafeed/TVSymbolInfo.py)
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py)
-- [TVCallbacks.py](file://pytradingview/datafeed/TVCallbacks.py)
-</cite>
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -23,9 +14,6 @@
 
 ## Introduction
 This document provides comprehensive guidance for implementing a custom datafeed by extending the TVDatafeed class. The implementation requires proper handling of abstract methods from the TVIExternalDatafeed, TVIDatafeedChartApi, and TVIDatafeedQuotesApi interfaces to enable seamless integration with TradingView's charting library. The document covers the complete workflow from configuration initialization through symbol resolution, historical data retrieval, and real-time data streaming.
-
-**Section sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L46-L53)
 
 ## Core Interfaces Overview
 The custom datafeed implementation must satisfy three core interfaces that define the contract between the data provider and TradingView's charting library:
@@ -76,11 +64,6 @@ TVIDatafeedQuotesApi <|-- TVDatafeed
 TVDatafeed <|-- BADatafeed
 ```
 
-**Diagram sources**
-- [TVInterfaces.py](file://pytradingview/datafeed/TVInterfaces.py#L14-L91)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L46-L53)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L26-L30)
-
 ## onReady Implementation
 The onReady method provides essential configuration information to the TradingView library. This callback is invoked when the charting library is ready to receive configuration data. The implementation must provide a TVDatafeedConfiguration object that defines the capabilities and options supported by the datafeed.
 
@@ -98,16 +81,6 @@ Datafeed->>Configuration : Create default configuration
 end
 Datafeed->>ChartingLibrary : Return configuration via callback
 ```
-
-**Diagram sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L63-L71)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L46-L49)
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py#L135-L162)
-
-**Section sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L63-L71)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L46-L49)
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py#L135-L162)
 
 ## resolveSymbol Implementation
 The resolveSymbol method is responsible for providing complete symbol metadata to the charting library. This method must return a fully populated TVLibrarySymbolInfo object containing all necessary information about the requested symbol. The implementation should handle both successful resolution and error conditions appropriately.
@@ -128,16 +101,6 @@ HandleError --> End([Method complete])
 CallOnResolve --> End
 ```
 
-**Diagram sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L85-L94)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L79-L109)
-- [TVSymbolInfo.py](file://pytradingview/datafeed/TVSymbolInfo.py#L59-L169)
-
-**Section sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L85-L94)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L79-L109)
-- [TVSymbolInfo.py](file://pytradingview/datafeed/TVSymbolInfo.py#L59-L169)
-
 ## getBars Implementation
 The getBars method handles historical data retrieval for chart rendering. This method receives a TVLibrarySymbolInfo object, resolution string, and TVPeriodParams containing the time range and other parameters for the requested data. The implementation must return historical bar data through the onResult callback, along with metadata about the data availability.
 
@@ -157,16 +120,6 @@ DataRetrieved --> |No| HandleError["Call onError callback with error message"]
 HandleError --> End([Method complete])
 CallOnResult --> End
 ```
-
-**Diagram sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L96-L106)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L111-L141)
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py#L10-L39)
-
-**Section sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L96-L106)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L111-L141)
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py#L10-L39)
 
 ## subscribeBars and unsubscribeBars Implementation
 The subscribeBars and unsubscribeBars methods manage real-time data streaming for chart updates. The subscribeBars method establishes a subscription for real-time bar updates, while unsubscribeBars terminates the subscription. These methods work together to manage the lifecycle of real-time data feeds.
@@ -192,25 +145,12 @@ Datafeed->>Datafeed : Remove subscription from _subscribers
 Datafeed->>RealTimeSource : Close connection if no more subscribers
 ```
 
-**Diagram sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L108-L129)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L143-L158)
-
-**Section sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L108-L129)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L143-L158)
-
 ## Subscriber Lifecycle Management
 Proper management of subscriber lifecycle is critical for efficient resource utilization and preventing memory leaks. The TVDatafeed class maintains two dictionaries: _subscribers for bar updates and _quote_subscribers for quote updates. Each subscription is identified by a unique GUID provided by the charting library.
 
 When implementing subscribeBars, the method should store all necessary subscription information including the symbol details, resolution, callback functions, and any additional context needed for data delivery. The unsubscribeBars method must clean up these resources by removing the subscription from the dictionary. In production implementations, this is often coupled with closing WebSocket connections or other real-time data sources when no more subscribers remain for a particular symbol and resolution combination.
 
 The BADatafeed implementation demonstrates proper lifecycle management by calling the parent class's subscribeBars method and adding custom logging. This pattern allows for extension while maintaining the core functionality. Error handling should be implemented to gracefully handle cases where unsubscribe is called for a non-existent subscription.
-
-**Section sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L55-L58)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L108-L129)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L143-L158)
 
 ## Error Handling and Common Issues
 Effective error handling is essential for robust datafeed implementation. Each method that can fail should implement proper error callbacks to communicate issues to the charting library. The TVDatafeedErrorCallback should be invoked with descriptive error messages that can help diagnose issues.
@@ -222,12 +162,6 @@ Common issues include:
 - **Invalid parameters**: Validate all input parameters and provide meaningful error messages.
 
 The implementation should include comprehensive logging to aid in debugging and monitoring. The BADatafeed example demonstrates proper error handling with try-catch blocks and logging of exceptions before calling the onError callback.
-
-**Section sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L85-L94)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L96-L106)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L107-L109)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L139-L141)
 
 ## Best Practices for High-Frequency Scenarios
 For high-frequency data scenarios, several best practices should be followed to ensure optimal performance and reliability:
@@ -241,7 +175,3 @@ For high-frequency data scenarios, several best practices should be followed to 
 
 The implementation should also consider rate limiting, backpressure handling, and graceful degradation under high load conditions. Monitoring and metrics collection are essential for identifying performance bottlenecks and optimizing the datafeed implementation.
 
-**Section sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L55-L58)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L108-L129)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L143-L158)

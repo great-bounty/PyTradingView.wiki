@@ -1,10 +1,5 @@
 # State Management
 
-<cite>
-**Referenced Files in This Document**   
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py)
-- [README.md](file://examples/indicators/README.md)
-</cite>
 
 ## Table of Contents
 1. [FalseBreakoutState Dataclass](#falsebreakoutstate-dataclass)
@@ -21,9 +16,6 @@
 
 The `FalseBreakoutState` dataclass serves as the core state management component for the False Breakout Indicator. It encapsulates all necessary tracking information required to detect false breakout patterns in financial market data. This state object is instantiated within the `calculate` method of the `FalseBreakoutIndicator` class and persists throughout the processing of each data point in the time series. The state is designed to maintain continuity between consecutive bars, enabling the detection of multi-bar patterns that characterize false breakouts. The dataclass structure provides a clean, type-safe interface for state manipulation while ensuring all state variables are properly initialized through the `__post_init__` method.
 
-**Section sources**
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py#L30-L39)
-
 ## State Attribute Details
 
 ### Count Attribute
@@ -34,9 +26,6 @@ The `val` attribute stores the current trigger price, which is set to the low pr
 
 ### Index Attribute
 The `index` attribute maintains an array of the two most recent breakout indices, storing the bar positions where the last two significant highs or lows occurred. This array enables validity checks by allowing the system to verify the temporal relationship between consecutive breakouts. The most recent index is stored at position 0, while the previous index is stored at position 1, facilitating calculations related to the minimum period between breakouts and the maximum validity period of signals.
-
-**Section sources**
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py#L30-L39)
 
 ## State Transition Logic
 
@@ -68,16 +57,9 @@ Continue --> SignalCheck
 SignalCheck --> End([End])
 ```
 
-**Diagram sources**
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py#L220-L238)
-
 ## Aggressive Mode Impact
 
 The aggressive mode significantly alters the state initialization logic by inverting the high/low detection mechanism. When the `aggressive` parameter is enabled, the system uses the opposite price series for breakout detection: the low prices are used to detect "highs" and the high prices are used to detect "lows". This inversion is implemented in the `_calculate_highest` and `_calculate_lowest` method calls within the `calculate` function, where the ternary operation `high if not aggressive else low` and `low if not aggressive else high` reverses the input data series. This mode effectively makes the indicator more sensitive to price movements, potentially generating more signals by treating price contractions as expansions and vice versa. The state variables (`count`, `val`, and `index`) are updated using the same logic, but with the inverted detection criteria, which can lead to earlier signal generation and different state transition patterns compared to the standard mode.
-
-**Section sources**
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py#L200-L201)
-- [README.md](file://examples/indicators/README.md#L316-L317)
 
 ## State Reset Mechanism
 
@@ -103,10 +85,6 @@ end
 Detector->>Data : Ready for next data point
 ```
 
-**Diagram sources**
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py#L292-L293)
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py#L331-L332)
-
 ## Sequence Diagrams
 
 ### Multi-Bar Upward Breakout Sequence
@@ -127,9 +105,6 @@ State->>State : Generate "False Breakout Down" signal
 State->>State : count = 0
 ```
 
-**Diagram sources**
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py#L294-L307)
-
 ### Multi-Bar Downward Breakout Sequence
 The following sequence diagram illustrates the state transitions during a multi-bar downward breakout scenario, where the price creates consecutive new lows before reversing above the trigger price:
 
@@ -148,9 +123,6 @@ State->>State : Generate "False Breakout Up" signal
 State->>State : count = 0
 ```
 
-**Diagram sources**
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py#L256-L270)
-
 ## Debugging Guidance
 
 ### Persistent Count Issues
@@ -162,22 +134,11 @@ For issues with incorrect trigger prices, verify that the `val` attribute is bei
 ### Missing Signals
 When signals are not being generated as expected, validate that the state transitions are occurring correctly by checking the `count` values during consecutive new high/low detections. Verify that the index array is being updated properly to enable valid period calculations. Confirm that the minimum and maximum period constraints are not too restrictive for the current market conditions.
 
-**Section sources**
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py#L240-L254)
-- [README.md](file://examples/indicators/README.md#L313-L315)
-
 ## Thread Safety and Isolation
 
 The state management system ensures thread safety and proper isolation in multi-chart environments through several design principles. Each instance of the `FalseBreakoutIndicator` maintains its own state object, preventing cross-contamination between different chart instances. The state is created anew within the `calculate` method for each invocation, ensuring that concurrent calculations on different data sets do not interfere with each other. The indicator base class supports chart isolation through the optional `chart_id` parameter in its constructor, allowing each chart to maintain independent state tracking. This design enables safe concurrent execution across multiple charts or timeframes without requiring external synchronization mechanisms, as each indicator instance operates on its own isolated state.
-
-**Section sources**
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py#L216)
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L115-L133)
 
 ## Memory Usage and Optimization
 
 The state management system exhibits efficient memory usage characteristics, with a constant memory footprint regardless of data length. The `FalseBreakoutState` object requires only three variables (`count`, `val`, and `index`) plus a small fixed overhead for the dataclass structure. The index array maintains a fixed size of two elements, preventing unbounded memory growth even during extended calculations. For long-running instances, no specific optimizations are required as the state does not accumulate historical data beyond the two most recent breakout indices. The use of primitive data types (int and float) for state variables ensures minimal memory overhead, while the fixed-size list for indices prevents memory leaks. This design is inherently optimized for long-term operation, as the memory consumption remains constant regardless of the number of bars processed.
 
-**Section sources**
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py#L30-L39)
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L128-L131)

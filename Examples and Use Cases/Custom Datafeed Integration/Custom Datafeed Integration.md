@@ -1,17 +1,5 @@
 # Custom Datafeed Integration
 
-<cite>
-**Referenced Files in This Document**   
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py)
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py)
-- [TVSymbolInfo.py](file://pytradingview/datafeed/TVSymbolInfo.py)
-- [TVCallbacks.py](file://pytradingview/datafeed/TVCallbacks.py)
-- [TVInterfaces.py](file://pytradingview/datafeed/TVInterfaces.py)
-- [TVTypes.py](file://pytradingview/datafeed/TVTypes.py)
-- [TVQuotes.py](file://pytradingview/datafeed/TVQuotes.py)
-- [TVBridge.py](file://pytradingview/core/TVBridge.py)
-</cite>
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -26,10 +14,6 @@
 
 ## Introduction
 This document provides comprehensive guidance on implementing custom datafeed integrations with PyTradingView by extending the TVDatafeed class. The framework enables developers to connect to various market data sources and deliver real-time and historical financial data to TradingView charts. The implementation requires understanding of key data structures, required interface methods, and the TVBridge communication system that connects Python backend with web frontend components.
-
-**Section sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L46-L162)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L26-L172)
 
 ## Core Data Structures
 
@@ -48,9 +32,6 @@ class TVBar {
 +to_dict() dict
 }
 ```
-
-**Diagram sources**
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py#L10-L49)
 
 ### TVSymbolInfo for Instrument Metadata
 The TVLibrarySymbolInfo class contains comprehensive metadata about trading instruments, including exchange information, trading sessions, price formatting, and supported resolutions. This information is crucial for proper chart configuration and display.
@@ -75,9 +56,6 @@ class TVLibrarySymbolInfo {
 }
 ```
 
-**Diagram sources**
-- [TVSymbolInfo.py](file://pytradingview/datafeed/TVSymbolInfo.py#L59-L167)
-
 ### TVDatafeedConfiguration
 This configuration object defines the capabilities and options supported by the datafeed implementation, including available exchanges, supported timeframes, and feature flags.
 
@@ -94,17 +72,10 @@ class TVDatafeedConfiguration {
 }
 ```
 
-**Diagram sources**
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py#L135-L162)
-
 ## Required Methods for Custom Datafeed Implementation
 
 ### onReady Method
 The onReady method provides datafeed configuration to the TradingView library. This method should return a TVDatafeedConfiguration object that specifies the capabilities of your datafeed implementation.
-
-**Section sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L63-L70)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L46-L50)
 
 ### searchSymbols Method
 This method enables symbol search functionality in the TradingView interface. It should return a list of TVSearchSymbolResultItem objects matching the user's search criteria.
@@ -118,16 +89,8 @@ Datafeed->>Datafeed : Filter symbols based on criteria
 Datafeed->>UI : onResult(results)
 ```
 
-**Diagram sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L74-L83)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L51-L77)
-
 ### resolveSymbol Method
 The resolveSymbol method converts a symbol name into complete instrument metadata by returning a TVLibrarySymbolInfo object. This information is used to configure the chart properly.
-
-**Section sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L85-L94)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L79-L110)
 
 ### getBars Method
 This method retrieves historical bar data for a specified symbol, timeframe, and time range. It should return both the bar data and metadata about the result set.
@@ -143,16 +106,8 @@ Datafeed->>Datafeed : Transform to TVBar objects
 Datafeed->>Chart : onResult(bars, metadata)
 ```
 
-**Diagram sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L96-L106)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L111-L137)
-
 ### subscribeBars Method
 This method establishes a subscription for real-time bar updates. The implementation should maintain subscriber state and push new bars to the onTick callback when they become available.
-
-**Section sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L108-L123)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L143-L163)
 
 ## Implementation Example
 
@@ -180,10 +135,6 @@ class CustomMarketDatafeed {
 CustomMarketDatafeed --|> TVDatafeed : "extends"
 ```
 
-**Diagram sources**
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L26-L172)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L46-L162)
-
 ### Data Transformation Process
 The data transformation process converts raw market data from the external API into the TVBar format required by TradingView.
 
@@ -201,18 +152,10 @@ Complete --> End([Ready for Charting])
 HandleError --> End
 ```
 
-**Section sources**
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py#L10-L49)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L120-L134)
-
 ## Advanced Topics
 
 ### Handling Different Timeframes
 The framework supports multiple timeframes through the ResolutionString type. Custom datafeeds must properly handle various resolution formats including minute-based (1, 5, 15), hourly (60, 240), and daily/weekly/monthly (1D, 1W, 1M) intervals.
-
-**Section sources**
-- [TVTypes.py](file://pytradingview/datafeed/TVTypes.py#L8-L10)
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py#L145-L155)
 
 ### Subscription Lifecycle Management
 Proper management of subscription lifecycles is critical for resource efficiency and preventing memory leaks. The framework provides unsubscribe methods that should be implemented to clean up resources when users navigate away from charts.
@@ -229,10 +172,6 @@ Chart->>Datafeed : unsubscribeBars()
 Datafeed->>Datafeed : Remove subscription reference
 Datafeed->>WebSocket : Disconnect if no remaining subscriptions
 ```
-
-**Diagram sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L125-L129)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L158-L162)
 
 ### Error Recovery for Network Interruptions
 Robust error recovery mechanisms are essential for maintaining data integrity during network interruptions. The implementation should include automatic reconnection logic with exponential backoff and proper error handling.
@@ -251,30 +190,14 @@ Complete --> End([Success])
 Fail --> End
 ```
 
-**Section sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L139-L141)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L139-L141)
-
 ## Security Considerations
 When implementing custom datafeeds, security considerations are paramount, especially when handling API keys and sensitive market data. API credentials should be stored securely using environment variables or secure configuration management systems rather than hardcoding them in source files. All network communications should use HTTPS/TLS encryption to protect data in transit. Additionally, implement proper input validation to prevent injection attacks and ensure that error messages do not leak sensitive information about the internal system architecture.
-
-**Section sources**
-- [TVBridge.py](file://pytradingview/core/TVBridge.py#L48-L54)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L35-L44)
 
 ## Performance Optimization
 High-frequency data streaming requires careful performance optimization. Implement efficient data caching strategies using appropriate data structures to minimize memory usage when storing large historical datasets. For real-time updates, consider using asynchronous programming patterns to prevent blocking operations. Optimize data serialization and deserialization processes, and implement data compression when appropriate. Use connection pooling for database access and implement efficient algorithms for data processing and transformation.
 
-**Section sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L57-L58)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L117-L122)
-
 ## Testing and Development
 Effective testing of custom datafeeds involves simulating various market conditions and edge cases. Implement unit tests for data transformation logic and integration tests for API connectivity. Use mock objects to simulate market data APIs during development to avoid rate limiting and costs. Create test scenarios that cover normal operation, network failures, data anomalies, and high-load conditions. The framework's logging capabilities should be leveraged to monitor datafeed behavior during testing.
-
-**Section sources**
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L178-L215)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L59)
 
 ## Conclusion
 Implementing custom datafeed integrations with PyTradingView requires understanding the framework's architecture and properly implementing the required interfaces. By extending the TVDatafeed class and implementing the necessary methods, developers can connect to various market data sources and deliver both historical and real-time financial data to TradingView charts. Attention to data structure requirements, proper error handling, security considerations, and performance optimization is essential for creating robust and reliable datafeed implementations.

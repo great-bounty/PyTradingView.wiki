@@ -1,15 +1,5 @@
 # Event Handling and Callbacks
 
-<cite>
-**Referenced Files in This Document**   
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py)
-- [TVEventBus.py](file://pytradingview/core/TVEventBus.py)
-- [runtime_mixin.py](file://pytradingview/indicators/engine/runtime_mixin.py)
-- [drawing_mixin.py](file://pytradingview/indicators/engine/drawing_mixin.py)
-- [manager_mixin.py](file://pytradingview/indicators/engine/manager_mixin.py)
-- [config_mixin.py](file://pytradingview/indicators/engine/config_mixin.py)
-- [chart_context.py](file://pytradingview/indicators/engine/chart_context.py)
-</cite>
 
 ## Table of Contents
 1. [Lifecycle Callback Methods](#lifecycle-callback-methods)
@@ -33,9 +23,6 @@ The primary lifecycle callbacks include:
 - `on_destroy`: Called when an indicator is deactivated or destroyed, providing an opportunity for resource cleanup.
 
 These callbacks are automatically invoked by the indicator engine during the execution flow, ensuring consistent behavior across all indicators.
-
-**Section sources**
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L189-L249)
 
 ## EventBus System and Component Coordination
 
@@ -63,12 +50,6 @@ B --> |Notifies| E
 ```
 
 **Diagram sources **
-- [TVEventBus.py](file://pytradingview/core/TVEventBus.py#L18-L39)
-- [runtime_mixin.py](file://pytradingview/indicators/engine/runtime_mixin.py#L162-L175)
-
-**Section sources**
-- [TVEventBus.py](file://pytradingview/core/TVEventBus.py#L18-L39)
-- [runtime_mixin.py](file://pytradingview/indicators/engine/runtime_mixin.py#L162-L175)
 
 ## Indicator Execution Flow and Data Processing
 
@@ -105,12 +86,6 @@ Engine->>Indicator : on_draw_end()
 ```
 
 **Diagram sources **
-- [runtime_mixin.py](file://pytradingview/indicators/engine/runtime_mixin.py#L306-L343)
-- [drawing_mixin.py](file://pytradingview/indicators/engine/drawing_mixin.py#L56-L95)
-
-**Section sources**
-- [runtime_mixin.py](file://pytradingview/indicators/engine/runtime_mixin.py#L306-L343)
-- [drawing_mixin.py](file://pytradingview/indicators/engine/drawing_mixin.py#L56-L95)
 
 ## Configuration Changes and recalculate_and_redraw Method
 
@@ -131,10 +106,6 @@ The `recalculate_and_redraw` method follows a specific sequence:
 
 This method ensures that configuration changes are properly propagated through the indicator pipeline, maintaining data consistency and visual accuracy.
 
-**Section sources**
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L366-L404)
-- [config_mixin.py](file://pytradingview/indicators/engine/config_mixin.py#L192-L211)
-
 ## Error Handling in Indicator Execution
 
 Error handling in the `_run_indicator` method (implemented as `run_indicators_for_chart`) is designed to ensure system stability even when individual indicators fail. The method wraps each indicator's execution in a try-except block, preventing exceptions from propagating and disrupting the entire processing pipeline.
@@ -148,10 +119,6 @@ This fault-tolerant approach allows the system to provide partial results even w
 
 Additionally, the system implements proper cleanup during deactivation through the `on_destroy` callback. When an indicator is deactivated, the engine calls this method, allowing the indicator to perform necessary cleanup operations before being removed from the chart context.
 
-**Section sources**
-- [drawing_mixin.py](file://pytradingview/indicators/engine/drawing_mixin.py#L95-L101)
-- [manager_mixin.py](file://pytradingview/indicators/engine/manager_mixin.py#L129-L136)
-
 ## Common Issues and Solutions
 
 Several common issues can arise in event handling and callback systems, particularly in high-frequency trading environments. These include callback timing problems and race conditions.
@@ -161,10 +128,6 @@ Timing issues can occur when events are processed out of sequence or when callba
 Race conditions may occur in multi-chart scenarios when layout changes trigger concurrent operations. The system mitigates this through the `_cleanup_all_charts` method, which systematically deactivates all indicators and clears contexts before reinitializing charts. This sequential cleanup prevents conflicts between old and new chart states.
 
 Another potential issue is memory leaks from improperly managed event subscriptions. The system prevents this by clearing all chart contexts during layout changes and ensuring that the `on_destroy` callback is called for each indicator, allowing for proper resource cleanup.
-
-**Section sources**
-- [runtime_mixin.py](file://pytradingview/indicators/engine/runtime_mixin.py#L272-L300)
-- [manager_mixin.py](file://pytradingview/indicators/engine/manager_mixin.py#L117-L136)
 
 ## Performance Considerations
 
@@ -184,7 +147,3 @@ Performance optimization is critical for minimizing callback overhead in high-fr
 
 These optimizations ensure that the event handling system can maintain high performance even under heavy load, making it suitable for real-time trading applications.
 
-**Section sources**
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L127-L132)
-- [drawing_mixin.py](file://pytradingview/indicators/engine/drawing_mixin.py#L240-L242)
-- [TVObjectPool.py](file://pytradingview/core/TVObjectPool.py#L116-L130)

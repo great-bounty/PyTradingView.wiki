@@ -1,11 +1,5 @@
 # TVWidget and TVChart API
 
-<cite>
-**Referenced Files in This Document**   
-- [TVWidget.py](file://pytradingview/core/TVWidget.py)
-- [TVChart.py](file://pytradingview/core/TVChart.py)
-- [TVWidgetConfig.py](file://pytradingview/core/TVWidgetConfig.py)
-</cite>
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -114,12 +108,6 @@ class TVWidget {
 }
 ```
 
-**Diagram sources**
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L24-L1211)
-
-**Section sources**
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L24-L1211)
-
 ### Connection Lifecycle Methods
 The TVWidget class provides several methods for managing the connection lifecycle and initialization process. The `onChartReady` method registers a callback to be called when the chart is ready, while `headerReady` registers a callback for when the top toolbar is ready. These asynchronous operations ensure that the widget is fully initialized before interaction.
 
@@ -145,12 +133,6 @@ DEFAULT_CONFIG : Dict[str, Any]
 +validate() bool
 }
 ```
-
-**Diagram sources**
-- [TVWidgetConfig.py](file://pytradingview/core/TVWidgetConfig.py#L15-L113)
-
-**Section sources**
-- [TVWidgetConfig.py](file://pytradingview/core/TVWidgetConfig.py#L15-L113)
 
 The class includes a default configuration with essential parameters such as symbol, interval, theme, locale, and timezone. Developers can update the configuration using the `update` method, retrieve specific configuration items with `get`, and set individual items with `set`. The `validate` method ensures that required fields are present before initialization.
 
@@ -240,12 +222,6 @@ class TVChart {
 }
 ```
 
-**Diagram sources**
-- [TVChart.py](file://pytradingview/core/TVChart.py#L46-L1175)
-
-**Section sources**
-- [TVChart.py](file://pytradingview/core/TVChart.py#L46-L1175)
-
 ### Chart Manipulation Methods
 The TVChart class offers extensive methods for chart manipulation, including changing the chart type with `setChartType`, setting the resolution (interval) with `setResolution`, and controlling the visible range with `setVisibleRange`. The `zoomOut` method executes a chart zoom out operation, while `canZoomOut` checks whether zooming out is possible.
 
@@ -281,14 +257,6 @@ TVChart --> TVShape : creates
 TVWidget ..> TVSubscription : subscribes to events
 TVChart ..> TVSubscription : subscribes to events
 ```
-
-**Diagram sources**
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L24-L1211)
-- [TVChart.py](file://pytradingview/core/TVChart.py#L46-L1175)
-
-**Section sources**
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L24-L1211)
-- [TVChart.py](file://pytradingview/core/TVChart.py#L46-L1175)
 
 The TVWidget acts as the primary interface for widget-level operations such as initialization, configuration, and global settings, while delegating chart-specific operations to individual TVChart instances. This separation of concerns allows for both global widget management and granular chart control.
 
@@ -338,11 +306,6 @@ range_subscription = await chart.onVisibleRangeChanged()
 await range_subscription.subscribe(lambda range: print(f"Visible range: {range}"))
 ```
 
-**Section sources**
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L24-L1211)
-- [TVChart.py](file://pytradingview/core/TVChart.py#L46-L1175)
-- [TVWidgetConfig.py](file://pytradingview/core/TVWidgetConfig.py#L15-L113)
-
 ## Performance Optimization
 When managing multiple charts, several performance optimization strategies should be employed:
 
@@ -356,10 +319,6 @@ When managing multiple charts, several performance optimization strategies shoul
 
 5. **Resource Cleanup**: Call the `remove` method on the TVWidget when it's no longer needed to clean up all associated resources and prevent memory leaks.
 
-**Section sources**
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L24-L1211)
-- [TVChart.py](file://pytradingview/core/TVChart.py#L46-L1175)
-
 ## Conclusion
 The TVWidget and TVChart classes provide a comprehensive API for controlling TradingView widgets and charts in Python applications. The TVWidget class serves as the main interface for widget initialization, configuration, and lifecycle management, while the TVChart class offers detailed control over individual chart behavior, series, and drawing tools.
 
@@ -367,7 +326,3 @@ The relationship between these classes enables both high-level widget management
 
 By following the documented patterns for configuration, event handling, and performance optimization, developers can create responsive and efficient TradingView integrations that meet various application requirements.
 
-**Section sources**
-- [TVWidget.py](file://pytradingview/core/TVWidget.py#L24-L1211)
-- [TVChart.py](file://pytradingview/core/TVChart.py#L46-L1175)
-- [TVWidgetConfig.py](file://pytradingview/core/TVWidgetConfig.py#L15-L113)

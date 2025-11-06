@@ -1,14 +1,5 @@
 # Real-time Data Streaming
 
-<cite>
-**Referenced Files in This Document**   
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py)
-- [TVCallbacks.py](file://pytradingview/datafeed/TVCallbacks.py)
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py)
-- [TVQuotes.py](file://pytradingview/datafeed/TVQuotes.py)
-- [TVInterfaces.py](file://pytradingview/datafeed/TVInterfaces.py)
-- [TVSubscribeManager.py](file://pytradingview/core/TVSubscribeManager.py)
-</cite>
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -59,13 +50,6 @@ TVDatafeed --|> TVIDatafeedChartApi
 TVDatafeed --|> TVIDatafeedQuotesApi
 ```
 
-**Diagram sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L46-L161)
-- [TVInterfaces.py](file://pytradingview/datafeed/TVInterfaces.py#L13-L91)
-
-**Section sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L45-L161)
-
 ## Bar Subscription Management
 
 ### subscribeBars Implementation
@@ -87,16 +71,8 @@ TVDatafeed->>Client : onTick(TVBar)
 end
 ```
 
-**Diagram sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L108-L122)
-- [TVInterfaces.py](file://pytradingview/datafeed/TVInterfaces.py#L40-L43)
-
 ### onTick Callback Processing
 The `onTick` callback receives TVBar objects containing OHLCV data for the specified symbol and resolution. When implementing real-time data sources, the callback should be invoked with complete bar objects. For partial bars (in-progress candles), the system should update the current bar until it closes, at which point a complete bar is pushed to the callback.
-
-**Section sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L108-L122)
-- [TVCallbacks.py](file://pytradingview/datafeed/TVCallbacks.py#L38-L38)
 
 ## Quote Subscription Management
 
@@ -119,16 +95,8 @@ TVDatafeed->>Client : onRealtimeCallback(TVQuoteData[])
 end
 ```
 
-**Diagram sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L144-L155)
-- [TVInterfaces.py](file://pytradingview/datafeed/TVInterfaces.py#L83-L86)
-
 ### onRealtimeCallback Processing
 The `onRealtimeCallback` receives arrays of TVQuoteData objects containing current market quotes. Each quote contains a status, symbol name, and TVDatafeedQuoteValues with current price data. The callback should be invoked whenever there are updates to the quoted prices, with special attention to handling fast symbols that may require more frequent updates.
-
-**Section sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L144-L155)
-- [TVQuotes.py](file://pytradingview/datafeed/TVQuotes.py#L9-L52)
 
 ## Data Structures for Streaming
 
@@ -147,9 +115,6 @@ class TVBar {
 +to_dict() dict
 }
 ```
-
-**Diagram sources**
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py#L10-L48)
 
 ### TVDatafeedQuoteValues Structure
 The TVDatafeedQuoteValues class contains current price data for a symbol, including last price, bid, ask, spread, and other relevant quote information. All properties are optional but should be populated based on data source capabilities.
@@ -175,13 +140,6 @@ class TVDatafeedQuoteValues {
 }
 ```
 
-**Diagram sources**
-- [TVQuotes.py](file://pytradingview/datafeed/TVQuotes.py#L9-L52)
-
-**Section sources**
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py#L10-L48)
-- [TVQuotes.py](file://pytradingview/datafeed/TVQuotes.py#L9-L52)
-
 ## Timestamp and Partial Bar Handling
 
 ### UTC Millisecond Timestamps
@@ -201,10 +159,6 @@ CreateNew --> PushComplete["Push completed bar to onTick"]
 PushPartial --> End([Wait for next tick])
 PushComplete --> End
 ```
-
-**Section sources**
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py#L15-L17)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L108-L122)
 
 ## Connection Management and Health Monitoring
 
@@ -233,10 +187,6 @@ end
 end
 ```
 
-**Section sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L108-L122)
-- [TVSubscribeManager.py](file://pytradingview/core/TVSubscribeManager.py#L16-L56)
-
 ## Performance Considerations
 
 ### High-Frequency Data Delivery
@@ -254,10 +204,6 @@ D --> E[Push to Callback]
 B --> |No| F[Process Individual Message]
 F --> E
 ```
-
-**Section sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L55-L57)
-- [TVSubscribeManager.py](file://pytradingview/core/TVSubscribeManager.py#L7-L9)
 
 ## Subscription Lifecycle and Cleanup
 
@@ -282,14 +228,6 @@ TVDatafeed->>Client : Log warning
 end
 ```
 
-**Diagram sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L124-L128)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L157-L161)
-
-**Section sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L124-L128)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L157-L161)
-
 ## Debugging and Monitoring
 
 ### Logging Strategy
@@ -311,6 +249,3 @@ C --> |No| I[Discard Data]
 I --> J[Log Warning]
 ```
 
-**Section sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L59-L60)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L123-L124)

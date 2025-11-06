@@ -1,17 +1,5 @@
 # Introduction and Overview
 
-<cite>
-**Referenced Files in This Document**   
-- [README.md](file://README.md)
-- [pytradingview/core/TVBridge.py](file://pytradingview/core/TVBridge.py)
-- [pytradingview/core/TVWidget.py](file://pytradingview/core/TVWidget.py)
-- [pytradingview/indicators/indicator_engine.py](file://pytradingview/indicators/indicator_engine.py)
-- [pytradingview/indicators/indicator_base.py](file://pytradingview/indicators/indicator_base.py)
-- [pytradingview/indicators/indicator_registry.py](file://pytradingview/indicators/indicator_registry.py)
-- [pytradingview/datafeed/TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py)
-- [pytradingview/core/TVWidgetConfig.py](file://pytradingview/core/TVWidgetConfig.py)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Core Value Proposition](#core-value-proposition)
@@ -29,9 +17,6 @@ PyTradingView is a comprehensive Python client library for the TradingView Advan
 ## Core Value Proposition
 
 The core value proposition of PyTradingView lies in its ability to seamlessly integrate Python's data science ecosystem with TradingView's advanced charting capabilities. By providing a Pythonic interface to the TradingView Widget API, it enables developers to utilize popular Python libraries such as pandas, NumPy, and scikit-learn for data analysis and machine learning while leveraging TradingView's professional-grade charting features. This integration allows for the creation of custom technical indicators, real-time data processing, and complex trading strategies using Python, which is particularly advantageous for data scientists and quantitative analysts who prefer Python over JavaScript. The library's modular design and event-driven architecture ensure high performance and scalability, making it ideal for both prototyping and production environments.
-
-**Section sources**
-- [README.md](file://README.md#L7-L10)
 
 ## High-Level Architecture
 
@@ -52,16 +37,10 @@ J --> K[Visual Elements]
 ```
 
 **Diagram sources **
-- [pytradingview/core/TVBridge.py](file://pytradingview/core/TVBridge.py#L25-L322)
-- [pytradingview/core/TVWidget.py](file://pytradingview/core/TVWidget.py#L25-L800)
-- [pytradingview/indicators/indicator_engine.py](file://pytradingview/indicators/indicator_engine.py#L29-L77)
 
 ## Key Features
 
 PyTradingView offers a comprehensive set of features designed to enhance the development of trading applications. These include full support for the TradingView Advanced Charts API, enabling the creation of custom indicators with Python. The library supports over 100 drawing shapes, including trendlines, arrows, patterns, and Fibonacci tools, allowing for detailed chart annotations. Real-time data integration is facilitated through a custom datafeed interface, supporting WebSocket connections for live market data. The library also provides high-performance asynchronous architecture, intuitive Pythonic API design, and support for multi-chart layouts. Theme customization allows for full control over the appearance of charts, while the modular design ensures clean separation of concerns and easy maintenance.
-
-**Section sources**
-- [README.md](file://README.md#L13-L21)
 
 ## Practical Examples
 
@@ -213,9 +192,6 @@ class MyDatafeed(TVDatafeed):
         onResult(bars, metadata)
 ```
 
-**Section sources**
-- [README.md](file://README.md#L55-L191)
-
 ## Component Relationships
 
 The components of PyTradingView work together to provide a seamless integration with TradingView widgets. The `TVEngine` serves as the central controller, managing the lifecycle of indicators and coordinating communication between the Python backend and the TradingView frontend. The `TVBridge` facilitates bidirectional communication, handling RPC calls and event propagation. The `TVWidget` class provides access to chart functionality, while the `TVChart` class manages individual chart instances. The indicator engine uses a registry pattern to manage custom indicators, allowing for dynamic loading and activation. The datafeed system integrates with market data sources, providing real-time updates to the charts. This modular architecture ensures that each component has a well-defined responsibility, promoting maintainability and extensibility.
@@ -264,18 +240,10 @@ IndicatorRegistry --> TVIndicator : "creates instances of"
 ```
 
 **Diagram sources **
-- [pytradingview/indicators/indicator_engine.py](file://pytradingview/indicators/indicator_engine.py#L29-L77)
-- [pytradingview/core/TVBridge.py](file://pytradingview/core/TVBridge.py#L25-L322)
-- [pytradingview/core/TVWidget.py](file://pytradingview/core/TVWidget.py#L25-L800)
-- [pytradingview/datafeed/TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L46-L163)
-- [pytradingview/indicators/indicator_registry.py](file://pytradingview/indicators/indicator_registry.py#L13-L266)
 
 ## Common Use Cases
 
 PyTradingView is particularly well-suited for several common use cases in the financial technology domain. Algorithmic trading systems can leverage the library to implement complex trading strategies using Python's data analysis capabilities while visualizing results on TradingView charts. Technical analysis tools can be developed to create custom indicators and drawing tools, enhancing the analytical capabilities of traders. Market data visualization platforms can use the library to integrate real-time data feeds and create interactive dashboards. The library's support for multi-chart layouts and theme customization makes it ideal for building comprehensive trading workstations. Additionally, the event-driven architecture and asynchronous design enable the development of responsive and scalable applications.
-
-**Section sources**
-- [README.md](file://README.md#L1-L344)
 
 ## Conclusion
 

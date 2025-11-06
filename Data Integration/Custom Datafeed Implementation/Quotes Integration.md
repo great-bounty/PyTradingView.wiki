@@ -1,13 +1,5 @@
 # Quotes Integration
 
-<cite>
-**Referenced Files in This Document**   
-- [TVQuotes.py](file://pytradingview/datafeed/TVQuotes.py)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py)
-- [TVInterfaces.py](file://pytradingview/datafeed/TVInterfaces.py)
-- [TVCallbacks.py](file://pytradingview/datafeed/TVCallbacks.py)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py)
-</cite>
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -42,14 +34,6 @@ class TVDatafeed {
 }
 TVDatafeed --|> TVIDatafeedQuotesApi : implements
 ```
-
-**Diagram sources**
-- [TVInterfaces.py](file://pytradingview/datafeed/TVInterfaces.py#L76-L92)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L132-L161)
-
-**Section sources**
-- [TVInterfaces.py](file://pytradingview/datafeed/TVInterfaces.py#L76-L92)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L132-L161)
 
 ### getQuotes Method
 The `getQuotes` method retrieves current quote data for a specified list of symbols in a batch operation. This synchronous method returns the latest available quote information through the provided callback. The implementation in `TVDatafeed` serves as a base that should be overridden by concrete datafeed implementations to connect to actual market data sources.
@@ -92,12 +76,6 @@ class TVDatafeedQuoteValues {
 }
 TVQuoteData --> TVDatafeedQuoteValues : contains
 ```
-
-**Diagram sources**
-- [TVQuotes.py](file://pytradingview/datafeed/TVQuotes.py#L9-L75)
-
-**Section sources**
-- [TVQuotes.py](file://pytradingview/datafeed/TVQuotes.py#L9-L75)
 
 ### TVDatafeedQuoteValues Structure
 The `TVDatafeedQuoteValues` class contains the actual quote values for a financial instrument. Key fields include:
@@ -147,14 +125,6 @@ P[unsubscribeQuotes] --> Q[Remove Subscription]
 Q --> R[Stop Data Delivery]
 ```
 
-**Diagram sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L132-L161)
-- [TVInterfaces.py](file://pytradingview/datafeed/TVInterfaces.py#L76-L92)
-
-**Section sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L132-L161)
-- [TVInterfaces.py](file://pytradingview/datafeed/TVInterfaces.py#L76-L92)
-
 ### Batch Quote Retrieval
 Batch quote retrieval through `getQuotes` is designed for scenarios where current market data is needed at specific moments, such as:
 - Initial widget population
@@ -199,13 +169,6 @@ end
 Client->>Datafeed : unsubscribeQuotes("guid123")
 Datafeed->>Datafeed : Remove subscription
 ```
-
-**Diagram sources**
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L25-L172)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L132-L161)
-
-**Section sources**
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L25-L172)
 
 ## Common Issues and Solutions
 
@@ -254,14 +217,6 @@ E --> E2[Circuit breaker pattern]
 E --> E3[Graceful degradation]
 ```
 
-**Diagram sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L132-L161)
-- [TVSubscribeManager.py](file://pytradingview/core/TVSubscribeManager.py#L4-L67)
-
-**Section sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L132-L161)
-- [TVSubscribeManager.py](file://pytradingview/core/TVSubscribeManager.py#L4-L67)
-
 Key optimization techniques include:
 - Minimizing the number of active subscriptions
 - Using connection pooling for WebSocket-based data sources
@@ -295,14 +250,6 @@ Quote age validation
 Bandwidth throttling
 end note
 ```
-
-**Diagram sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L132-L161)
-- [TVCallbacks.py](file://pytradingview/datafeed/TVCallbacks.py#L50-L52)
-
-**Section sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L132-L161)
-- [TVCallbacks.py](file://pytradingview/datafeed/TVCallbacks.py#L50-L52)
 
 Effective disconnection management should include:
 - Automatic reconnection with exponential backoff

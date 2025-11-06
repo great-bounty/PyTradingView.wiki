@@ -1,19 +1,5 @@
 # Performance Optimization
 
-<cite>
-**Referenced Files in This Document**   
-- [app.py](file://pytradingview/server/app.py)
-- [TVEventBus.py](file://pytradingview/core/TVEventBus.py)
-- [indicator_engine.py](file://pytradingview/indicators/indicator_engine.py)
-- [drawing_mixin.py](file://pytradingview/indicators/engine/drawing_mixin.py)
-- [runtime_mixin.py](file://pytradingview/indicators/engine/runtime_mixin.py)
-- [TVChart.py](file://pytradingview/core/TVChart.py)
-- [TVStudy.py](file://pytradingview/models/TVStudy.py)
-- [TVSubscription.py](file://pytradingview/core/TVSubscription.py)
-- [TVSubscribeManager.py](file://pytradingview/core/TVSubscribeManager.py)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py)
-</cite>
 
 ## Table of Contents
 1. [Server-Side Optimization](#server-side-optimization)
@@ -43,12 +29,6 @@ G --> H[Response]
 H --> I[Client]
 ```
 
-**Diagram sources**
-- [app.py](file://pytradingview/server/app.py#L17-L45)
-
-**Section sources**
-- [app.py](file://pytradingview/server/app.py#L2-L55)
-
 ## Client-Side Optimization
 
 Client-side performance in PyTradingView is optimized through efficient event handling, proper subscription cleanup, and resource management during chart reinitialization. The `TVChart` class provides methods to manage chart lifecycle events, such as `onDataLoaded` and `onSymbolChanged`, allowing developers to subscribe to specific events and perform actions when they occur.
@@ -68,14 +48,6 @@ TVSubscription->>Client : Invoke callback on data load
 Client->>TVSubscription : unsubscribe()
 TVSubscription->>TVSubscription : Cleanup resources
 ```
-
-**Diagram sources**
-- [TVChart.py](file://pytradingview/core/TVChart.py#L705-L715)
-- [TVSubscription.py](file://pytradingview/core/TVSubscription.py#L20-L47)
-
-**Section sources**
-- [TVChart.py](file://pytradingview/core/TVChart.py#L1-L1177)
-- [TVSubscription.py](file://pytradingview/core/TVSubscription.py#L1-L83)
 
 ## Data Batching and Bulk Updates
 
@@ -101,14 +73,6 @@ L --> M{More Indicators?}
 M --> |Yes| E
 M --> |No| N[Return Results]
 ```
-
-**Diagram sources**
-- [drawing_mixin.py](file://pytradingview/indicators/engine/drawing_mixin.py#L53-L102)
-- [TVStudy.py](file://pytradingview/models/TVStudy.py#L171-L181)
-
-**Section sources**
-- [drawing_mixin.py](file://pytradingview/indicators/engine/drawing_mixin.py#L1-L261)
-- [TVStudy.py](file://pytradingview/models/TVStudy.py#L1-L227)
 
 ## Event Management with TVEventBus
 
@@ -145,12 +109,6 @@ EventBus --> Event : publishes
 EventBus --> EventType : uses
 ```
 
-**Diagram sources**
-- [TVEventBus.py](file://pytradingview/core/TVEventBus.py#L54-L215)
-
-**Section sources**
-- [TVEventBus.py](file://pytradingview/core/TVEventBus.py#L1-L215)
-
 ## Connection and Data Streaming
 
 Efficient data streaming from custom datafeeds is achieved through the `TVDatafeed` class and its implementations like `BADatafeed`. These classes provide methods for subscribing to real-time bar updates (`subscribeBars`) and quote data (`subscribeQuotes`), enabling continuous data flow to the client.
@@ -177,16 +135,6 @@ Datafeed->>TVBridge : Process Data
 TVBridge->>Frontend : Send Data
 ```
 
-**Diagram sources**
-- [TVBridge.py](file://pytradingview/core/TVBridge.py#L217-L242)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L108-L123)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L1-L215)
-
-**Section sources**
-- [TVBridge.py](file://pytradingview/core/TVBridge.py#L1-L245)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L1-L163)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L1-L215)
-
 ## Common Performance Bottlenecks
 
 Several common performance bottlenecks are addressed in the PyTradingView architecture. Memory leaks in long-running indicator engines are mitigated through proper subscription management and object disposal. The `TVObject` base class implements a `dispose` method that releases objects back to the pool, preventing accumulation of unused instances.
@@ -212,16 +160,6 @@ K --> |No| O[Optimize Network]
 O --> P[Use Connection Pooling]
 P --> Q[Compress Data]
 ```
-
-**Diagram sources**
-- [TVObject.py](file://pytradingview/core/TVObject.py#L151-L153)
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L278-L284)
-- [drawing_mixin.py](file://pytradingview/indicators/engine/drawing_mixin.py#L162-L168)
-
-**Section sources**
-- [TVObject.py](file://pytradingview/core/TVObject.py#L122-L153)
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L133-L405)
-- [drawing_mixin.py](file://pytradingview/indicators/engine/drawing_mixin.py#L56-L95)
 
 ## Monitoring and Debugging
 
@@ -253,12 +191,3 @@ P --> H
 O --> |No| Q[System Healthy]
 ```
 
-**Diagram sources**
-- [TVSubscribeManager.py](file://pytradingview/core/TVSubscribeManager.py#L1-L108)
-- [app.py](file://pytradingview/server/app.py#L13-L14)
-- [indicator_engine.py](file://pytradingview/indicators/indicator_engine.py#L6-L21)
-
-**Section sources**
-- [TVSubscribeManager.py](file://pytradingview/core/TVSubscribeManager.py#L1-L108)
-- [app.py](file://pytradingview/server/app.py#L1-L56)
-- [indicator_engine.py](file://pytradingview/indicators/indicator_engine.py#L1-L78)

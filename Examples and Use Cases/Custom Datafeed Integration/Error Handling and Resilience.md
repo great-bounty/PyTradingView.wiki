@@ -1,13 +1,5 @@
 # Error Handling and Resilience
 
-<cite>
-**Referenced Files in This Document**   
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py)
-- [TVBridge.py](file://pytradingview/core/TVBridge.py)
-- [TVEventBus.py](file://pytradingview/core/TVEventBus.py)
-- [TVSubscribeManager.py](file://pytradingview/core/TVSubscribeManager.py)
-</cite>
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -42,14 +34,6 @@ LogError --> End
 ReturnSuccess --> End
 ```
 
-**Diagram sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L84-L93)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L78-L108)
-
-**Section sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L84-L93)
-- [BADatafeed.py](file://pytradingview/datafeed/BADatafeed.py#L78-L108)
-
 ## Propagating Errors Through TVBridge
 The `TVBridge` class acts as a communication layer between the Python backend and the JavaScript frontend, facilitating the propagation of errors from the datafeed to the UI. When an error occurs in the datafeed, it is propagated through the TVBridge, which can then trigger appropriate UI responses to ensure graceful degradation.
 
@@ -67,14 +51,6 @@ TVBridge->>TVBridge : Log Error and Prepare Response
 TVBridge-->>Frontend : Error Response
 Frontend->>Frontend : Handle Error Gracefully
 ```
-
-**Diagram sources**
-- [TVBridge.py](file://pytradingview/core/TVBridge.py#L95-L109)
-- [TVBridge.py](file://pytradingview/core/TVBridge.py#L284-L297)
-
-**Section sources**
-- [TVBridge.py](file://pytradingview/core/TVBridge.py#L95-L109)
-- [TVBridge.py](file://pytradingview/core/TVBridge.py#L284-L297)
 
 ## Using TVEventBus for Error Event Emission
 The `TVEventBus` class provides a publish-subscribe mechanism for emitting and handling events across different components of the application. It can be used to emit error events that can be captured by indicators or logging systems, enabling centralized error handling and monitoring.
@@ -105,14 +81,6 @@ EventBus --> Event : emits
 Event --> EventType : has type
 ```
 
-**Diagram sources**
-- [TVEventBus.py](file://pytradingview/core/TVEventBus.py#L54-L214)
-- [TVEventBus.py](file://pytradingview/core/TVEventBus.py#L19-L41)
-
-**Section sources**
-- [TVEventBus.py](file://pytradingview/core/TVEventBus.py#L54-L214)
-- [TVEventBus.py](file://pytradingview/core/TVEventBus.py#L19-L41)
-
 ## Handling Network Failures and Authentication Errors
 Network failures and authentication errors are common issues when interacting with upstream data sources. The `TVBridge` class includes mechanisms for handling these errors, particularly in the `connect_to_node_server` method, which attempts to establish a connection to the Node server with exponential backoff and retry logic.
 
@@ -132,12 +100,6 @@ LogError --> ReturnFailure["Return False"]
 ReturnSuccess --> End([End])
 ReturnFailure --> End
 ```
-
-**Diagram sources**
-- [TVBridge.py](file://pytradingview/core/TVBridge.py#L249-L282)
-
-**Section sources**
-- [TVBridge.py](file://pytradingview/core/TVBridge.py#L249-L282)
 
 ## Strategies for Automatic Reconnection and Exponential Backoff
 Automatic reconnection and exponential backoff are essential strategies for maintaining resilience in the face of network instability. The `connect_to_node_server` method in the `TVBridge` class implements these strategies to ensure that the application can recover from temporary network outages.
@@ -161,12 +123,6 @@ TVBridge->>NodeServer : Connect Request
 NodeServer-->>TVBridge : Connection Successful
 ```
 
-**Diagram sources**
-- [TVBridge.py](file://pytradingview/core/TVBridge.py#L253-L277)
-
-**Section sources**
-- [TVBridge.py](file://pytradingview/core/TVBridge.py#L253-L277)
-
 ## Health Monitoring and Stale Stream Detection
 Health monitoring and stale stream detection are critical for ensuring the reliability of datafeeds. While the provided code does not include explicit health monitoring mechanisms, the `TVEventBus` can be leveraged to implement such functionality by emitting periodic health check events and monitoring the responsiveness of data sources.
 
@@ -182,9 +138,6 @@ IsStale --> |No| Wait["Wait for Next Check"]
 Wait --> GetLastUpdate
 HandleStale --> End([End])
 ```
-
-**Section sources**
-- [TVEventBus.py](file://pytradingview/core/TVEventBus.py#L117-L158)
 
 ## Preventing Memory Leaks and Resource Cleanup
 Preventing memory leaks and ensuring proper resource cleanup are essential for maintaining the stability of long-running applications. The `TVSubscribeManager` class includes mechanisms for managing event subscriptions and ensuring that resources are properly cleaned up when they are no longer needed.
@@ -210,14 +163,6 @@ TVSubscribeManager --> TVSubscribePublisher : manages
 TVSubscribeManager --> TVSubscribeListener : manages
 TVSubscribeListener --> TVSubscribeManager : unsubscribes
 ```
-
-**Diagram sources**
-- [TVSubscribeManager.py](file://pytradingview/core/TVSubscribeManager.py#L4-L67)
-- [TVSubscribeManager.py](file://pytradingview/core/TVSubscribeManager.py#L103-L107)
-
-**Section sources**
-- [TVSubscribeManager.py](file://pytradingview/core/TVSubscribeManager.py#L4-L67)
-- [TVSubscribeManager.py](file://pytradingview/core/TVSubscribeManager.py#L103-L107)
 
 ## Conclusion
 Implementing robust error handling and fault tolerance in custom datafeeds is essential for ensuring a reliable and user-friendly experience in the PyTradingView framework. By leveraging the `TVDatafeed` base class, propagating errors through the `TVBridge`, and using the `TVEventBus` for event emission, developers can create resilient applications that gracefully handle errors and maintain stability in the face of network failures and other issues. Strategies such as automatic reconnection, exponential backoff, and proper resource cleanup further enhance the reliability of the system, ensuring that it can recover from transient issues and continue to provide accurate data to users.

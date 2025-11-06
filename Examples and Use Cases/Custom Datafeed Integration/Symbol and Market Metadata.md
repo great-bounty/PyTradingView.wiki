@@ -1,14 +1,5 @@
 # Symbol and Market Metadata
 
-<cite>
-**Referenced Files in This Document**   
-- [TVSymbolInfo.py](file://pytradingview/datafeed/TVSymbolInfo.py)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py)
-- [TVInterfaces.py](file://pytradingview/datafeed/TVInterfaces.py)
-- [TVTypes.py](file://pytradingview/datafeed/TVTypes.py)
-- [TVCallbacks.py](file://pytradingview/datafeed/TVCallbacks.py)
-- [TVDataStructures.py](file://pytradingview/datafeed/TVDataStructures.py)
-</cite>
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -62,12 +53,6 @@ class TVSearchSymbolResultItem {
 TVLibrarySymbolInfo --> TVSearchSymbolResultItem : "converts to"
 ```
 
-**Diagram sources**
-- [TVSymbolInfo.py](file://pytradingview/datafeed/TVSymbolInfo.py#L58-L167)
-
-**Section sources**
-- [TVSymbolInfo.py](file://pytradingview/datafeed/TVSymbolInfo.py#L58-L167)
-
 ## Symbol Resolution and Search
 
 The symbol search and resolution process is implemented through the searchSymbols and resolveSymbol methods defined in the TVIDatafeedChartApi interface. These methods enable users to search for symbols within the TradingView interface and resolve symbol names to their complete metadata definitions.
@@ -102,15 +87,6 @@ Interface->>User : Display error message
 end
 ```
 
-**Diagram sources**
-- [TVInterfaces.py](file://pytradingview/datafeed/TVInterfaces.py#L22-L72)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L73-L82)
-
-**Section sources**
-- [TVInterfaces.py](file://pytradingview/datafeed/TVInterfaces.py#L22-L72)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L73-L82)
-- [TVSymbolInfo.py](file://pytradingview/datafeed/TVSymbolInfo.py#L170-L201)
-
 ## Market Structure Configuration
 
 Proper market structure configuration is essential for accurate chart rendering and trading session representation. The TVLibrarySymbolInfo class provides comprehensive fields for defining trading sessions, timezones, and resolution support.
@@ -137,13 +113,6 @@ Multipliers --> WeeklyMult["weekly_multipliers"]
 Multipliers --> MonthlyMult["monthly_multipliers"]
 Start --> Result["Complete Market Configuration"]
 ```
-
-**Diagram sources**
-- [TVSymbolInfo.py](file://pytradingview/datafeed/TVSymbolInfo.py#L58-L167)
-- [TVTypes.py](file://pytradingview/datafeed/TVTypes.py#L8-L14)
-
-**Section sources**
-- [TVSymbolInfo.py](file://pytradingview/datafeed/TVSymbolInfo.py#L58-L167)
 
 ## Instrument Type Configuration
 
@@ -205,12 +174,6 @@ StockSymbol --> TVLibrarySymbolInfo : "inherits"
 IndexSymbol --> TVLibrarySymbolInfo : "inherits"
 ```
 
-**Diagram sources**
-- [TVSymbolInfo.py](file://pytradingview/datafeed/TVSymbolInfo.py#L58-L167)
-
-**Section sources**
-- [TVSymbolInfo.py](file://pytradingview/datafeed/TVSymbolInfo.py#L58-L167)
-
 ## Advanced Symbol Properties
 
 The TVLibrarySymbolInfo class supports numerous advanced properties that enable precise control over symbol display, price formatting, and data presentation in the TradingView widget.
@@ -259,12 +222,6 @@ list unit_conversion_types
 }
 ```
 
-**Diagram sources**
-- [TVSymbolInfo.py](file://pytradingview/datafeed/TVSymbolInfo.py#L58-L167)
-
-**Section sources**
-- [TVSymbolInfo.py](file://pytradingview/datafeed/TVSymbolInfo.py#L58-L167)
-
 ## Integration with Third-Party Metadata APIs
 
 Integrating with third-party metadata APIs allows for dynamic population of symbol information and ensures that the datafeed maintains up-to-date instrument metadata.
@@ -299,13 +256,6 @@ Datafeed->>Datafeed : Enhance with local configuration
 Datafeed->>TradingView : Return TVLibrarySymbolInfo
 ```
 
-**Diagram sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L45-L161)
-- [TVSymbolInfo.py](file://pytradingview/datafeed/TVSymbolInfo.py#L58-L167)
-
-**Section sources**
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L45-L161)
-
 ## Common Configuration Issues
 
 Several common configuration issues can lead to display errors or incorrect behavior in the TradingView widget. This section identifies these issues and provides guidance for resolution.
@@ -335,13 +285,6 @@ DataStatusIssue --> SetDelay["Properly configure delay"]
 DataStatusIssue --> TestStreaming["Test data streaming behavior"]
 Start --> Result["Resolved Configuration"]
 ```
-
-**Diagram sources**
-- [TVSymbolInfo.py](file://pytradingview/datafeed/TVSymbolInfo.py#L58-L167)
-- [TVDatafeed.py](file://pytradingview/datafeed/TVDatafeed.py#L45-L161)
-
-**Section sources**
-- [TVSymbolInfo.py](file://pytradingview/datafeed/TVSymbolInfo.py#L58-L167)
 
 ## Conclusion
 

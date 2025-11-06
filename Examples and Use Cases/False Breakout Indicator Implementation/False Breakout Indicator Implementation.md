@@ -1,13 +1,5 @@
 # False Breakout Indicator Implementation
 
-<cite>
-**Referenced Files in This Document**   
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py)
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py)
-- [indicator_config.py](file://pytradingview/indicators/indicator_config.py)
-- [indicator_registry.py](file://pytradingview/indicators/indicator_registry.py)
-- [TVTrendLine.py](file://pytradingview/shapes/TVTrendLine.py)
-</cite>
 
 ## Table of Contents
 1. [Architecture Overview](#architecture-overview)
@@ -74,16 +66,6 @@ FalseBreakoutIndicator --> TVDrawable
 FalseBreakoutIndicator --> TVTrendLine
 ```
 
-**Diagram sources**
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py#L43-L387)
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L100-L404)
-- [indicator_config.py](file://pytradingview/indicators/indicator_config.py#L224-L487)
-- [TVTrendLine.py](file://pytradingview/shapes/TVTrendLine.py#L34-L40)
-
-**Section sources**
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py#L43-L387)
-- [indicator_registry.py](file://pytradingview/indicators/indicator_registry.py#L246-L264)
-
 ## Core Components
 
 The False Breakout Indicator implementation consists of several core components that work together to detect and visualize false breakout patterns in financial markets. The architecture begins with the `@register_indicator` decorator, which automatically registers the indicator with the PyTradingView framework, making it available for use in trading charts.
@@ -93,12 +75,6 @@ The indicator inherits from `TVIndicator`, which provides the foundational inter
 A key component of the implementation is the `FalseBreakoutState` class, which uses the `@dataclass` decorator to define a simple data structure for tracking the state of the false breakout detection algorithm. This state object maintains three critical pieces of information: a counter (`count`) that tracks the direction and magnitude of price movements, the trigger price (`val`) at which a breakout occurred, and the indices (`index`) of the most recent price extremes that initiated the potential false breakout pattern.
 
 The indicator generates two types of output: `TVSignal` objects for trading actions and `TVDrawable` objects for visual annotations. The `TVSignal` objects contain information about buy or sell signals, including the signal type, timestamp, price level, and styling metadata. The `TVDrawable` objects are used to create visual elements on the chart, specifically horizontal trend lines that mark the false breakout levels, using the `TVTrendLine` shape from the shapes library.
-
-**Section sources**
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py#L30-L39)
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py#L43-L387)
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L15-L46)
-- [indicator_base.py](file://pytradingview/indicators/indicator_base.py#L49-L96)
 
 ## Configuration System
 
@@ -131,14 +107,6 @@ C2 --> C2a["color: #6ce5a0"]
 C2 --> C2b["line_width: 2"]
 C2 --> C2c["line_style: 0"]
 ```
-
-**Diagram sources**
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py#L54-L164)
-- [indicator_config.py](file://pytradingview/indicators/indicator_config.py#L43-L222)
-
-**Section sources**
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py#L54-L164)
-- [indicator_config.py](file://pytradingview/indicators/indicator_config.py#L28-L222)
 
 ## Signal Generation Logic
 
@@ -174,13 +142,6 @@ end
 Indicator->>Output : Return signals and drawables
 ```
 
-**Diagram sources**
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py#L167-L332)
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py#L30-L39)
-
-**Section sources**
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py#L167-L332)
-
 ## Mathematical Calculations
 
 The False Breakout Indicator employs several mathematical calculations to identify price patterns and smooth data for more reliable signal generation. The core calculations include rolling maximum and minimum functions, weighted moving averages (WMA), and Hull moving averages (HMA), each serving a specific purpose in the detection algorithm.
@@ -211,14 +172,6 @@ E --> E4["Step 4: WMA(√n) on result"]
 E --> E5["Minimizes lag, maintains smoothness"]
 ```
 
-**Diagram sources**
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py#L334-L387)
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py#L360-L372)
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py#L374-L387)
-
-**Section sources**
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py#L334-L387)
-
 ## Performance Considerations
 
 The False Breakout Indicator implementation presents several performance considerations when processing large datasets, particularly in real-time trading environments. The algorithm's computational complexity is primarily determined by the nested loops and rolling window calculations that form the core of the detection logic.
@@ -233,10 +186,6 @@ For real-time applications, the indicator could implement data sampling or use l
 
 Caching mechanisms could also improve performance, particularly for backtesting scenarios where the same historical data is analyzed repeatedly. By caching calculation results for specific time ranges, the indicator could avoid redundant computations when zooming or panning within previously analyzed data.
 
-**Section sources**
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py#L334-L387)
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py#L167-L332)
-
 ## Common Issues and Tuning
 
 The False Breakout Indicator, while effective in identifying reversal patterns, is susceptible to several common issues that traders should be aware of when using this tool. The most prevalent issue is false signal generation in highly volatile markets, where rapid price swings can trigger multiple breakout signals that quickly reverse, creating a series of losing trades. This occurs because the algorithm's sensitivity to price extremes can interpret normal market noise as significant breakout patterns.
@@ -249,6 +198,3 @@ The aggressive mode parameter offers another tuning dimension, particularly usef
 
 Traders should also consider the market context when interpreting signals. In strong trending markets, false breakout signals may indicate temporary pullbacks rather than genuine reversals, suggesting that signals should be filtered based on the overall trend direction. Combining the False Breakout Indicator with trend-following indicators like moving averages can help distinguish between genuine reversal signals and temporary countertrend moves.
 
-**Section sources**
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py#L54-L164)
-- [false_breakout_indicator.py](file://examples/indicators/false_breakout_indicator.py#L167-L332)
